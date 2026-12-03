@@ -12,18 +12,33 @@
 #define __VGG_TINY_HPP__
 
 #include <ap_fixed.h>
+#include <ap_int.h>
 
 //--------------------------------------------------------------------------
-// Fixed-point types (explore different widths, as in Lab 4)
-//   fm_t : feature maps, range +-128, 8 fractional bits
-//   wt_t : BN-folded weights and biases, range +-4, 13 fractional bits
-//          (trained model: largest folded weight 2.48, largest bias 2.15)
-//   acc_t: accumulator for the multiply-adds
+// INT8 weight-only quantization (same as "W-only INT8" in the notebook)
+//
+// Every conv/fc weight tensor is quantized with one scale per tensor:
+//   q = round(w / scale), scale = max|w| / 127, q in [-128, 127]
+// BatchNorm is applied after the sum, so each output channel n computes
+//   y[n] = (sum of q * x) * scale_n + bias_n,  then Hardswish
+// with scale_n = scale * gamma_n / sqrt(var_n + eps)   (BN folded into the scale)
+//      bias_n  = beta_n - mean_n * gamma_n / sqrt(var_n + eps)
+// For fc layers scale_n = scale and bias_n = the fc bias.
+//
+//   fm_t : feature maps, 16-bit, range +-128, 8 fractional bits
+//   wt_t : INT8 weights
+//   sc_t : per output channel scale (trained model: 0.0006 to 0.05)
+//   bs_t : per output channel bias (trained model: up to 2.15)
+//   acc_t: exact sum of INT8 x fm_t products (8 fractional bits, like fm_t)
+//   mid_t: scaled value before the activation, and pooling sums
 // AP_SAT clamps instead of wrapping around if a value goes out of range.
 //--------------------------------------------------------------------------
 typedef ap_fixed<16, 8, AP_RND, AP_SAT> fm_t;
-typedef ap_fixed<16, 3, AP_RND, AP_SAT> wt_t;
-typedef ap_fixed<32, 16> acc_t;
+typedef ap_int<8> wt_t;
+typedef ap_fixed<32, 1> sc_t;
+typedef ap_fixed<24, 6, AP_RND, AP_SAT> bs_t;
+typedef ap_fixed<32, 24> acc_t;
+typedef ap_fixed<32, 16> mid_t;
 
 //--------------------------------------------------------------------------
 // VGGTiny layer values (do not change, they come from the trained model)
@@ -72,21 +87,27 @@ typedef ap_fixed<32, 16> acc_t;
 /**
  * @brief Full VGGTiny inference for one CIFAR-10 image.
  *
- * Weights are flat arrays in PyTorch order: weights[n][m][kr][kc] is at
+ * Weights are flat INT8 arrays in PyTorch order: weights[n][m][kr][kc] is at
  * index ((n * M + m) * K + kr) * K + kc, and fc weights[o][i] at o * IN + i.
+ * scales/biases hold one value per output channel (see the types above).
  */
 void vgg_tiny(
     fm_t input_fm[IMG_C][IMG_HW][IMG_HW],
     wt_t conv1_weights[C1 * IMG_C * K * K],
-    wt_t conv1_biases[C1],
+    sc_t conv1_scales[C1],
+    bs_t conv1_biases[C1],
     wt_t conv2_weights[C2 * C1 * K * K],
-    wt_t conv2_biases[C2],
+    sc_t conv2_scales[C2],
+    bs_t conv2_biases[C2],
     wt_t conv3_weights[C3 * C2 * K * K],
-    wt_t conv3_biases[C3],
+    sc_t conv3_scales[C3],
+    bs_t conv3_biases[C3],
     wt_t fc1_weights[FC1_OUT * FC1_IN],
-    wt_t fc1_biases[FC1_OUT],
+    sc_t fc1_scales[FC1_OUT],
+    bs_t fc1_biases[FC1_OUT],
     wt_t fc2_weights[NUM_CLASSES * FC1_OUT],
-    wt_t fc2_biases[NUM_CLASSES],
+    sc_t fc2_scales[NUM_CLASSES],
+    bs_t fc2_biases[NUM_CLASSES],
     fm_t output_logits[NUM_CLASSES]);
 
 #endif

@@ -3,9 +3,10 @@
  * @brief Testbench for the VGGTiny accelerator (same structure as Lab 4 tb_conv.cpp).
  *
  * Reads the float32 state_dict .bin files from ../params/ (one file per
- * tensor, as saved on Kaggle), folds BatchNorm into the convs, converts
- * everything to fixed point, runs vgg_tiny on TB_N test images and compares
- * the logits with the PyTorch model's logits (tb_*.bin, export_tb_data.py).
+ * tensor, as saved on Kaggle), quantizes the weights to INT8 exactly like the
+ * notebook's "W-only INT8" (one scale per tensor, max|w| / 127), merges that
+ * scale with BatchNorm into one scale + bias per output channel, runs vgg_tiny
+ * on TB_N test images and compares the logits with the PyTorch model's logits.
  */
 #include <iostream>
 #include <fstream>
@@ -33,19 +34,19 @@ using namespace std::chrono;
 float tb_images[TB_MAX][IMG_C][IMG_HW][IMG_HW];
 float tb_logits[TB_MAX][NUM_CLASSES];
 float tb_labels[TB_MAX];
-float tb_conv1_w[CONV1_W], tb_conv1_b[C1];
-float tb_conv2_w[CONV2_W], tb_conv2_b[C2];
-float tb_conv3_w[CONV3_W], tb_conv3_b[C3];
+float tb_conv1_w[CONV1_W];
+float tb_conv2_w[CONV2_W];
+float tb_conv3_w[CONV3_W];
 float tb_fc1_w[FC1_W], tb_fc1_b[FC1_OUT];
 float tb_fc2_w[FC2_W], tb_fc2_b[NUM_CLASSES];
 
 fm_t fixp_image[IMG_C][IMG_HW][IMG_HW];
 fm_t fixp_logits[NUM_CLASSES];
-wt_t fixp_conv1_w[CONV1_W], fixp_conv1_b[C1];
-wt_t fixp_conv2_w[CONV2_W], fixp_conv2_b[C2];
-wt_t fixp_conv3_w[CONV3_W], fixp_conv3_b[C3];
-wt_t fixp_fc1_w[FC1_W], fixp_fc1_b[FC1_OUT];
-wt_t fixp_fc2_w[FC2_W], fixp_fc2_b[NUM_CLASSES];
+wt_t fixp_conv1_w[CONV1_W]; sc_t fixp_conv1_s[C1]; bs_t fixp_conv1_b[C1];
+wt_t fixp_conv2_w[CONV2_W]; sc_t fixp_conv2_s[C2]; bs_t fixp_conv2_b[C2];
+wt_t fixp_conv3_w[CONV3_W]; sc_t fixp_conv3_s[C3]; bs_t fixp_conv3_b[C3];
+wt_t fixp_fc1_w[FC1_W]; sc_t fixp_fc1_s[FC1_OUT]; bs_t fixp_fc1_b[FC1_OUT];
+wt_t fixp_fc2_w[FC2_W]; sc_t fixp_fc2_s[NUM_CLASSES]; bs_t fixp_fc2_b[NUM_CLASSES];
 
 // BatchNorm parameters of one layer (read from the Kaggle files)
 float bn_gamma[MAX_C * 2], bn_beta[MAX_C * 2], bn_mean[MAX_C * 2], bn_var[MAX_C * 2];
@@ -72,22 +73,38 @@ void read_floats(const char *path, float *dst, int count)
     f.close();
 }
 
-// Convert float values to wt_t
-void to_fixed(float *raw, wt_t *fixp, int count)
+/**
+ * INT8 symmetric per-tensor quantization, same as the notebook:
+ *   scale = max|w| / 127,  q = clamp(round(w / scale), -128, 127)
+ * Returns the scale. nearbyintf rounds halves to even, like torch.round.
+ */
+float quantize_int8(float *w, wt_t *q, int count)
 {
+    float max_abs = 0;
     for (int i = 0; i < count; i++)
-        fixp[i] = (wt_t)raw[i];
+        max_abs = fmax(max_abs, fabs(w[i]));
+    float scale = (max_abs > 0) ? max_abs / 127.0f : 1.0f;
+    for (int i = 0; i < count; i++)
+    {
+        float v = nearbyintf(w[i] / scale);
+        if (v > 127) v = 127;
+        if (v < -128) v = -128;
+        q[i] = (wt_t)(int)v;
+    }
+    return scale;
 }
 
 /**
- * Read one conv layer and its BatchNorm from the Kaggle state_dict files and
- * fold the BatchNorm into the conv (the convs have no bias of their own):
- *   s = gamma / sqrt(var + eps),  w' = w * s,  b' = beta - mean * s
+ * Read one conv layer and its BatchNorm from the Kaggle state_dict files,
+ * quantize the conv weights to INT8 and merge the INT8 scale with BatchNorm
+ * (the convs have no bias of their own):
+ *   s_n = gamma_n / sqrt(var_n + eps)
+ *   scale_n = scale * s_n,  bias_n = beta_n - mean_n * s_n
  *
  * conv_name: e.g. "features_0_block_0", bn_name: e.g. "features_0_block_1"
  */
 void read_conv_bn(const char *conv_name, const char *bn_name,
-                  float *w, float *b, wt_t *fixp_w, wt_t *fixp_b,
+                  float *w, wt_t *fixp_w, sc_t *fixp_s, bs_t *fixp_b,
                   int out_ch, int in_ch)
 {
     char path[256];
@@ -102,26 +119,25 @@ void read_conv_bn(const char *conv_name, const char *bn_name,
     sprintf(path, "../params/%s_running_var.bin", bn_name);
     read_floats(path, bn_var, out_ch);
 
-    float max_w = 0, max_b = 0;
+    float scale = quantize_int8(w, fixp_w, out_ch * in_ch * K * K);
+
+    float max_s = 0, max_b = 0;
     for (int n = 0; n < out_ch; n++)
     {
         float s = bn_gamma[n] / sqrt(bn_var[n] + BN_EPS);
-        for (int i = 0; i < in_ch * K * K; i++)
-        {
-            w[n * in_ch * K * K + i] *= s;
-            max_w = fmax(max_w, fabs(w[n * in_ch * K * K + i]));
-        }
-        b[n] = bn_beta[n] - bn_mean[n] * s;
-        max_b = fmax(max_b, fabs(b[n]));
+        float b = bn_beta[n] - bn_mean[n] * s;
+        fixp_s[n] = (sc_t)(scale * s);
+        fixp_b[n] = (bs_t)b;
+        max_s = fmax(max_s, fabs(scale * s));
+        max_b = fmax(max_b, fabs(b));
     }
-    to_fixed(w, fixp_w, out_ch * in_ch * K * K);
-    to_fixed(b, fixp_b, out_ch);
-    // wt_t = ap_fixed<16,3> holds values in [-4, 4)
-    cout << conv_name << " (BN folded): max |w| = " << max_w << ", max |b| = " << max_b << endl;
+    // sc_t holds [-1, 1), bs_t holds [-32, 32)
+    cout << conv_name << ": INT8 scale = " << scale << ", max |scale_n| = " << max_s
+         << ", max |bias_n| = " << max_b << endl;
 }
 
-// Read one fully connected layer (weight and bias files)
-void read_fc(const char *name, float *w, float *b, wt_t *fixp_w, wt_t *fixp_b,
+// Read one fully connected layer, quantize its weights to INT8
+void read_fc(const char *name, float *w, float *b, wt_t *fixp_w, sc_t *fixp_s, bs_t *fixp_b,
              int out_n, int in_n)
 {
     char path[256];
@@ -129,8 +145,14 @@ void read_fc(const char *name, float *w, float *b, wt_t *fixp_w, wt_t *fixp_b,
     read_floats(path, w, out_n * in_n);
     sprintf(path, "../params/%s_bias.bin", name);
     read_floats(path, b, out_n);
-    to_fixed(w, fixp_w, out_n * in_n);
-    to_fixed(b, fixp_b, out_n);
+
+    float scale = quantize_int8(w, fixp_w, out_n * in_n);
+    for (int o = 0; o < out_n; o++)
+    {
+        fixp_s[o] = (sc_t)scale; // one scale for the whole tensor
+        fixp_b[o] = (bs_t)b[o];  // bias stays high precision, as in the notebook
+    }
+    cout << name << ": INT8 scale = " << scale << endl;
 }
 
 void read_bin_files()
@@ -139,11 +161,11 @@ void read_bin_files()
     //   features.0.block = conv1, bn1, hs, conv2, bn2, hs, ...
     //   features.1.block = conv3, bn3, hs, ...
     //   classifier.2 = fc1, classifier.5 = fc2
-    read_conv_bn("features_0_block_0", "features_0_block_1", tb_conv1_w, tb_conv1_b, fixp_conv1_w, fixp_conv1_b, C1, IMG_C);
-    read_conv_bn("features_0_block_3", "features_0_block_4", tb_conv2_w, tb_conv2_b, fixp_conv2_w, fixp_conv2_b, C2, C1);
-    read_conv_bn("features_1_block_0", "features_1_block_1", tb_conv3_w, tb_conv3_b, fixp_conv3_w, fixp_conv3_b, C3, C2);
-    read_fc("classifier_2", tb_fc1_w, tb_fc1_b, fixp_fc1_w, fixp_fc1_b, FC1_OUT, FC1_IN);
-    read_fc("classifier_5", tb_fc2_w, tb_fc2_b, fixp_fc2_w, fixp_fc2_b, NUM_CLASSES, FC1_OUT);
+    read_conv_bn("features_0_block_0", "features_0_block_1", tb_conv1_w, fixp_conv1_w, fixp_conv1_s, fixp_conv1_b, C1, IMG_C);
+    read_conv_bn("features_0_block_3", "features_0_block_4", tb_conv2_w, fixp_conv2_w, fixp_conv2_s, fixp_conv2_b, C2, C1);
+    read_conv_bn("features_1_block_0", "features_1_block_1", tb_conv3_w, fixp_conv3_w, fixp_conv3_s, fixp_conv3_b, C3, C2);
+    read_fc("classifier_2", tb_fc1_w, tb_fc1_b, fixp_fc1_w, fixp_fc1_s, fixp_fc1_b, FC1_OUT, FC1_IN);
+    read_fc("classifier_5", tb_fc2_w, tb_fc2_b, fixp_fc2_w, fixp_fc2_s, fixp_fc2_b, NUM_CLASSES, FC1_OUT);
 
     // Test data (written by export_tb_data.py)
     read_floats("../params/tb_images.bin", &tb_images[0][0][0][0], TB_MAX * IMG_C * IMG_HW * IMG_HW);
@@ -177,9 +199,11 @@ int main()
                     fixp_image[m][r][c] = (fm_t)tb_images[img][m][r][c];
 
         vgg_tiny(fixp_image,
-                 fixp_conv1_w, fixp_conv1_b, fixp_conv2_w, fixp_conv2_b,
-                 fixp_conv3_w, fixp_conv3_b, fixp_fc1_w, fixp_fc1_b,
-                 fixp_fc2_w, fixp_fc2_b, fixp_logits);
+                 fixp_conv1_w, fixp_conv1_s, fixp_conv1_b,
+                 fixp_conv2_w, fixp_conv2_s, fixp_conv2_b,
+                 fixp_conv3_w, fixp_conv3_s, fixp_conv3_b,
+                 fixp_fc1_w, fixp_fc1_s, fixp_fc1_b,
+                 fixp_fc2_w, fixp_fc2_s, fixp_fc2_b, fixp_logits);
 
         float hls_out[NUM_CLASSES];
         for (int o = 0; o < NUM_CLASSES; o++)

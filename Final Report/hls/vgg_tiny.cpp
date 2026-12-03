@@ -17,27 +17,37 @@ using namespace std;
 void vgg_tiny(
     fm_t input_fm[IMG_C][IMG_HW][IMG_HW],
     wt_t conv1_weights[C1 * IMG_C * K * K],
-    wt_t conv1_biases[C1],
+    sc_t conv1_scales[C1],
+    bs_t conv1_biases[C1],
     wt_t conv2_weights[C2 * C1 * K * K],
-    wt_t conv2_biases[C2],
+    sc_t conv2_scales[C2],
+    bs_t conv2_biases[C2],
     wt_t conv3_weights[C3 * C2 * K * K],
-    wt_t conv3_biases[C3],
+    sc_t conv3_scales[C3],
+    bs_t conv3_biases[C3],
     wt_t fc1_weights[FC1_OUT * FC1_IN],
-    wt_t fc1_biases[FC1_OUT],
+    sc_t fc1_scales[FC1_OUT],
+    bs_t fc1_biases[FC1_OUT],
     wt_t fc2_weights[NUM_CLASSES * FC1_OUT],
-    wt_t fc2_biases[NUM_CLASSES],
+    sc_t fc2_scales[NUM_CLASSES],
+    bs_t fc2_biases[NUM_CLASSES],
     fm_t output_logits[NUM_CLASSES])
 {
 #pragma HLS INTERFACE m_axi depth = 3072 port = input_fm bundle = fm
 #pragma HLS INTERFACE m_axi depth = 1728 port = conv1_weights bundle = wt
+#pragma HLS INTERFACE m_axi depth = 64 port = conv1_scales bundle = wt
 #pragma HLS INTERFACE m_axi depth = 64 port = conv1_biases bundle = wt
 #pragma HLS INTERFACE m_axi depth = 36864 port = conv2_weights bundle = wt
+#pragma HLS INTERFACE m_axi depth = 64 port = conv2_scales bundle = wt
 #pragma HLS INTERFACE m_axi depth = 64 port = conv2_biases bundle = wt
 #pragma HLS INTERFACE m_axi depth = 73728 port = conv3_weights bundle = wt
+#pragma HLS INTERFACE m_axi depth = 128 port = conv3_scales bundle = wt
 #pragma HLS INTERFACE m_axi depth = 128 port = conv3_biases bundle = wt
 #pragma HLS INTERFACE m_axi depth = 131072 port = fc1_weights bundle = wt
+#pragma HLS INTERFACE m_axi depth = 256 port = fc1_scales bundle = wt
 #pragma HLS INTERFACE m_axi depth = 256 port = fc1_biases bundle = wt
 #pragma HLS INTERFACE m_axi depth = 2560 port = fc2_weights bundle = wt
+#pragma HLS INTERFACE m_axi depth = 10 port = fc2_scales bundle = wt
 #pragma HLS INTERFACE m_axi depth = 10 port = fc2_biases bundle = wt
 #pragma HLS INTERFACE m_axi depth = 10 port = output_logits bundle = fm
 #pragma HLS INTERFACE s_axilite register port = return
@@ -52,7 +62,8 @@ void vgg_tiny(
     // Tile buffers (same as Lab 4)
     fm_t conv_in_buf[IN_BUF_DEPTH][IN_BUF_HW][IN_BUF_HW];
     wt_t conv_wt_buf[OUT_BUF_DEPTH][IN_BUF_DEPTH][K][K];
-    wt_t conv_bias_buf[OUT_BUF_DEPTH];
+    sc_t conv_scale_buf[OUT_BUF_DEPTH];
+    bs_t conv_bias_buf[OUT_BUF_DEPTH];
     fm_t conv_out_buf[OUT_BUF_DEPTH][OUT_BUF_HW][OUT_BUF_HW];
 #pragma HLS ARRAY_PARTITION variable = conv_wt_buf complete dim = 1
 #pragma HLS ARRAY_PARTITION variable = conv_bias_buf complete dim = 1
@@ -71,8 +82,8 @@ CONV1:
             load_input_tile(fm_a, conv_in_buf, tr, tc, IMG_C, HW1);
             for (int kg = 0; kg < C1 / OUT_BUF_DEPTH; kg++)
             {
-                load_layer_params_from_DRAM(conv1_weights, conv1_biases, conv_wt_buf, conv_bias_buf, kg, IMG_C);
-                conv_3x3(conv_in_buf, conv_wt_buf, conv_bias_buf, conv_out_buf, IMG_C);
+                load_layer_params_from_DRAM(conv1_weights, conv1_scales, conv1_biases, conv_wt_buf, conv_scale_buf, conv_bias_buf, kg, IMG_C);
+                conv_3x3(conv_in_buf, conv_wt_buf, conv_scale_buf, conv_bias_buf, conv_out_buf, IMG_C);
                 store_output_tile(conv_out_buf, fm_b, tr, tc, kg, false);
             }
         }
@@ -89,8 +100,8 @@ CONV2:
             load_input_tile(fm_b, conv_in_buf, tr, tc, C1, HW1);
             for (int kg = 0; kg < C2 / OUT_BUF_DEPTH; kg++)
             {
-                load_layer_params_from_DRAM(conv2_weights, conv2_biases, conv_wt_buf, conv_bias_buf, kg, C1);
-                conv_3x3(conv_in_buf, conv_wt_buf, conv_bias_buf, conv_out_buf, C1);
+                load_layer_params_from_DRAM(conv2_weights, conv2_scales, conv2_biases, conv_wt_buf, conv_scale_buf, conv_bias_buf, kg, C1);
+                conv_3x3(conv_in_buf, conv_wt_buf, conv_scale_buf, conv_bias_buf, conv_out_buf, C1);
                 store_output_tile(conv_out_buf, fm_a, tr, tc, kg, true);
             }
         }
@@ -107,8 +118,8 @@ CONV3:
             load_input_tile(fm_a, conv_in_buf, tr, tc, C2, HW3);
             for (int kg = 0; kg < C3 / OUT_BUF_DEPTH; kg++)
             {
-                load_layer_params_from_DRAM(conv3_weights, conv3_biases, conv_wt_buf, conv_bias_buf, kg, C2);
-                conv_3x3(conv_in_buf, conv_wt_buf, conv_bias_buf, conv_out_buf, C2);
+                load_layer_params_from_DRAM(conv3_weights, conv3_scales, conv3_biases, conv_wt_buf, conv_scale_buf, conv_bias_buf, kg, C2);
+                conv_3x3(conv_in_buf, conv_wt_buf, conv_scale_buf, conv_bias_buf, conv_out_buf, C2);
                 store_gap_tile(conv_out_buf, fc_in, tr, tc, kg);
             }
         }
@@ -117,8 +128,8 @@ CONV3:
     //--------------------------------------------------------------------------
     // Classifier (Dropout does nothing at inference)
     //--------------------------------------------------------------------------
-    fc_layer(fc_in, fc_hid, fc1_weights, fc1_biases, FC1_IN, FC1_OUT, true);
-    fc_layer(fc_hid, fc_out, fc2_weights, fc2_biases, FC1_OUT, NUM_CLASSES, false);
+    fc_layer(fc_in, fc_hid, fc1_weights, fc1_scales, fc1_biases, FC1_IN, FC1_OUT, true);
+    fc_layer(fc_hid, fc_out, fc2_weights, fc2_scales, fc2_biases, FC1_OUT, NUM_CLASSES, false);
 
     for (int o = 0; o < NUM_CLASSES; o++)
     {

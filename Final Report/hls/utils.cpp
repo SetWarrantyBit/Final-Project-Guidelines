@@ -10,10 +10,10 @@
 
 using namespace std;
 
-fm_t hardswish(acc_t x)
+fm_t hardswish(mid_t x)
 {
 #pragma HLS INLINE
-    const acc_t ONE_SIXTH = 0.16666666666666666;
+    const mid_t ONE_SIXTH = 0.16666666666666666;
     if (x <= -3)
         return 0;
     if (x >= 3)
@@ -68,9 +68,11 @@ void load_input_tile(
 
 void load_layer_params_from_DRAM(
     wt_t weights[],
-    wt_t biases[],
+    sc_t scales[],
+    bs_t biases[],
     wt_t weights_buf[OUT_BUF_DEPTH][IN_BUF_DEPTH][K][K],
-    wt_t biases_buf[OUT_BUF_DEPTH],
+    sc_t scales_buf[OUT_BUF_DEPTH],
+    bs_t biases_buf[OUT_BUF_DEPTH],
     int kernel_group,
     int in_depth)
 {
@@ -89,6 +91,7 @@ void load_layer_params_from_DRAM(
                 }
             }
         }
+        scales_buf[n] = scales[out_ch];
         biases_buf[n] = biases[out_ch];
     }
 }
@@ -96,7 +99,8 @@ void load_layer_params_from_DRAM(
 void conv_3x3(
     fm_t X_buf[IN_BUF_DEPTH][IN_BUF_HW][IN_BUF_HW],
     wt_t W_buf[OUT_BUF_DEPTH][IN_BUF_DEPTH][K][K],
-    wt_t B_buf[OUT_BUF_DEPTH],
+    sc_t S_buf[OUT_BUF_DEPTH],
+    bs_t B_buf[OUT_BUF_DEPTH],
     fm_t Y_buf[OUT_BUF_DEPTH][OUT_BUF_HW][OUT_BUF_HW],
     int in_depth)
 {
@@ -105,7 +109,7 @@ void conv_3x3(
     acc_t acc[OUT_BUF_DEPTH][OUT_BUF_HW][OUT_BUF_HW];
 #pragma HLS ARRAY_PARTITION variable = acc complete dim = 1
 
-    // Start every output from its bias
+    // Clear the sums (the bias is added after scaling)
 INIT:
     for (int r = 0; r < OUT_BUF_HW; r++)
     {
@@ -115,13 +119,13 @@ INIT:
             for (int n = 0; n < OUT_BUF_DEPTH; n++)
             {
 #pragma HLS UNROLL
-                acc[n][r][c] = B_buf[n];
+                acc[n][r][c] = 0;
             }
         }
     }
 
-    // Each input pixel is multiplied by the weights of all OUT_BUF_DEPTH
-    // kernels in parallel (OUT_BUF_DEPTH MACs per cycle)
+    // Each input pixel is multiplied by the INT8 weights of all OUT_BUF_DEPTH
+    // kernels in parallel (OUT_BUF_DEPTH MACs per cycle). INT8 x fm_t is exact.
 MAC:
     for (int m = 0; m < in_depth; m++)
     {
@@ -148,17 +152,18 @@ MAC:
         }
     }
 
-    // Activation
+    // Scale + bias (dequantization and BatchNorm) + Hardswish.
+    // One output per cycle, so only one scale multiplier is needed.
 ACT:
-    for (int r = 0; r < OUT_BUF_HW; r++)
+    for (int n = 0; n < OUT_BUF_DEPTH; n++)
     {
-        for (int c = 0; c < OUT_BUF_HW; c++)
+        for (int r = 0; r < OUT_BUF_HW; r++)
         {
-#pragma HLS PIPELINE II = 1
-            for (int n = 0; n < OUT_BUF_DEPTH; n++)
+            for (int c = 0; c < OUT_BUF_HW; c++)
             {
-#pragma HLS UNROLL
-                Y_buf[n][r][c] = hardswish(acc[n][r][c]);
+#pragma HLS PIPELINE II = 1
+                mid_t y = (mid_t)(acc[n][r][c] * S_buf[n]) + B_buf[n];
+                Y_buf[n][r][c] = hardswish(y);
             }
         }
     }
@@ -191,7 +196,7 @@ void store_output_tile(
                 for (int j = 0; j < PHW; j++)
                 {
 #pragma HLS PIPELINE II = 2
-                    acc_t sum = (acc_t)out_fm_buf[n][2 * i][2 * j] + out_fm_buf[n][2 * i][2 * j + 1] + out_fm_buf[n][2 * i + 1][2 * j] + out_fm_buf[n][2 * i + 1][2 * j + 1];
+                    mid_t sum = (mid_t)out_fm_buf[n][2 * i][2 * j] + out_fm_buf[n][2 * i][2 * j + 1] + out_fm_buf[n][2 * i + 1][2 * j] + out_fm_buf[n][2 * i + 1][2 * j + 1];
                     out_fm[kernel_group * OUT_BUF_DEPTH + n][tr * PHW + i][tc * PHW + j] = (fm_t)(sum >> 2); // divide by 4
                 }
     }
@@ -206,7 +211,7 @@ void store_gap_tile(
 {
     for (int n = 0; n < OUT_BUF_DEPTH; n++)
     {
-        acc_t sum = 0;
+        mid_t sum = 0;
         for (int i = 0; i < OUT_BUF_HW; i++)
             for (int j = 0; j < OUT_BUF_HW; j++)
             {
@@ -223,7 +228,8 @@ void fc_layer(
     fm_t in[FC1_IN],
     fm_t out[FC1_IN],
     wt_t weights[],
-    wt_t biases[],
+    sc_t scales[],
+    bs_t biases[],
     int n_in,
     int n_out,
     bool use_hardswish)
@@ -231,16 +237,17 @@ void fc_layer(
     for (int o = 0; o < n_out; o++)
     {
 #pragma HLS LOOP_TRIPCOUNT min = 10 max = 256
-        acc_t sum = biases[o];
+        acc_t sum = 0;
         for (int i = 0; i < n_in; i++)
         {
 #pragma HLS LOOP_TRIPCOUNT min = 256 max = 512
 #pragma HLS PIPELINE II = 1
             sum += weights[o * n_in + i] * in[i];
         }
+        mid_t y = (mid_t)(sum * scales[o]) + biases[o];
         if (use_hardswish)
-            out[o] = hardswish(sum);
+            out[o] = hardswish(y);
         else
-            out[o] = (fm_t)sum;
+            out[o] = (fm_t)y;
     }
 }

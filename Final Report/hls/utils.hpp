@@ -10,7 +10,7 @@
 /**
  * @brief Hardswish: 0 for x <= -3, x for x >= 3, x * (x + 3) / 6 in between.
  */
-fm_t hardswish(acc_t x);
+fm_t hardswish(mid_t x);
 
 /**
  * @brief Copy the input image from DRAM to the on-chip feature map.
@@ -38,28 +38,33 @@ void load_input_tile(
     int in_hw);
 
 /**
- * @brief Load the weights and biases of one kernel group from DRAM.
+ * @brief Load the INT8 weights, scales and biases of one kernel group from DRAM.
  *
- * @param weights Weights of the layer in DRAM (flat, PyTorch order).
- * @param biases Biases of the layer in DRAM.
+ * @param weights INT8 weights of the layer in DRAM (flat, PyTorch order).
+ * @param scales Per output channel scales of the layer in DRAM.
+ * @param biases Per output channel biases of the layer in DRAM.
  * @param weights_buf Buffer for the kernel group's weights.
+ * @param scales_buf Buffer for the kernel group's scales.
  * @param biases_buf Buffer for the kernel group's biases.
  * @param kernel_group Index of the kernel group.
  * @param in_depth Number of input channels of the layer.
  */
 void load_layer_params_from_DRAM(
     wt_t weights[],
-    wt_t biases[],
+    sc_t scales[],
+    bs_t biases[],
     wt_t weights_buf[OUT_BUF_DEPTH][IN_BUF_DEPTH][K][K],
-    wt_t biases_buf[OUT_BUF_DEPTH],
+    sc_t scales_buf[OUT_BUF_DEPTH],
+    bs_t biases_buf[OUT_BUF_DEPTH],
     int kernel_group,
     int in_depth);
 
 /**
- * @brief 3x3 convolution + bias + Hardswish on one tile.
+ * @brief 3x3 convolution (INT8 weights) + scale + bias + Hardswish on one tile.
  *
  * @param X_buf Input tile buffer.
  * @param W_buf Weights buffer.
+ * @param S_buf Scales buffer.
  * @param B_buf Biases buffer.
  * @param Y_buf Output tile buffer.
  * @param in_depth Number of input channels of the layer.
@@ -67,7 +72,8 @@ void load_layer_params_from_DRAM(
 void conv_3x3(
     fm_t X_buf[IN_BUF_DEPTH][IN_BUF_HW][IN_BUF_HW],
     wt_t W_buf[OUT_BUF_DEPTH][IN_BUF_DEPTH][K][K],
-    wt_t B_buf[OUT_BUF_DEPTH],
+    sc_t S_buf[OUT_BUF_DEPTH],
+    bs_t B_buf[OUT_BUF_DEPTH],
     fm_t Y_buf[OUT_BUF_DEPTH][OUT_BUF_HW][OUT_BUF_HW],
     int in_depth);
 
@@ -103,11 +109,12 @@ void store_gap_tile(
     int kernel_group);
 
 /**
- * @brief Fully connected layer: out = weights * in + biases (+ Hardswish).
+ * @brief Fully connected layer: out = (weights * in) * scales + biases (+ Hardswish).
  *
  * @param in Input vector.
  * @param out Output vector.
- * @param weights Weights in DRAM, weights[o][i] at index o * n_in + i.
+ * @param weights INT8 weights in DRAM, weights[o][i] at index o * n_in + i.
+ * @param scales Per output scales in DRAM.
  * @param biases Biases in DRAM.
  * @param n_in Number of inputs.
  * @param n_out Number of outputs.
@@ -117,7 +124,8 @@ void fc_layer(
     fm_t in[FC1_IN],
     fm_t out[FC1_IN],
     wt_t weights[],
-    wt_t biases[],
+    sc_t scales[],
+    bs_t biases[],
     int n_in,
     int n_out,
     bool use_hardswish);
