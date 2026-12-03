@@ -104,6 +104,10 @@ typedef ap_fixed<32, 16> mid_t;
 #define OUT_BUF_DEPTH 16
 // OUT_BUF_HEIGHT/WIDTH
 #define OUT_BUF_HW TILE_HW
+// input channels computed per cycle in conv_3x3
+#define IN_PAR 2
+// kernel groups in the largest layer (conv3: 128 / 16 = 8)
+#define MAX_KG (C3 / OUT_BUF_DEPTH)
 
 /**
  * @brief Full VGGTiny inference for one CIFAR-10 image.

@@ -16,23 +16,27 @@ set C_modelArgList {
 	{ zext_ln52 int 6 regular  }
 	{ in_hw_offset_cast int 6 regular  }
 	{ bound4 int 14 regular  }
+	{ shl_ln4 int 5 regular  }
+	{ in_fm int 8 regular {array 65536 { 1 3 } 1 1 }  }
 	{ r_mid117 int 7 regular  }
 	{ and_ln65_3 int 1 regular  }
-	{ in_fm_buf int 8 regular {array 6400 { 0 3 } 0 1 }  }
+	{ in_fm_buf_0 int 8 regular {array 3200 { 0 3 } 0 1 }  }
+	{ in_fm_buf_1 int 8 regular {array 3200 { 0 3 } 0 1 }  }
 	{ zext_ln54 int 5 regular  }
-	{ in_fm int 8 regular {array 65536 { 1 3 } 1 1 }  }
 }
 set C_modelArgMapList {[ 
 	{ "Name" : "zext_ln52", "interface" : "wire", "bitwidth" : 6, "direction" : "READONLY"} , 
  	{ "Name" : "in_hw_offset_cast", "interface" : "wire", "bitwidth" : 6, "direction" : "READONLY"} , 
  	{ "Name" : "bound4", "interface" : "wire", "bitwidth" : 14, "direction" : "READONLY"} , 
+ 	{ "Name" : "shl_ln4", "interface" : "wire", "bitwidth" : 5, "direction" : "READONLY"} , 
+ 	{ "Name" : "in_fm", "interface" : "memory", "bitwidth" : 8, "direction" : "READONLY"} , 
  	{ "Name" : "r_mid117", "interface" : "wire", "bitwidth" : 7, "direction" : "READONLY"} , 
  	{ "Name" : "and_ln65_3", "interface" : "wire", "bitwidth" : 1, "direction" : "READONLY"} , 
- 	{ "Name" : "in_fm_buf", "interface" : "memory", "bitwidth" : 8, "direction" : "WRITEONLY"} , 
- 	{ "Name" : "zext_ln54", "interface" : "wire", "bitwidth" : 5, "direction" : "READONLY"} , 
- 	{ "Name" : "in_fm", "interface" : "memory", "bitwidth" : 8, "direction" : "READONLY"} ]}
+ 	{ "Name" : "in_fm_buf_0", "interface" : "memory", "bitwidth" : 8, "direction" : "WRITEONLY"} , 
+ 	{ "Name" : "in_fm_buf_1", "interface" : "memory", "bitwidth" : 8, "direction" : "WRITEONLY"} , 
+ 	{ "Name" : "zext_ln54", "interface" : "wire", "bitwidth" : 5, "direction" : "READONLY"} ]}
 # RTL Port declarations: 
-set portNum 19
+set portNum 24
 set portList { 
 	{ ap_clk sc_in sc_logic 1 clock -1 } 
 	{ ap_rst sc_in sc_logic 1 reset -1 active_high_sync } 
@@ -43,16 +47,21 @@ set portList {
 	{ zext_ln52 sc_in sc_lv 6 signal 0 } 
 	{ in_hw_offset_cast sc_in sc_lv 6 signal 1 } 
 	{ bound4 sc_in sc_lv 14 signal 2 } 
-	{ r_mid117 sc_in sc_lv 7 signal 3 } 
-	{ and_ln65_3 sc_in sc_lv 1 signal 4 } 
-	{ in_fm_buf_address0 sc_out sc_lv 13 signal 5 } 
-	{ in_fm_buf_ce0 sc_out sc_logic 1 signal 5 } 
-	{ in_fm_buf_we0 sc_out sc_logic 1 signal 5 } 
-	{ in_fm_buf_d0 sc_out sc_lv 8 signal 5 } 
-	{ zext_ln54 sc_in sc_lv 5 signal 6 } 
-	{ in_fm_address0 sc_out sc_lv 16 signal 7 } 
-	{ in_fm_ce0 sc_out sc_logic 1 signal 7 } 
-	{ in_fm_q0 sc_in sc_lv 8 signal 7 } 
+	{ shl_ln4 sc_in sc_lv 5 signal 3 } 
+	{ in_fm_address0 sc_out sc_lv 16 signal 4 } 
+	{ in_fm_ce0 sc_out sc_logic 1 signal 4 } 
+	{ in_fm_q0 sc_in sc_lv 8 signal 4 } 
+	{ r_mid117 sc_in sc_lv 7 signal 5 } 
+	{ and_ln65_3 sc_in sc_lv 1 signal 6 } 
+	{ in_fm_buf_0_address0 sc_out sc_lv 12 signal 7 } 
+	{ in_fm_buf_0_ce0 sc_out sc_logic 1 signal 7 } 
+	{ in_fm_buf_0_we0 sc_out sc_logic 1 signal 7 } 
+	{ in_fm_buf_0_d0 sc_out sc_lv 8 signal 7 } 
+	{ in_fm_buf_1_address0 sc_out sc_lv 12 signal 8 } 
+	{ in_fm_buf_1_ce0 sc_out sc_logic 1 signal 8 } 
+	{ in_fm_buf_1_we0 sc_out sc_logic 1 signal 8 } 
+	{ in_fm_buf_1_d0 sc_out sc_lv 8 signal 8 } 
+	{ zext_ln54 sc_in sc_lv 5 signal 9 } 
 }
 set NewPortList {[ 
 	{ "name": "ap_clk", "direction": "in", "datatype": "sc_logic", "bitwidth":1, "type": "clock", "bundle":{"name": "ap_clk", "role": "default" }} , 
@@ -64,16 +73,21 @@ set NewPortList {[
  	{ "name": "zext_ln52", "direction": "in", "datatype": "sc_lv", "bitwidth":6, "type": "signal", "bundle":{"name": "zext_ln52", "role": "default" }} , 
  	{ "name": "in_hw_offset_cast", "direction": "in", "datatype": "sc_lv", "bitwidth":6, "type": "signal", "bundle":{"name": "in_hw_offset_cast", "role": "default" }} , 
  	{ "name": "bound4", "direction": "in", "datatype": "sc_lv", "bitwidth":14, "type": "signal", "bundle":{"name": "bound4", "role": "default" }} , 
- 	{ "name": "r_mid117", "direction": "in", "datatype": "sc_lv", "bitwidth":7, "type": "signal", "bundle":{"name": "r_mid117", "role": "default" }} , 
- 	{ "name": "and_ln65_3", "direction": "in", "datatype": "sc_lv", "bitwidth":1, "type": "signal", "bundle":{"name": "and_ln65_3", "role": "default" }} , 
- 	{ "name": "in_fm_buf_address0", "direction": "out", "datatype": "sc_lv", "bitwidth":13, "type": "signal", "bundle":{"name": "in_fm_buf", "role": "address0" }} , 
- 	{ "name": "in_fm_buf_ce0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "in_fm_buf", "role": "ce0" }} , 
- 	{ "name": "in_fm_buf_we0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "in_fm_buf", "role": "we0" }} , 
- 	{ "name": "in_fm_buf_d0", "direction": "out", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "in_fm_buf", "role": "d0" }} , 
- 	{ "name": "zext_ln54", "direction": "in", "datatype": "sc_lv", "bitwidth":5, "type": "signal", "bundle":{"name": "zext_ln54", "role": "default" }} , 
+ 	{ "name": "shl_ln4", "direction": "in", "datatype": "sc_lv", "bitwidth":5, "type": "signal", "bundle":{"name": "shl_ln4", "role": "default" }} , 
  	{ "name": "in_fm_address0", "direction": "out", "datatype": "sc_lv", "bitwidth":16, "type": "signal", "bundle":{"name": "in_fm", "role": "address0" }} , 
  	{ "name": "in_fm_ce0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "in_fm", "role": "ce0" }} , 
- 	{ "name": "in_fm_q0", "direction": "in", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "in_fm", "role": "q0" }}  ]}
+ 	{ "name": "in_fm_q0", "direction": "in", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "in_fm", "role": "q0" }} , 
+ 	{ "name": "r_mid117", "direction": "in", "datatype": "sc_lv", "bitwidth":7, "type": "signal", "bundle":{"name": "r_mid117", "role": "default" }} , 
+ 	{ "name": "and_ln65_3", "direction": "in", "datatype": "sc_lv", "bitwidth":1, "type": "signal", "bundle":{"name": "and_ln65_3", "role": "default" }} , 
+ 	{ "name": "in_fm_buf_0_address0", "direction": "out", "datatype": "sc_lv", "bitwidth":12, "type": "signal", "bundle":{"name": "in_fm_buf_0", "role": "address0" }} , 
+ 	{ "name": "in_fm_buf_0_ce0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "in_fm_buf_0", "role": "ce0" }} , 
+ 	{ "name": "in_fm_buf_0_we0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "in_fm_buf_0", "role": "we0" }} , 
+ 	{ "name": "in_fm_buf_0_d0", "direction": "out", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "in_fm_buf_0", "role": "d0" }} , 
+ 	{ "name": "in_fm_buf_1_address0", "direction": "out", "datatype": "sc_lv", "bitwidth":12, "type": "signal", "bundle":{"name": "in_fm_buf_1", "role": "address0" }} , 
+ 	{ "name": "in_fm_buf_1_ce0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "in_fm_buf_1", "role": "ce0" }} , 
+ 	{ "name": "in_fm_buf_1_we0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "in_fm_buf_1", "role": "we0" }} , 
+ 	{ "name": "in_fm_buf_1_d0", "direction": "out", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "in_fm_buf_1", "role": "d0" }} , 
+ 	{ "name": "zext_ln54", "direction": "in", "datatype": "sc_lv", "bitwidth":5, "type": "signal", "bundle":{"name": "zext_ln54", "role": "default" }}  ]}
 
 set RtlHierarchyInfo {[
 	{"ID" : "0", "Level" : "0", "Path" : "`AUTOTB_DUT_INST", "Parent" : "", "Child" : ["1"],
@@ -82,7 +96,7 @@ set RtlHierarchyInfo {[
 		"ControlExist" : "1", "ap_start" : "1", "ap_ready" : "1", "ap_done" : "1", "ap_continue" : "0", "ap_idle" : "1", "real_start" : "0",
 		"Pipeline" : "None", "UnalignedPipeline" : "0", "RewindPipeline" : "0", "ProcessNetwork" : "0",
 		"II" : "0",
-		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "305", "EstimateLatencyMax" : "6405",
+		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "303", "EstimateLatencyMax" : "6403",
 		"Combinational" : "0",
 		"Datapath" : "0",
 		"ClockEnable" : "0",
@@ -94,14 +108,16 @@ set RtlHierarchyInfo {[
 			{"Name" : "zext_ln52", "Type" : "None", "Direction" : "I"},
 			{"Name" : "in_hw_offset_cast", "Type" : "None", "Direction" : "I"},
 			{"Name" : "bound4", "Type" : "None", "Direction" : "I"},
+			{"Name" : "shl_ln4", "Type" : "None", "Direction" : "I"},
+			{"Name" : "in_fm", "Type" : "Memory", "Direction" : "I"},
 			{"Name" : "r_mid117", "Type" : "None", "Direction" : "I"},
 			{"Name" : "and_ln65_3", "Type" : "None", "Direction" : "I"},
-			{"Name" : "in_fm_buf", "Type" : "Memory", "Direction" : "O"},
-			{"Name" : "zext_ln54", "Type" : "None", "Direction" : "I"},
-			{"Name" : "in_fm", "Type" : "Memory", "Direction" : "I"}],
+			{"Name" : "in_fm_buf_0", "Type" : "Memory", "Direction" : "O"},
+			{"Name" : "in_fm_buf_1", "Type" : "Memory", "Direction" : "O"},
+			{"Name" : "zext_ln54", "Type" : "None", "Direction" : "I"}],
 		"Loop" : [
 			{"Name" : "VITIS_LOOP_54_1_VITIS_LOOP_57_2_VITIS_LOOP_59_3", "PipelineType" : "UPC",
-				"LoopDec" : {"FSMBitwidth" : "1", "FirstState" : "ap_ST_fsm_pp0_stage0", "FirstStateIter" : "ap_enable_reg_pp0_iter0", "FirstStateBlock" : "ap_block_pp0_stage0_subdone", "LastState" : "ap_ST_fsm_pp0_stage0", "LastStateIter" : "ap_enable_reg_pp0_iter4", "LastStateBlock" : "ap_block_pp0_stage0_subdone", "QuitState" : "ap_ST_fsm_pp0_stage0", "QuitStateIter" : "ap_enable_reg_pp0_iter4", "QuitStateBlock" : "ap_block_pp0_stage0_subdone", "OneDepthLoop" : "0", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
+				"LoopDec" : {"FSMBitwidth" : "1", "FirstState" : "ap_ST_fsm_pp0_stage0", "FirstStateIter" : "ap_enable_reg_pp0_iter1", "FirstStateBlock" : "ap_block_pp0_stage0_subdone", "LastState" : "ap_ST_fsm_pp0_stage0", "LastStateIter" : "ap_enable_reg_pp0_iter3", "LastStateBlock" : "ap_block_pp0_stage0_subdone", "QuitState" : "ap_ST_fsm_pp0_stage0", "QuitStateIter" : "ap_enable_reg_pp0_iter2", "QuitStateBlock" : "ap_block_pp0_stage0_subdone", "OneDepthLoop" : "0", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
 	{"ID" : "1", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.flow_control_loop_pipe_sequential_init_U", "Parent" : "0"}]}
 
 
@@ -110,17 +126,19 @@ set ArgLastReadFirstWriteLatency {
 		zext_ln52 {Type I LastRead 0 FirstWrite -1}
 		in_hw_offset_cast {Type I LastRead 0 FirstWrite -1}
 		bound4 {Type I LastRead 0 FirstWrite -1}
+		shl_ln4 {Type I LastRead 0 FirstWrite -1}
+		in_fm {Type I LastRead 2 FirstWrite -1}
 		r_mid117 {Type I LastRead 0 FirstWrite -1}
 		and_ln65_3 {Type I LastRead 0 FirstWrite -1}
-		in_fm_buf {Type O LastRead -1 FirstWrite 4}
-		zext_ln54 {Type I LastRead 0 FirstWrite -1}
-		in_fm {Type I LastRead 2 FirstWrite -1}}}
+		in_fm_buf_0 {Type O LastRead -1 FirstWrite 3}
+		in_fm_buf_1 {Type O LastRead -1 FirstWrite 3}
+		zext_ln54 {Type I LastRead 0 FirstWrite -1}}}
 
 set hasDtUnsupportedChannel 0
 
 set PerformanceInfo {[
-	{"Name" : "Latency", "Min" : "305", "Max" : "6405"}
-	, {"Name" : "Interval", "Min" : "305", "Max" : "6405"}
+	{"Name" : "Latency", "Min" : "303", "Max" : "6403"}
+	, {"Name" : "Interval", "Min" : "303", "Max" : "6403"}
 ]}
 
 set PipelineEnableSignalInfo {[
@@ -131,9 +149,11 @@ set Spec2ImplPortList {
 	zext_ln52 { ap_none {  { zext_ln52 in_data 0 6 } } }
 	in_hw_offset_cast { ap_none {  { in_hw_offset_cast in_data 0 6 } } }
 	bound4 { ap_none {  { bound4 in_data 0 14 } } }
+	shl_ln4 { ap_none {  { shl_ln4 in_data 0 5 } } }
+	in_fm { ap_memory {  { in_fm_address0 mem_address 1 16 }  { in_fm_ce0 mem_ce 1 1 }  { in_fm_q0 in_data 0 8 } } }
 	r_mid117 { ap_none {  { r_mid117 in_data 0 7 } } }
 	and_ln65_3 { ap_none {  { and_ln65_3 in_data 0 1 } } }
-	in_fm_buf { ap_memory {  { in_fm_buf_address0 mem_address 1 13 }  { in_fm_buf_ce0 mem_ce 1 1 }  { in_fm_buf_we0 mem_we 1 1 }  { in_fm_buf_d0 mem_din 1 8 } } }
+	in_fm_buf_0 { ap_memory {  { in_fm_buf_0_address0 mem_address 1 12 }  { in_fm_buf_0_ce0 mem_ce 1 1 }  { in_fm_buf_0_we0 mem_we 1 1 }  { in_fm_buf_0_d0 mem_din 1 8 } } }
+	in_fm_buf_1 { ap_memory {  { in_fm_buf_1_address0 mem_address 1 12 }  { in_fm_buf_1_ce0 mem_ce 1 1 }  { in_fm_buf_1_we0 mem_we 1 1 }  { in_fm_buf_1_d0 mem_din 1 8 } } }
 	zext_ln54 { ap_none {  { zext_ln54 in_data 0 5 } } }
-	in_fm { ap_memory {  { in_fm_address0 mem_address 1 16 }  { in_fm_ce0 mem_ce 1 1 }  { in_fm_q0 in_data 0 8 } } }
 }

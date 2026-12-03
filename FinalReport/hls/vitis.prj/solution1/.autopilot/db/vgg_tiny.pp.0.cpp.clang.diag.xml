@@ -381,7 +381,7 @@
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
-      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=array_partition_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=vgg_tiny_XLX_SEP_ PragmaOptions=variable = conv_wt_buf complete dim = 1_XLX_SEP_</string>
+      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=array_partition_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=vgg_tiny_XLX_SEP_ PragmaOptions=variable = conv_wt_all complete dim = 2_XLX_SEP_</string>
       <key>ID</key>
       <integer>5471</integer>
       <key>WarningOption</key>
@@ -397,7 +397,7 @@
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
-      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=array_partition_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=vgg_tiny_XLX_SEP_ PragmaOptions=variable = conv_bias_buf complete dim = 1_XLX_SEP_</string>
+      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=array_partition_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=vgg_tiny_XLX_SEP_ PragmaOptions=variable = conv_wt_all cyclic factor = 2 dim = 3_XLX_SEP_</string>
       <key>ID</key>
       <integer>5471</integer>
       <key>WarningOption</key>
@@ -413,6 +413,22 @@
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
+      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=array_partition_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=vgg_tiny_XLX_SEP_ PragmaOptions=variable = conv_bias_all complete dim = 2_XLX_SEP_</string>
+      <key>ID</key>
+      <integer>5471</integer>
+      <key>WarningOption</key>
+      <string>dump-hls-pragmas</string>
+    </dict>
+    <dict>
+      <key>level</key>
+      <string>warning</string>
+      <key>filename</key>
+      <string>vgg_tiny.cpp</string>
+      <key>line</key>
+      <integer>71</integer>
+      <key>column</key>
+      <integer>9</integer>
+      <key>message</key>
       <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=array_partition_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=vgg_tiny_XLX_SEP_ PragmaOptions=variable = conv_out_buf complete dim = 1_XLX_SEP_</string>
       <key>ID</key>
       <integer>5471</integer>
@@ -425,7 +441,23 @@
       <key>filename</key>
       <string>vgg_tiny.cpp</string>
       <key>line</key>
-      <integer>136</integer>
+      <integer>72</integer>
+      <key>column</key>
+      <integer>9</integer>
+      <key>message</key>
+      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=array_partition_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=vgg_tiny_XLX_SEP_ PragmaOptions=variable = conv_in_buf cyclic factor = 2 dim = 1_XLX_SEP_</string>
+      <key>ID</key>
+      <integer>5471</integer>
+      <key>WarningOption</key>
+      <string>dump-hls-pragmas</string>
+    </dict>
+    <dict>
+      <key>level</key>
+      <string>warning</string>
+      <key>filename</key>
+      <string>vgg_tiny.cpp</string>
+      <key>line</key>
+      <integer>138</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>

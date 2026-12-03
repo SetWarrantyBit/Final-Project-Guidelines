@@ -47,66 +47,66 @@ Diagnostics:
         Length:          0
         ReplacementText: 'VITIS_LOOP_1245_1: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_80_1:  '
-    FileOffset:      80
-    FilePath:        vgg_tiny.cpp
-    Replacements:    
-      - FilePath:        /home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/FinalReport/hls/vitis.prj/solution1/.autopilot/db/vgg_tiny.pp.0.cpp
-        Offset:          1733332
-        Length:          0
-        ReplacementText: 'VITIS_LOOP_80_1: '
-  - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_83_2:  '
+    Message:         'Added loop label VITIS_LOOP_83_1:  '
     FileOffset:      83
     FilePath:        vgg_tiny.cpp
     Replacements:    
       - FilePath:        /home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/FinalReport/hls/vitis.prj/solution1/.autopilot/db/vgg_tiny.pp.0.cpp
-        Offset:          1733455
+        Offset:          1733693
         Length:          0
-        ReplacementText: 'VITIS_LOOP_83_2: '
+        ReplacementText: 'VITIS_LOOP_83_1: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_98_3:  '
-    FileOffset:      98
+    Message:         'Added loop label VITIS_LOOP_86_2:  '
+    FileOffset:      86
     FilePath:        vgg_tiny.cpp
     Replacements:    
       - FilePath:        /home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/FinalReport/hls/vitis.prj/solution1/.autopilot/db/vgg_tiny.pp.0.cpp
-        Offset:          1733916
+        Offset:          1733816
         Length:          0
-        ReplacementText: 'VITIS_LOOP_98_3: '
+        ReplacementText: 'VITIS_LOOP_86_2: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_101_4:  '
+    Message:         'Added loop label VITIS_LOOP_101_3:  '
     FileOffset:      101
     FilePath:        vgg_tiny.cpp
     Replacements:    
       - FilePath:        /home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/FinalReport/hls/vitis.prj/solution1/.autopilot/db/vgg_tiny.pp.0.cpp
-        Offset:          1734040
+        Offset:          1734259
         Length:          0
-        ReplacementText: 'VITIS_LOOP_101_4: '
+        ReplacementText: 'VITIS_LOOP_101_3: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_116_5:  '
-    FileOffset:      116
+    Message:         'Added loop label VITIS_LOOP_104_4:  '
+    FileOffset:      104
     FilePath:        vgg_tiny.cpp
     Replacements:    
       - FilePath:        /home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/FinalReport/hls/vitis.prj/solution1/.autopilot/db/vgg_tiny.pp.0.cpp
-        Offset:          1734502
+        Offset:          1734383
         Length:          0
-        ReplacementText: 'VITIS_LOOP_116_5: '
+        ReplacementText: 'VITIS_LOOP_104_4: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_119_6:  '
+    Message:         'Added loop label VITIS_LOOP_119_5:  '
     FileOffset:      119
     FilePath:        vgg_tiny.cpp
     Replacements:    
       - FilePath:        /home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/FinalReport/hls/vitis.prj/solution1/.autopilot/db/vgg_tiny.pp.0.cpp
-        Offset:          1734626
+        Offset:          1734827
         Length:          0
-        ReplacementText: 'VITIS_LOOP_119_6: '
+        ReplacementText: 'VITIS_LOOP_119_5: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_134_7:  '
-    FileOffset:      134
+    Message:         'Added loop label VITIS_LOOP_122_6:  '
+    FileOffset:      122
     FilePath:        vgg_tiny.cpp
     Replacements:    
       - FilePath:        /home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/FinalReport/hls/vitis.prj/solution1/.autopilot/db/vgg_tiny.pp.0.cpp
-        Offset:          1735188
+        Offset:          1734951
         Length:          0
-        ReplacementText: 'VITIS_LOOP_134_7: '
+        ReplacementText: 'VITIS_LOOP_122_6: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_136_7:  '
+    FileOffset:      136
+    FilePath:        vgg_tiny.cpp
+    Replacements:    
+      - FilePath:        /home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/FinalReport/hls/vitis.prj/solution1/.autopilot/db/vgg_tiny.pp.0.cpp
+        Offset:          1735377
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_136_7: '
 ...

@@ -11,26 +11,7 @@ if {${::AESL::PGuard_autoexp_gen}} {
 if {${::AESL::PGuard_autoexp_gen}} {
 if {[info proc ::AESL_LIB_XILADAPTER::xil_bram_gen] == "::AESL_LIB_XILADAPTER::xil_bram_gen"} {
 eval "::AESL_LIB_XILADAPTER::xil_bram_gen { \
-    id 10 \
-    name in_fm_buf \
-    reset_level 1 \
-    sync_rst true \
-    dir O \
-    corename in_fm_buf \
-    op interface \
-    ports { in_fm_buf_address0 { O 13 vector } in_fm_buf_ce0 { O 1 bit } in_fm_buf_we0 { O 1 bit } in_fm_buf_d0 { O 8 vector } } \
-} "
-} else {
-puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored generation of bus interface for 'in_fm_buf'"
-}
-}
-
-
-# XIL_BRAM:
-if {${::AESL::PGuard_autoexp_gen}} {
-if {[info proc ::AESL_LIB_XILADAPTER::xil_bram_gen] == "::AESL_LIB_XILADAPTER::xil_bram_gen"} {
-eval "::AESL_LIB_XILADAPTER::xil_bram_gen { \
-    id 12 \
+    id 103 \
     name in_fm \
     reset_level 1 \
     sync_rst true \
@@ -45,10 +26,48 @@ puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored ge
 }
 
 
+# XIL_BRAM:
+if {${::AESL::PGuard_autoexp_gen}} {
+if {[info proc ::AESL_LIB_XILADAPTER::xil_bram_gen] == "::AESL_LIB_XILADAPTER::xil_bram_gen"} {
+eval "::AESL_LIB_XILADAPTER::xil_bram_gen { \
+    id 106 \
+    name in_fm_buf_0 \
+    reset_level 1 \
+    sync_rst true \
+    dir O \
+    corename in_fm_buf_0 \
+    op interface \
+    ports { in_fm_buf_0_address0 { O 12 vector } in_fm_buf_0_ce0 { O 1 bit } in_fm_buf_0_we0 { O 1 bit } in_fm_buf_0_d0 { O 8 vector } } \
+} "
+} else {
+puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored generation of bus interface for 'in_fm_buf_0'"
+}
+}
+
+
+# XIL_BRAM:
+if {${::AESL::PGuard_autoexp_gen}} {
+if {[info proc ::AESL_LIB_XILADAPTER::xil_bram_gen] == "::AESL_LIB_XILADAPTER::xil_bram_gen"} {
+eval "::AESL_LIB_XILADAPTER::xil_bram_gen { \
+    id 107 \
+    name in_fm_buf_1 \
+    reset_level 1 \
+    sync_rst true \
+    dir O \
+    corename in_fm_buf_1 \
+    op interface \
+    ports { in_fm_buf_1_address0 { O 12 vector } in_fm_buf_1_ce0 { O 1 bit } in_fm_buf_1_we0 { O 1 bit } in_fm_buf_1_d0 { O 8 vector } } \
+} "
+} else {
+puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored generation of bus interface for 'in_fm_buf_1'"
+}
+}
+
+
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 5 \
+    id 99 \
     name zext_ln52 \
     type other \
     dir I \
@@ -63,7 +82,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 6 \
+    id 100 \
     name in_hw_offset_cast \
     type other \
     dir I \
@@ -78,7 +97,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 7 \
+    id 101 \
     name bound4 \
     type other \
     dir I \
@@ -93,7 +112,22 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 8 \
+    id 102 \
+    name shl_ln4 \
+    type other \
+    dir I \
+    reset_level 1 \
+    sync_rst true \
+    corename dc_shl_ln4 \
+    op interface \
+    ports { shl_ln4 { I 5 vector } } \
+} "
+}
+
+# Direct connection:
+if {${::AESL::PGuard_autoexp_gen}} {
+eval "cg_default_interface_gen_dc { \
+    id 104 \
     name r_mid117 \
     type other \
     dir I \
@@ -108,7 +142,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 9 \
+    id 105 \
     name and_ln65_3 \
     type other \
     dir I \
@@ -123,7 +157,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 11 \
+    id 108 \
     name zext_ln54 \
     type other \
     dir I \

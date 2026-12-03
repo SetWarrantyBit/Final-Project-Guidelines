@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'store_output_tile'" level="0">
-<item name = "Date">Thu Dec  3 16:58:27 2026
+<item name = "Date">Thu Dec  3 17:46:01 2026
 </item>
 <item name = "Version">2022.2 (Build 3670227 on Oct 13 2022)</item>
 <item name = "Project">vitis.prj</item>
@@ -31,8 +31,8 @@
 <section name = "" level="1">
 <item name = "Instance"><table name="" hasTotal="0">
 <keys size="9">Instance, Module, min, max, min, max, min, max, Type</keys>
-<column name="grp_store_output_tile_Pipeline_VITIS_LOOP_187_1_VITIS_LOOP_188_2_VITIS_LOOP_189_3_fu_88">store_output_tile_Pipeline_VITIS_LOOP_187_1_VITIS_LOOP_188_2_VITIS_LOOP_189_3, 1028, 1028, 10.280 us, 10.280 us, 1028, 1028, no</column>
-<column name="grp_store_output_tile_Pipeline_VITIS_LOOP_199_4_VITIS_LOOP_200_5_VITIS_LOOP_201_6_fu_129">store_output_tile_Pipeline_VITIS_LOOP_199_4_VITIS_LOOP_200_5_VITIS_LOOP_201_6, 517, 517, 5.170 us, 5.170 us, 517, 517, no</column>
+<column name="grp_store_output_tile_Pipeline_VITIS_LOOP_223_1_VITIS_LOOP_224_2_VITIS_LOOP_225_3_fu_88">store_output_tile_Pipeline_VITIS_LOOP_223_1_VITIS_LOOP_224_2_VITIS_LOOP_225_3, 1028, 1028, 10.280 us, 10.280 us, 1028, 1028, no</column>
+<column name="grp_store_output_tile_Pipeline_VITIS_LOOP_235_4_VITIS_LOOP_236_5_VITIS_LOOP_237_6_fu_129">store_output_tile_Pipeline_VITIS_LOOP_235_4_VITIS_LOOP_236_5_VITIS_LOOP_237_6, 517, 517, 5.170 us, 5.170 us, 517, 517, no</column>
 </table>
 </item>
 <item name = "Loop"><table name="" hasTotal="0">
@@ -63,8 +63,8 @@
 <section name = "" level="1">
 <item name = "Instance"><table name="" hasTotal="1">
 <keys size="7">Instance, Module, BRAM_18K, DSP, FF, LUT, URAM</keys>
-<column name="grp_store_output_tile_Pipeline_VITIS_LOOP_187_1_VITIS_LOOP_188_2_VITIS_LOOP_189_3_fu_88">store_output_tile_Pipeline_VITIS_LOOP_187_1_VITIS_LOOP_188_2_VITIS_LOOP_189_3, 0, 0, 88, 409, 0</column>
-<column name="grp_store_output_tile_Pipeline_VITIS_LOOP_199_4_VITIS_LOOP_200_5_VITIS_LOOP_201_6_fu_129">store_output_tile_Pipeline_VITIS_LOOP_199_4_VITIS_LOOP_200_5_VITIS_LOOP_201_6, 0, 0, 132, 1090, 0</column>
+<column name="grp_store_output_tile_Pipeline_VITIS_LOOP_223_1_VITIS_LOOP_224_2_VITIS_LOOP_225_3_fu_88">store_output_tile_Pipeline_VITIS_LOOP_223_1_VITIS_LOOP_224_2_VITIS_LOOP_225_3, 0, 0, 88, 409, 0</column>
+<column name="grp_store_output_tile_Pipeline_VITIS_LOOP_235_4_VITIS_LOOP_236_5_VITIS_LOOP_237_6_fu_129">store_output_tile_Pipeline_VITIS_LOOP_235_4_VITIS_LOOP_236_5_VITIS_LOOP_237_6, 0, 0, 132, 1090, 0</column>
 </table>
 </item>
 <item name = "DSP"><table name="" hasTotal="0">
@@ -144,8 +144,8 @@
 <item name = "Register"><table name="" hasTotal="1">
 <keys size="5">Name, FF, LUT, Bits, Const Bits</keys>
 <column name="ap_CS_fsm">2, 0, 2, 0</column>
-<column name="grp_store_output_tile_Pipeline_VITIS_LOOP_187_1_VITIS_LOOP_188_2_VITIS_LOOP_189_3_fu_88_ap_start_reg">1, 0, 1, 0</column>
-<column name="grp_store_output_tile_Pipeline_VITIS_LOOP_199_4_VITIS_LOOP_200_5_VITIS_LOOP_201_6_fu_129_ap_start_reg">1, 0, 1, 0</column>
+<column name="grp_store_output_tile_Pipeline_VITIS_LOOP_223_1_VITIS_LOOP_224_2_VITIS_LOOP_225_3_fu_88_ap_start_reg">1, 0, 1, 0</column>
+<column name="grp_store_output_tile_Pipeline_VITIS_LOOP_235_4_VITIS_LOOP_236_5_VITIS_LOOP_237_6_fu_129_ap_start_reg">1, 0, 1, 0</column>
 <column name="mul1_reg_236">3, 0, 5, 2</column>
 <column name="mul2_reg_241">3, 0, 5, 2</column>
 <column name="mul3_reg_226">3, 0, 6, 3</column>

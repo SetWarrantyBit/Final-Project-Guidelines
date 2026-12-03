@@ -61,19 +61,22 @@ void vgg_tiny(
 
     // Tile buffers (same as Lab 4)
     fm_t conv_in_buf[IN_BUF_DEPTH][IN_BUF_HW][IN_BUF_HW];
-    wt_t conv_wt_buf[OUT_BUF_DEPTH][IN_BUF_DEPTH][K][K];
-    sc_t conv_scale_buf[OUT_BUF_DEPTH];
-    bs_t conv_bias_buf[OUT_BUF_DEPTH];
+    wt_t conv_wt_all[MAX_KG][OUT_BUF_DEPTH][IN_BUF_DEPTH][K][K];
+    sc_t conv_scale_all[MAX_KG][OUT_BUF_DEPTH];
+    bs_t conv_bias_all[MAX_KG][OUT_BUF_DEPTH];
     fm_t conv_out_buf[OUT_BUF_DEPTH][OUT_BUF_HW][OUT_BUF_HW];
-#pragma HLS ARRAY_PARTITION variable = conv_wt_buf complete dim = 1
-#pragma HLS ARRAY_PARTITION variable = conv_bias_buf complete dim = 1
+#pragma HLS ARRAY_PARTITION variable = conv_wt_all complete dim = 2
+#pragma HLS ARRAY_PARTITION variable = conv_wt_all cyclic factor = IN_PAR dim = 3
+#pragma HLS ARRAY_PARTITION variable = conv_bias_all complete dim = 2
 #pragma HLS ARRAY_PARTITION variable = conv_out_buf complete dim = 1
+#pragma HLS ARRAY_PARTITION variable = conv_in_buf cyclic factor = IN_PAR dim = 1
 
     load_image_from_DRAM(input_fm, fm_a);
 
     //--------------------------------------------------------------------------
     // conv1: fm_a (3x32x32) -> fm_b (64x32x32)
     //--------------------------------------------------------------------------
+    load_all_weights(conv1_weights, conv1_scales, conv1_biases, conv_wt_all, conv_scale_all, conv_bias_all, C1, IMG_C);
 CONV1:
     for (int tr = 0; tr < NUM_TILE_RC1; tr++)
     {
@@ -82,8 +85,7 @@ CONV1:
             load_input_tile(fm_a, conv_in_buf, tr, tc, IMG_C, HW1);
             for (int kg = 0; kg < C1 / OUT_BUF_DEPTH; kg++)
             {
-                load_layer_params_from_DRAM(conv1_weights, conv1_scales, conv1_biases, conv_wt_buf, conv_scale_buf, conv_bias_buf, kg, IMG_C);
-                conv_3x3(conv_in_buf, conv_wt_buf, conv_scale_buf, conv_bias_buf, conv_out_buf, IMG_C);
+                conv_3x3(conv_in_buf, conv_wt_all, conv_scale_all, conv_bias_all, conv_out_buf, kg, IMG_C);
                 store_output_tile(conv_out_buf, fm_b, tr, tc, kg, false);
             }
         }
@@ -92,6 +94,7 @@ CONV1:
     //--------------------------------------------------------------------------
     // conv2 + AvgPool2: fm_b (64x32x32) -> fm_a (64x16x16)
     //--------------------------------------------------------------------------
+    load_all_weights(conv2_weights, conv2_scales, conv2_biases, conv_wt_all, conv_scale_all, conv_bias_all, C2, C1);
 CONV2:
     for (int tr = 0; tr < NUM_TILE_RC1; tr++)
     {
@@ -100,8 +103,7 @@ CONV2:
             load_input_tile(fm_b, conv_in_buf, tr, tc, C1, HW1);
             for (int kg = 0; kg < C2 / OUT_BUF_DEPTH; kg++)
             {
-                load_layer_params_from_DRAM(conv2_weights, conv2_scales, conv2_biases, conv_wt_buf, conv_scale_buf, conv_bias_buf, kg, C1);
-                conv_3x3(conv_in_buf, conv_wt_buf, conv_scale_buf, conv_bias_buf, conv_out_buf, C1);
+                conv_3x3(conv_in_buf, conv_wt_all, conv_scale_all, conv_bias_all, conv_out_buf, kg, C1);
                 store_output_tile(conv_out_buf, fm_a, tr, tc, kg, true);
             }
         }
@@ -110,6 +112,7 @@ CONV2:
     //--------------------------------------------------------------------------
     // conv3 + AvgPool2 + GAP(2): fm_a (64x16x16) -> fc_in (128x2x2 = 512)
     //--------------------------------------------------------------------------
+    load_all_weights(conv3_weights, conv3_scales, conv3_biases, conv_wt_all, conv_scale_all, conv_bias_all, C3, C2);
 CONV3:
     for (int tr = 0; tr < NUM_TILE_RC3; tr++)
     {
@@ -118,8 +121,7 @@ CONV3:
             load_input_tile(fm_a, conv_in_buf, tr, tc, C2, HW3);
             for (int kg = 0; kg < C3 / OUT_BUF_DEPTH; kg++)
             {
-                load_layer_params_from_DRAM(conv3_weights, conv3_scales, conv3_biases, conv_wt_buf, conv_scale_buf, conv_bias_buf, kg, C2);
-                conv_3x3(conv_in_buf, conv_wt_buf, conv_scale_buf, conv_bias_buf, conv_out_buf, C2);
+                conv_3x3(conv_in_buf, conv_wt_all, conv_scale_all, conv_bias_all, conv_out_buf, kg, C2);
                 store_gap_tile(conv_out_buf, fc_in, tr, tc, kg);
             }
         }

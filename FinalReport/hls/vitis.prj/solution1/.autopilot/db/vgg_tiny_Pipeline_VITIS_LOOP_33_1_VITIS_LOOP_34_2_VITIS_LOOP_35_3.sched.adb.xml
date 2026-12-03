@@ -718,7 +718,7 @@ for.inc.i:6 %add_ln33_2 = add i12 %indvar_flatten17_load, i12 1
 
 <Node id="27" bw="0" op_0_bw="1" op_1_bw="0" op_2_bw="0">
 <![CDATA[
-for.inc.i:7 %br_ln33 = br i1 %icmp_ln33, void %for.inc22.i, void %VITIS_LOOP_80_1.preheader.exitStub
+for.inc.i:7 %br_ln33 = br i1 %icmp_ln33, void %for.inc22.i, void %_Z20load_image_from_DRAMPA32_A32_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EES5_.exit.exitStub
 
 ]]></Node>
 <StgValue><ssdm name="br_ln33"/></StgValue>
@@ -2649,7 +2649,7 @@ for.inc22.i:45 %fm_addr_read = read i16 @_ssdm_op_Read.m_axi.i16P1A, i16 %fm_add
 
 <Node id="91" bw="0">
 <![CDATA[
-VITIS_LOOP_80_1.preheader.exitStub:0 %ret_ln0 = ret
+_Z20load_image_from_DRAMPA32_A32_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EES5_.exit.exitStub:0 %ret_ln0 = ret
 
 ]]></Node>
 <StgValue><ssdm name="ret_ln0"/></StgValue>

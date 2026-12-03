@@ -12,8 +12,8 @@ entity vgg_tiny_conv_in_buf_V_RAM_AUTO_1R1W is
     generic(
         MEM_TYPE        : string    := "auto"; 
         DataWidth       : integer   := 8; 
-        AddressWidth    : integer   := 13;
-        AddressRange    : integer   := 6400
+        AddressWidth    : integer   := 12;
+        AddressRange    : integer   := 3200
     ); 
     port (
         address0    : in std_logic_vector(AddressWidth-1 downto 0); 

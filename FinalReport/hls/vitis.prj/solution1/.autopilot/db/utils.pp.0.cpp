@@ -38360,7 +38360,7 @@ typedef ap_fixed<32, 1> sc_t;
 typedef ap_fixed<24, 6, AP_RND, AP_SAT> bs_t;
 typedef ap_fixed<32, 24> acc_t;
 typedef ap_fixed<32, 16> mid_t;
-# 115 "./vgg_tiny.hpp"
+# 119 "./vgg_tiny.hpp"
 void vgg_tiny(
     fm_t input_fm[3][32][32],
     wt_t conv1_weights[64 * 3 * 3 * 3],
@@ -38413,25 +38413,26 @@ void load_input_tile(
     int tc,
     int in_depth,
     int in_hw);
-# 79 "./utils.hpp"
-void load_layer_params_from_DRAM(
+# 88 "./utils.hpp"
+void load_all_weights(
     wt_t weights[],
     sc_t scales[],
     bs_t biases[],
-    wt_t weights_buf[16][64][3][3],
-    sc_t scales_buf[16],
-    bs_t biases_buf[16],
-    int kernel_group,
+    wt_t W_all[(128 / 16)][16][64][3][3],
+    sc_t S_all[(128 / 16)][16],
+    bs_t B_all[(128 / 16)][16],
+    int out_depth,
     int in_depth);
-# 99 "./utils.hpp"
+# 115 "./utils.hpp"
 void conv_3x3(
     fm_t X_buf[64][(8 + (2 * 1))][(8 + (2 * 1))],
-    wt_t W_buf[16][64][3][3],
-    sc_t S_buf[16],
-    bs_t B_buf[16],
+    wt_t W_all[(128 / 16)][16][64][3][3],
+    sc_t S_all[(128 / 16)][16],
+    bs_t B_all[(128 / 16)][16],
     fm_t Y_buf[16][8][8],
+    int kg,
     int in_depth);
-# 117 "./utils.hpp"
+# 134 "./utils.hpp"
 void store_output_tile(
     fm_t out_fm_buf[16][8][8],
     fm_t out_fm[64][32][32],
@@ -38452,7 +38453,7 @@ void store_gap_tile(
     int tr,
     int tc,
     int kernel_group);
-# 152 "./utils.hpp"
+# 169 "./utils.hpp"
 template <typename IN_T, typename OUT_T>
 void fc_layer(
     IN_T in[512],
@@ -38527,43 +38528,44 @@ void load_input_tile(
         }
     }
 }
-
-void load_layer_params_from_DRAM(
+# 103 "utils.cpp"
+void load_all_weights(
     wt_t weights[],
     sc_t scales[],
     bs_t biases[],
-    wt_t weights_buf[16][64][3][3],
-    sc_t scales_buf[16],
-    bs_t biases_buf[16],
-    int kernel_group,
+    wt_t W_all[(128 / 16)][16][64][3][3],
+    sc_t S_all[(128 / 16)][16],
+    bs_t B_all[(128 / 16)][16],
+    int out_depth,
     int in_depth)
 {
-    VITIS_LOOP_84_1: for (int n = 0; n < 16; n++)
+    VITIS_LOOP_113_1: for (int o = 0; o < out_depth; o++)
     {
-        int out_ch = kernel_group * 16 + n;
-        VITIS_LOOP_87_2: for (int m = 0; m < in_depth; m++)
+#pragma HLS LOOP_TRIPCOUNT min = 64 max = 128
+ int kg = o / 16;
+        int n = o % 16;
+        VITIS_LOOP_118_2: for (int m = 0; m < in_depth; m++)
         {
 #pragma HLS LOOP_TRIPCOUNT min = 3 max = 64
- VITIS_LOOP_90_3: for (int kr = 0; kr < 3; kr++)
-            {
-                VITIS_LOOP_92_4: for (int kc = 0; kc < 3; kc++)
+ VITIS_LOOP_121_3: for (int kr = 0; kr < 3; kr++)
+                VITIS_LOOP_122_4: for (int kc = 0; kc < 3; kc++)
                 {
 #pragma HLS PIPELINE II = 1
- weights_buf[n][m][kr][kc] = weights[((out_ch * in_depth + m) * 3 + kr) * 3 + kc];
+ W_all[kg][n][m][kr][kc] = weights[((o * in_depth + m) * 3 + kr) * 3 + kc];
                 }
-            }
         }
-        scales_buf[n] = scales[out_ch];
-        biases_buf[n] = biases[out_ch];
+        S_all[kg][n] = scales[o];
+        B_all[kg][n] = biases[o];
     }
 }
 
 void conv_3x3(
     fm_t X_buf[64][(8 + (2 * 1))][(8 + (2 * 1))],
-    wt_t W_buf[16][64][3][3],
-    sc_t S_buf[16],
-    bs_t B_buf[16],
+    wt_t W_all[(128 / 16)][16][64][3][3],
+    sc_t S_all[(128 / 16)][16],
+    bs_t B_all[(128 / 16)][16],
     fm_t Y_buf[16][8][8],
+    int kg,
     int in_depth)
 {
 #pragma HLS INLINE off
@@ -38575,10 +38577,10 @@ void conv_3x3(
 INIT:
     for (int r = 0; r < 8; r++)
     {
-        VITIS_LOOP_121_1: for (int c = 0; c < 8; c++)
+        VITIS_LOOP_151_1: for (int c = 0; c < 8; c++)
         {
 #pragma HLS PIPELINE II = 1
- VITIS_LOOP_124_2: for (int n = 0; n < 16; n++)
+ VITIS_LOOP_154_2: for (int n = 0; n < 16; n++)
             {
 #pragma HLS UNROLL
  acc[n][r][c] = 0;
@@ -38589,24 +38591,30 @@ INIT:
 
 
 MAC:
-    for (int m = 0; m < in_depth; m++)
+    for (int m = 0; m < in_depth; m += 2)
     {
-#pragma HLS LOOP_TRIPCOUNT min = 3 max = 64
- VITIS_LOOP_138_3: for (int kr = 0; kr < 3; kr++)
+#pragma HLS LOOP_TRIPCOUNT min = 2 max = 32
+ VITIS_LOOP_168_3: for (int kr = 0; kr < 3; kr++)
         {
-            VITIS_LOOP_140_4: for (int kc = 0; kc < 3; kc++)
+            VITIS_LOOP_170_4: for (int kc = 0; kc < 3; kc++)
             {
-                VITIS_LOOP_142_5: for (int r = 0; r < 8; r++)
+                VITIS_LOOP_172_5: for (int r = 0; r < 8; r++)
                 {
-                    VITIS_LOOP_144_6: for (int c = 0; c < 8; c++)
+                    VITIS_LOOP_174_6: for (int c = 0; c < 8; c++)
                     {
 #pragma HLS PIPELINE II = 1
 #pragma HLS DEPENDENCE variable = acc inter false
- fm_t x = X_buf[m][r + kr][c + kc];
-                        VITIS_LOOP_149_7: for (int n = 0; n < 16; n++)
+ VITIS_LOOP_178_7: for (int n = 0; n < 16; n++)
                         {
 #pragma HLS UNROLL
- acc[n][r][c] += W_buf[n][m][kr][kc] * x;
+ acc_t part = 0;
+                            VITIS_LOOP_182_8: for (int mm = 0; mm < 2; mm++)
+                            {
+#pragma HLS UNROLL
+ if (m + mm < in_depth)
+                                    part += W_all[kg][n][m + mm][kr][kc] * X_buf[m + mm][r + kr][c + kc];
+                            }
+                            acc[n][r][c] += part;
                         }
                     }
                 }
@@ -38619,12 +38627,12 @@ MAC:
 ACT:
     for (int n = 0; n < 16; n++)
     {
-        VITIS_LOOP_165_8: for (int r = 0; r < 8; r++)
+        VITIS_LOOP_201_9: for (int r = 0; r < 8; r++)
         {
-            VITIS_LOOP_167_9: for (int c = 0; c < 8; c++)
+            VITIS_LOOP_203_10: for (int c = 0; c < 8; c++)
             {
 #pragma HLS PIPELINE II = 1
- mid_t y = (mid_t)(acc[n][r][c] * S_buf[n]) + B_buf[n];
+ mid_t y = (mid_t)(acc[n][r][c] * S_all[kg][n]) + B_all[kg][n];
                 Y_buf[n][r][c] = to_act<fm_t>(hardswish(y));
             }
         }
@@ -38641,9 +38649,9 @@ void store_output_tile(
 {
     if (!pool)
     {
-        VITIS_LOOP_187_1: for (int n = 0; n < 16; n++)
-            VITIS_LOOP_188_2: for (int i = 0; i < 8; i++)
-                VITIS_LOOP_189_3: for (int j = 0; j < 8; j++)
+        VITIS_LOOP_223_1: for (int n = 0; n < 16; n++)
+            VITIS_LOOP_224_2: for (int i = 0; i < 8; i++)
+                VITIS_LOOP_225_3: for (int j = 0; j < 8; j++)
                 {
 #pragma HLS PIPELINE II = 1
  out_fm[kernel_group * 16 + n][tr * 8 + i][tc * 8 + j] = out_fm_buf[n][i][j];
@@ -38653,9 +38661,9 @@ void store_output_tile(
     {
 
         const int PHW = 8 / 2;
-        VITIS_LOOP_199_4: for (int n = 0; n < 16; n++)
-            VITIS_LOOP_200_5: for (int i = 0; i < PHW; i++)
-                VITIS_LOOP_201_6: for (int j = 0; j < PHW; j++)
+        VITIS_LOOP_235_4: for (int n = 0; n < 16; n++)
+            VITIS_LOOP_236_5: for (int i = 0; i < PHW; i++)
+                VITIS_LOOP_237_6: for (int j = 0; j < PHW; j++)
                 {
 #pragma HLS PIPELINE II = 2
  mid_t sum = (mid_t)out_fm_buf[n][2 * i][2 * j] + out_fm_buf[n][2 * i][2 * j + 1] + out_fm_buf[n][2 * i + 1][2 * j] + out_fm_buf[n][2 * i + 1][2 * j + 1];
@@ -38671,11 +38679,11 @@ void store_gap_tile(
     int tc,
     int kernel_group)
 {
-    VITIS_LOOP_217_1: for (int n = 0; n < 16; n++)
+    VITIS_LOOP_253_1: for (int n = 0; n < 16; n++)
     {
         mid_t sum = 0;
-        VITIS_LOOP_220_2: for (int i = 0; i < 8; i++)
-            VITIS_LOOP_221_3: for (int j = 0; j < 8; j++)
+        VITIS_LOOP_256_2: for (int i = 0; i < 8; i++)
+            VITIS_LOOP_257_3: for (int j = 0; j < 8; j++)
             {
 #pragma HLS PIPELINE II = 1
  sum += out_fm_buf[n][i][j];
@@ -38697,12 +38705,12 @@ void fc_layer(
     int n_out,
     bool use_hardswish)
 {
-    VITIS_LOOP_243_1: for (int o = 0; o < n_out; o++)
+    VITIS_LOOP_279_1: for (int o = 0; o < n_out; o++)
     {
 #pragma HLS LOOP_TRIPCOUNT min = 10 max = 256
 #pragma HLS LOOP_FLATTEN off
  acc_t sum = 0;
-        VITIS_LOOP_248_2: for (int i = 0; i < n_in; i++)
+        VITIS_LOOP_284_2: for (int i = 0; i < n_in; i++)
         {
 #pragma HLS LOOP_TRIPCOUNT min = 256 max = 512
 #pragma HLS PIPELINE II = 1

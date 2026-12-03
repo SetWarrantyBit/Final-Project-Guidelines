@@ -71,42 +71,72 @@ void load_input_tile(
     }
 }
 
-void load_layer_params_from_DRAM(
+//void load_layer_params_from_DRAM(
+//    wt_t weights[],
+//    sc_t scales[],
+//    bs_t biases[],
+//    wt_t weights_buf[OUT_BUF_DEPTH][IN_BUF_DEPTH][K][K],
+//    sc_t scales_buf[OUT_BUF_DEPTH],
+//    bs_t biases_buf[OUT_BUF_DEPTH],
+//    int kernel_group,
+//    int in_depth)
+//{
+//    for (int n = 0; n < OUT_BUF_DEPTH; n++)
+//    {
+//        int out_ch = kernel_group * OUT_BUF_DEPTH + n;
+//        for (int m = 0; m < in_depth; m++)
+//        {
+//#pragma HLS LOOP_TRIPCOUNT min = 3 max = 64
+//            for (int kr = 0; kr < K; kr++)
+//            {
+//                for (int kc = 0; kc < K; kc++)
+//                {
+//#pragma HLS PIPELINE II = 1
+//                    weights_buf[n][m][kr][kc] = weights[((out_ch * in_depth + m) * K + kr) * K + kc];
+//                }
+//            }
+//        }
+//        scales_buf[n] = scales[out_ch];
+//        biases_buf[n] = biases[out_ch];
+//    }
+//}
+void load_all_weights(
     wt_t weights[],
     sc_t scales[],
     bs_t biases[],
-    wt_t weights_buf[OUT_BUF_DEPTH][IN_BUF_DEPTH][K][K],
-    sc_t scales_buf[OUT_BUF_DEPTH],
-    bs_t biases_buf[OUT_BUF_DEPTH],
-    int kernel_group,
+    wt_t W_all[MAX_KG][OUT_BUF_DEPTH][IN_BUF_DEPTH][K][K],
+    sc_t S_all[MAX_KG][OUT_BUF_DEPTH],
+    bs_t B_all[MAX_KG][OUT_BUF_DEPTH],
+    int out_depth,
     int in_depth)
 {
-    for (int n = 0; n < OUT_BUF_DEPTH; n++)
+    for (int o = 0; o < out_depth; o++)
     {
-        int out_ch = kernel_group * OUT_BUF_DEPTH + n;
+#pragma HLS LOOP_TRIPCOUNT min = 64 max = 128
+        int kg = o / OUT_BUF_DEPTH;
+        int n = o % OUT_BUF_DEPTH;
         for (int m = 0; m < in_depth; m++)
         {
 #pragma HLS LOOP_TRIPCOUNT min = 3 max = 64
             for (int kr = 0; kr < K; kr++)
-            {
                 for (int kc = 0; kc < K; kc++)
                 {
 #pragma HLS PIPELINE II = 1
-                    weights_buf[n][m][kr][kc] = weights[((out_ch * in_depth + m) * K + kr) * K + kc];
+                    W_all[kg][n][m][kr][kc] = weights[((o * in_depth + m) * K + kr) * K + kc];
                 }
-            }
         }
-        scales_buf[n] = scales[out_ch];
-        biases_buf[n] = biases[out_ch];
+        S_all[kg][n] = scales[o];
+        B_all[kg][n] = biases[o];
     }
 }
 
 void conv_3x3(
     fm_t X_buf[IN_BUF_DEPTH][IN_BUF_HW][IN_BUF_HW],
-    wt_t W_buf[OUT_BUF_DEPTH][IN_BUF_DEPTH][K][K],
-    sc_t S_buf[OUT_BUF_DEPTH],
-    bs_t B_buf[OUT_BUF_DEPTH],
+    wt_t W_all[MAX_KG][OUT_BUF_DEPTH][IN_BUF_DEPTH][K][K],
+    sc_t S_all[MAX_KG][OUT_BUF_DEPTH],
+    bs_t B_all[MAX_KG][OUT_BUF_DEPTH],
     fm_t Y_buf[OUT_BUF_DEPTH][OUT_BUF_HW][OUT_BUF_HW],
+    int kg,
     int in_depth)
 {
 #pragma HLS INLINE off // one conv engine, shared by conv1, conv2 and conv3
@@ -132,9 +162,9 @@ INIT:
     // Each input pixel is multiplied by the INT8 weights of all OUT_BUF_DEPTH
     // kernels in parallel (OUT_BUF_DEPTH MACs per cycle). INT8 x 8-bit fm_t is exact.
 MAC:
-    for (int m = 0; m < in_depth; m++)
+    for (int m = 0; m < in_depth; m += IN_PAR)
     {
-#pragma HLS LOOP_TRIPCOUNT min = 3 max = 64
+#pragma HLS LOOP_TRIPCOUNT min = 2 max = 32
         for (int kr = 0; kr < K; kr++)
         {
             for (int kc = 0; kc < K; kc++)
@@ -145,11 +175,17 @@ MAC:
                     {
 #pragma HLS PIPELINE II = 1
 #pragma HLS DEPENDENCE variable = acc inter false
-                        fm_t x = X_buf[m][r + kr][c + kc];
                         for (int n = 0; n < OUT_BUF_DEPTH; n++)
                         {
 #pragma HLS UNROLL
-                            acc[n][r][c] += W_buf[n][m][kr][kc] * x;
+                            acc_t part = 0;
+                            for (int mm = 0; mm < IN_PAR; mm++)
+                            {
+#pragma HLS UNROLL
+                                if (m + mm < in_depth) // conv1 has 3 channels, not a multiple of IN_PAR
+                                    part += W_all[kg][n][m + mm][kr][kc] * X_buf[m + mm][r + kr][c + kc];
+                            }
+                            acc[n][r][c] += part;
                         }
                     }
                 }
@@ -167,7 +203,7 @@ ACT:
             for (int c = 0; c < OUT_BUF_HW; c++)
             {
 #pragma HLS PIPELINE II = 1
-                mid_t y = (mid_t)(acc[n][r][c] * S_buf[n]) + B_buf[n];
+                mid_t y = (mid_t)(acc[n][r][c] * S_all[kg][n]) + B_all[kg][n];
                 Y_buf[n][r][c] = to_act<fm_t>(hardswish(y));
             }
         }

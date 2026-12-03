@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'vgg_tiny'" level="0">
-<item name = "Date">Thu Dec  3 16:58:16 2026
+<item name = "Date">Thu Dec  3 17:45:48 2026
 </item>
 <item name = "Version">2022.2 (Build 3670227 on Oct 13 2022)</item>
 <item name = "Project">vitis.prj</item>
@@ -24,7 +24,7 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="8">, min, max, min, max, min, max, Type</keys>
-<column name="">1204007, 8516215, 12.040 ms, 85.162 ms, 1204008, 8516216, no</column>
+<column name="">689301, 3983909, 6.893 ms, 39.839 ms, 689302, 3983910, no</column>
 </table>
 </item>
 <item name = "Detail">
@@ -35,17 +35,17 @@
 </item>
 <item name = "Loop"><table name="" hasTotal="0">
 <keys size="8">Loop Name, min, max, Latency, achieved, target, Count, Pipelined</keys>
-<column name="- CONV1">402152, 3343336, 100538 ~ 835834, -, -, 4, no</column>
-<column name=" + VITIS_LOOP_80_1">100536, 835832, 25134 ~ 208958, -, -, 4, no</column>
-<column name="  ++ VITIS_LOOP_83_2">24824, 202548, 6206 ~ 50637, -, -, 4, no</column>
-<column name="- CONV2">402152, 3343336, 100538 ~ 835834, -, -, 4, no</column>
-<column name=" + VITIS_LOOP_98_3">100536, 835832, 25134 ~ 208958, -, -, 4, no</column>
-<column name="  ++ VITIS_LOOP_101_4">24824, 202548, 6206 ~ 50637, -, -, 4, no</column>
-<column name="- CONV3_VITIS_LOOP_116_5">219576, 1649416, 54894 ~ 412354, -, -, 4, no</column>
-<column name=" + VITIS_LOOP_119_6">54584, 405944, 6823 ~ 50743, -, -, 8, no</column>
-<column name="  ++ VITIS_LOOP_217_1">1136, 1136, 71, -, -, 16, no</column>
-<column name="- VITIS_LOOP_243_1">172800, 172800, 675, -, -, 256, no</column>
-<column name="- VITIS_LOOP_243_1">4090, 4090, 409, -, -, 10, no</column>
+<column name="- CONV1">183928, 1420152, 45982 ~ 355038, -, -, 4, no</column>
+<column name=" + VITIS_LOOP_83_1">45980, 355036, 11495 ~ 88759, -, -, 4, no</column>
+<column name="  ++ VITIS_LOOP_86_2">11188, 82352, 2797 ~ 20588, -, -, 4, no</column>
+<column name="- CONV2">183928, 1420152, 45982 ~ 355038, -, -, 4, no</column>
+<column name=" + VITIS_LOOP_101_3">45980, 355036, 11495 ~ 88759, -, -, 4, no</column>
+<column name="  ++ VITIS_LOOP_104_4">11188, 82352, 2797 ~ 20588, -, -, 4, no</column>
+<column name="- CONV3_VITIS_LOOP_119_5">110476, 687836, 27619 ~ 171959, -, -, 4, no</column>
+<column name=" + VITIS_LOOP_122_6">27312, 165552, 3414 ~ 20694, -, -, 8, no</column>
+<column name="  ++ VITIS_LOOP_253_1">1136, 1136, 71, -, -, 16, no</column>
+<column name="- VITIS_LOOP_279_1">172800, 172800, 675, -, -, 256, no</column>
+<column name="- VITIS_LOOP_279_1">4090, 4090, 409, -, -, 10, no</column>
 </table>
 </item>
 </section>

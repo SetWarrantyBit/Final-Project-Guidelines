@@ -137,11 +137,11 @@
       <key>filename</key>
       <string>utils.cpp</string>
       <key>line</key>
-      <integer>89</integer>
+      <integer>115</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
-      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=loop_tripcount_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=load_layer_params_from_DRAM_XLX_SEP_ PragmaOptions=min = 3 max = 64_XLX_SEP_</string>
+      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=loop_tripcount_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=load_all_weights_XLX_SEP_ PragmaOptions=min = 64 max = 128_XLX_SEP_</string>
       <key>ID</key>
       <integer>5471</integer>
       <key>WarningOption</key>
@@ -153,11 +153,11 @@
       <key>filename</key>
       <string>utils.cpp</string>
       <key>line</key>
-      <integer>94</integer>
+      <integer>120</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
-      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=pipeline_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=load_layer_params_from_DRAM_XLX_SEP_ PragmaOptions=II = 1_XLX_SEP_</string>
+      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=loop_tripcount_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=load_all_weights_XLX_SEP_ PragmaOptions=min = 3 max = 64_XLX_SEP_</string>
       <key>ID</key>
       <integer>5471</integer>
       <key>WarningOption</key>
@@ -169,7 +169,23 @@
       <key>filename</key>
       <string>utils.cpp</string>
       <key>line</key>
-      <integer>112</integer>
+      <integer>124</integer>
+      <key>column</key>
+      <integer>9</integer>
+      <key>message</key>
+      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=pipeline_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=load_all_weights_XLX_SEP_ PragmaOptions=II = 1_XLX_SEP_</string>
+      <key>ID</key>
+      <integer>5471</integer>
+      <key>WarningOption</key>
+      <string>dump-hls-pragmas</string>
+    </dict>
+    <dict>
+      <key>level</key>
+      <string>warning</string>
+      <key>filename</key>
+      <string>utils.cpp</string>
+      <key>line</key>
+      <integer>142</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -185,7 +201,7 @@
       <key>filename</key>
       <string>utils.cpp</string>
       <key>line</key>
-      <integer>115</integer>
+      <integer>145</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -201,7 +217,7 @@
       <key>filename</key>
       <string>utils.cpp</string>
       <key>line</key>
-      <integer>123</integer>
+      <integer>153</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -217,7 +233,7 @@
       <key>filename</key>
       <string>utils.cpp</string>
       <key>line</key>
-      <integer>126</integer>
+      <integer>156</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -233,11 +249,11 @@
       <key>filename</key>
       <string>utils.cpp</string>
       <key>line</key>
-      <integer>137</integer>
+      <integer>167</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
-      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=loop_tripcount_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=conv_3x3_XLX_SEP_ PragmaOptions=min = 3 max = 64_XLX_SEP_</string>
+      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=loop_tripcount_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=conv_3x3_XLX_SEP_ PragmaOptions=min = 2 max = 32_XLX_SEP_</string>
       <key>ID</key>
       <integer>5471</integer>
       <key>WarningOption</key>
@@ -249,7 +265,7 @@
       <key>filename</key>
       <string>utils.cpp</string>
       <key>line</key>
-      <integer>146</integer>
+      <integer>176</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -265,7 +281,7 @@
       <key>filename</key>
       <string>utils.cpp</string>
       <key>line</key>
-      <integer>147</integer>
+      <integer>177</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -281,7 +297,7 @@
       <key>filename</key>
       <string>utils.cpp</string>
       <key>line</key>
-      <integer>151</integer>
+      <integer>180</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -297,7 +313,23 @@
       <key>filename</key>
       <string>utils.cpp</string>
       <key>line</key>
-      <integer>169</integer>
+      <integer>184</integer>
+      <key>column</key>
+      <integer>9</integer>
+      <key>message</key>
+      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=unroll_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=conv_3x3_XLX_SEP_ PragmaOptions=_XLX_SEP_</string>
+      <key>ID</key>
+      <integer>5471</integer>
+      <key>WarningOption</key>
+      <string>dump-hls-pragmas</string>
+    </dict>
+    <dict>
+      <key>level</key>
+      <string>warning</string>
+      <key>filename</key>
+      <string>utils.cpp</string>
+      <key>line</key>
+      <integer>205</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -313,7 +345,7 @@
       <key>filename</key>
       <string>utils.cpp</string>
       <key>line</key>
-      <integer>191</integer>
+      <integer>227</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -329,7 +361,7 @@
       <key>filename</key>
       <string>utils.cpp</string>
       <key>line</key>
-      <integer>203</integer>
+      <integer>239</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -345,7 +377,7 @@
       <key>filename</key>
       <string>utils.cpp</string>
       <key>line</key>
-      <integer>223</integer>
+      <integer>259</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -361,7 +393,7 @@
       <key>filename</key>
       <string>utils.cpp</string>
       <key>line</key>
-      <integer>245</integer>
+      <integer>281</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -377,7 +409,7 @@
       <key>filename</key>
       <string>utils.cpp</string>
       <key>line</key>
-      <integer>246</integer>
+      <integer>282</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -393,7 +425,7 @@
       <key>filename</key>
       <string>utils.cpp</string>
       <key>line</key>
-      <integer>250</integer>
+      <integer>286</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -409,7 +441,7 @@
       <key>filename</key>
       <string>utils.cpp</string>
       <key>line</key>
-      <integer>251</integer>
+      <integer>287</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>

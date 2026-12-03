@@ -76,14 +76,23 @@ void load_input_tile(
  * @param kernel_group Index of the kernel group.
  * @param in_depth Number of input channels of the layer.
  */
-void load_layer_params_from_DRAM(
+//void load_layer_params_from_DRAM(
+//    wt_t weights[],
+//    sc_t scales[],
+//    bs_t biases[],
+//    wt_t weights_buf[OUT_BUF_DEPTH][IN_BUF_DEPTH][K][K],
+//    sc_t scales_buf[OUT_BUF_DEPTH],
+//    bs_t biases_buf[OUT_BUF_DEPTH],
+//    int kernel_group,
+//    int in_depth);
+void load_all_weights(
     wt_t weights[],
     sc_t scales[],
     bs_t biases[],
-    wt_t weights_buf[OUT_BUF_DEPTH][IN_BUF_DEPTH][K][K],
-    sc_t scales_buf[OUT_BUF_DEPTH],
-    bs_t biases_buf[OUT_BUF_DEPTH],
-    int kernel_group,
+    wt_t W_all[MAX_KG][OUT_BUF_DEPTH][IN_BUF_DEPTH][K][K],
+    sc_t S_all[MAX_KG][OUT_BUF_DEPTH],
+    bs_t B_all[MAX_KG][OUT_BUF_DEPTH],
+    int out_depth,
     int in_depth);
 
 /**
@@ -96,12 +105,20 @@ void load_layer_params_from_DRAM(
  * @param Y_buf Output tile buffer.
  * @param in_depth Number of input channels of the layer.
  */
+//void conv_3x3(
+//    fm_t X_buf[IN_BUF_DEPTH][IN_BUF_HW][IN_BUF_HW],
+//    wt_t W_buf[OUT_BUF_DEPTH][IN_BUF_DEPTH][K][K],
+//    sc_t S_buf[OUT_BUF_DEPTH],
+//    bs_t B_buf[OUT_BUF_DEPTH],
+//    fm_t Y_buf[OUT_BUF_DEPTH][OUT_BUF_HW][OUT_BUF_HW],
+//    int in_depth);
 void conv_3x3(
     fm_t X_buf[IN_BUF_DEPTH][IN_BUF_HW][IN_BUF_HW],
-    wt_t W_buf[OUT_BUF_DEPTH][IN_BUF_DEPTH][K][K],
-    sc_t S_buf[OUT_BUF_DEPTH],
-    bs_t B_buf[OUT_BUF_DEPTH],
+    wt_t W_all[MAX_KG][OUT_BUF_DEPTH][IN_BUF_DEPTH][K][K],
+    sc_t S_all[MAX_KG][OUT_BUF_DEPTH],
+    bs_t B_all[MAX_KG][OUT_BUF_DEPTH],
     fm_t Y_buf[OUT_BUF_DEPTH][OUT_BUF_HW][OUT_BUF_HW],
+    int kg,
     int in_depth);
 
 /**

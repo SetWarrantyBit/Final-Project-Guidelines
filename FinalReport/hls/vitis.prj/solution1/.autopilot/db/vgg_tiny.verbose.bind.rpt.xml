@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'vgg_tiny'" level="0">
-<item name = "Date">Thu Dec  3 16:58:18 2026
+<item name = "Date">Thu Dec  3 17:45:50 2026
 </item>
 <item name = "Version">2022.2 (Build 3670227 on Oct 13 2022)</item>
 <item name = "Project">vitis.prj</item>
@@ -24,37 +24,37 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="8">, min, max, min, max, min, max, Type</keys>
-<column name="">1204007, 8516215, 12.040 ms, 85.162 ms, 1204008, 8516216, no</column>
+<column name="">689301, 3983909, 6.893 ms, 39.839 ms, 689302, 3983910, no</column>
 </table>
 </item>
 <item name = "Detail">
 <section name = "" level="1">
 <item name = "Instance"><table name="" hasTotal="0">
 <keys size="9">Instance, Module, min, max, min, max, min, max, Type</keys>
-<column name="grp_vgg_tiny_Pipeline_VITIS_LOOP_33_1_VITIS_LOOP_34_2_VITIS_LOOP_35_3_fu_867">vgg_tiny_Pipeline_VITIS_LOOP_33_1_VITIS_LOOP_34_2_VITIS_LOOP_35_3, 3147, 3147, 31.470 us, 31.470 us, 3147, 3147, no</column>
-<column name="grp_load_input_tile_fu_878">load_input_tile, 307, 6407, 3.070 us, 64.070 us, 307, 6407, no</column>
-<column name="grp_load_layer_params_from_DRAM_fu_894">load_layer_params_from_DRAM, 2833, 11617, 28.330 us, 0.116 ms, 2833, 11617, no</column>
-<column name="grp_conv_3x3_fu_942">conv_3x3, 2849, 37985, 28.490 us, 0.380 ms, 2849, 37985, no</column>
-<column name="grp_store_output_tile_fu_999">store_output_tile, 518, 1029, 5.180 us, 10.290 us, 518, 1029, no</column>
-<column name="grp_vgg_tiny_Pipeline_VITIS_LOOP_220_2_VITIS_LOOP_221_3_fu_1030">vgg_tiny_Pipeline_VITIS_LOOP_220_2_VITIS_LOOP_221_3, 67, 67, 0.670 us, 0.670 us, 67, 67, no</column>
-<column name="grp_vgg_tiny_Pipeline_VITIS_LOOP_248_2_fu_1052">vgg_tiny_Pipeline_VITIS_LOOP_248_2, 587, 587, 5.870 us, 5.870 us, 587, 587, no</column>
-<column name="grp_vgg_tiny_Pipeline_VITIS_LOOP_248_25_fu_1064">vgg_tiny_Pipeline_VITIS_LOOP_248_25, 331, 331, 3.310 us, 3.310 us, 331, 331, no</column>
-<column name="grp_vgg_tiny_Pipeline_VITIS_LOOP_134_7_fu_1076">vgg_tiny_Pipeline_VITIS_LOOP_134_7, 13, 13, 0.130 us, 0.130 us, 13, 13, no</column>
+<column name="grp_vgg_tiny_Pipeline_VITIS_LOOP_33_1_VITIS_LOOP_34_2_VITIS_LOOP_35_3_fu_937">vgg_tiny_Pipeline_VITIS_LOOP_33_1_VITIS_LOOP_34_2_VITIS_LOOP_35_3, 3147, 3147, 31.470 us, 31.470 us, 3147, 3147, no</column>
+<column name="grp_load_all_weights_fu_948">load_all_weights, 11329, 92929, 0.113 ms, 0.929 ms, 11329, 92929, no</column>
+<column name="grp_load_input_tile_fu_1064">load_input_tile, 304, 6404, 3.040 us, 64.040 us, 304, 6404, no</column>
+<column name="grp_conv_3x3_fu_1081">conv_3x3, 2275, 19555, 22.750 us, 0.196 ms, 2275, 19555, no</column>
+<column name="grp_store_output_tile_fu_1158">store_output_tile, 518, 1029, 5.180 us, 10.290 us, 518, 1029, no</column>
+<column name="grp_vgg_tiny_Pipeline_VITIS_LOOP_256_2_VITIS_LOOP_257_3_fu_1189">vgg_tiny_Pipeline_VITIS_LOOP_256_2_VITIS_LOOP_257_3, 67, 67, 0.670 us, 0.670 us, 67, 67, no</column>
+<column name="grp_vgg_tiny_Pipeline_VITIS_LOOP_284_2_fu_1211">vgg_tiny_Pipeline_VITIS_LOOP_284_2, 587, 587, 5.870 us, 5.870 us, 587, 587, no</column>
+<column name="grp_vgg_tiny_Pipeline_VITIS_LOOP_284_25_fu_1223">vgg_tiny_Pipeline_VITIS_LOOP_284_25, 331, 331, 3.310 us, 3.310 us, 331, 331, no</column>
+<column name="grp_vgg_tiny_Pipeline_VITIS_LOOP_136_7_fu_1235">vgg_tiny_Pipeline_VITIS_LOOP_136_7, 13, 13, 0.130 us, 0.130 us, 13, 13, no</column>
 </table>
 </item>
 <item name = "Loop"><table name="" hasTotal="0">
 <keys size="8">Loop Name, min, max, Latency, achieved, target, Count, Pipelined</keys>
-<column name="- CONV1">402152, 3343336, 100538 ~ 835834, -, -, 4, no</column>
-<column name=" + VITIS_LOOP_80_1">100536, 835832, 25134 ~ 208958, -, -, 4, no</column>
-<column name="  ++ VITIS_LOOP_83_2">24824, 202548, 6206 ~ 50637, -, -, 4, no</column>
-<column name="- CONV2">402152, 3343336, 100538 ~ 835834, -, -, 4, no</column>
-<column name=" + VITIS_LOOP_98_3">100536, 835832, 25134 ~ 208958, -, -, 4, no</column>
-<column name="  ++ VITIS_LOOP_101_4">24824, 202548, 6206 ~ 50637, -, -, 4, no</column>
-<column name="- CONV3_VITIS_LOOP_116_5">219576, 1649416, 54894 ~ 412354, -, -, 4, no</column>
-<column name=" + VITIS_LOOP_119_6">54584, 405944, 6823 ~ 50743, -, -, 8, no</column>
-<column name="  ++ VITIS_LOOP_217_1">1136, 1136, 71, -, -, 16, no</column>
-<column name="- VITIS_LOOP_243_1">172800, 172800, 675, -, -, 256, no</column>
-<column name="- VITIS_LOOP_243_1">4090, 4090, 409, -, -, 10, no</column>
+<column name="- CONV1">183928, 1420152, 45982 ~ 355038, -, -, 4, no</column>
+<column name=" + VITIS_LOOP_83_1">45980, 355036, 11495 ~ 88759, -, -, 4, no</column>
+<column name="  ++ VITIS_LOOP_86_2">11188, 82352, 2797 ~ 20588, -, -, 4, no</column>
+<column name="- CONV2">183928, 1420152, 45982 ~ 355038, -, -, 4, no</column>
+<column name=" + VITIS_LOOP_101_3">45980, 355036, 11495 ~ 88759, -, -, 4, no</column>
+<column name="  ++ VITIS_LOOP_104_4">11188, 82352, 2797 ~ 20588, -, -, 4, no</column>
+<column name="- CONV3_VITIS_LOOP_119_5">110476, 687836, 27619 ~ 171959, -, -, 4, no</column>
+<column name=" + VITIS_LOOP_122_6">27312, 165552, 3414 ~ 20694, -, -, 8, no</column>
+<column name="  ++ VITIS_LOOP_253_1">1136, 1136, 71, -, -, 16, no</column>
+<column name="- VITIS_LOOP_279_1">172800, 172800, 675, -, -, 256, no</column>
+<column name="- VITIS_LOOP_279_1">4090, 4090, 409, -, -, 10, no</column>
 </table>
 </item>
 </section>

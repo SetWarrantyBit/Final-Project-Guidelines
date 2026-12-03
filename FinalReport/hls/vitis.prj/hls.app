@@ -1,4 +1,4 @@
-<AutoPilot:project xmlns:AutoPilot="com.autoesl.autopilot.project" projectType="C/C++" top="vgg_tiny" name="vitis.prj">
+<AutoPilot:project xmlns:AutoPilot="com.autoesl.autopilot.project" top="vgg_tiny" name="vitis.prj">
     <includePaths/>
     <libraryFlag/>
     <files>

@@ -26,7 +26,7 @@ extern long act_count;
 extern long act_sat_count;
 
 #ifndef TB_N
-#define TB_N 10 // images to simulate (make csim TB_N=100 for more)
+#define TB_N 100 // images to simulate (make csim TB_N=100 for more)
 #endif
 #define TB_MAX 10000 // images stored in tb_images.bin
 

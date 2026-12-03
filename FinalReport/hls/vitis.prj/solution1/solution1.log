@@ -11,157 +11,161 @@ INFO: [HLS 200-1510] Running: create_clock -period 10 -name default
 INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
 INFO: [HLS 200-1510] Running: config_interface -m_axi_latency 64 
 INFO: [HLS 200-1510] Running: csynth_design 
-INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 0.01 seconds. CPU system time: 0.01 seconds. Elapsed time: 10.03 seconds; current allocated memory: 269.660 MB.
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 0.01 seconds. CPU system time: 0.01 seconds. Elapsed time: 10.02 seconds; current allocated memory: 281.535 MB.
 INFO: [HLS 200-10] Analyzing design file 'vgg_tiny.cpp' ... 
 INFO: [HLS 200-10] Analyzing design file 'utils.cpp' ... 
-INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 15.86 seconds. CPU system time: 1.94 seconds. Elapsed time: 17.8 seconds; current allocated memory: 269.660 MB.
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 15.96 seconds. CPU system time: 1.83 seconds. Elapsed time: 17.8 seconds; current allocated memory: 281.535 MB.
 INFO: [HLS 200-777] Using interface defaults for 'Vivado' flow target.
-INFO: [HLS 214-131] Inlining function 'ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> to_act<ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<32, 16, (ap_q_mode)5, (ap_o_mode)3, 0>)' into 'conv_3x3(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [10][10], ap_int<8> (*) [64][3][3], ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [8][8], int)' (utils.cpp:171:34)
-INFO: [HLS 214-131] Inlining function 'hardswish(ap_fixed<32, 16, (ap_q_mode)5, (ap_o_mode)3, 0>)' into 'conv_3x3(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [10][10], ap_int<8> (*) [64][3][3], ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [8][8], int)' (utils.cpp:171:47)
-INFO: [HLS 214-131] Inlining function 'ap_fixed<8, 3, (ap_q_mode)0, (ap_o_mode)0, 0> to_act<ap_fixed<8, 3, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<32, 16, (ap_q_mode)5, (ap_o_mode)3, 0>)' into 'store_gap_tile(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [8][8], ap_fixed<8, 3, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int, int)' (utils.cpp:228:43)
-INFO: [HLS 214-131] Inlining function 'ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> to_act<ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<32, 16, (ap_q_mode)5, (ap_o_mode)3, 0>)' into 'void fc_layer<ap_fixed<8, 3, (ap_q_mode)0, (ap_o_mode)0, 0>, ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<8, 3, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int, bool)' (utils.cpp:258:22)
-INFO: [HLS 214-131] Inlining function 'ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> to_act<ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<32, 16, (ap_q_mode)5, (ap_o_mode)3, 0>)' into 'void fc_layer<ap_fixed<8, 3, (ap_q_mode)0, (ap_o_mode)0, 0>, ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<8, 3, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int, bool)' (utils.cpp:256:22)
-INFO: [HLS 214-131] Inlining function 'hardswish(ap_fixed<32, 16, (ap_q_mode)5, (ap_o_mode)3, 0>)' into 'void fc_layer<ap_fixed<8, 3, (ap_q_mode)0, (ap_o_mode)0, 0>, ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<8, 3, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int, bool)' (utils.cpp:256:36)
-INFO: [HLS 214-131] Inlining function 'ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0> to_act<ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<32, 16, (ap_q_mode)5, (ap_o_mode)3, 0>)' into 'void fc_layer<ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0>, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int, bool)' (utils.cpp:258:22)
-INFO: [HLS 214-131] Inlining function 'ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0> to_act<ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<32, 16, (ap_q_mode)5, (ap_o_mode)3, 0>)' into 'void fc_layer<ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0>, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int, bool)' (utils.cpp:256:22)
-INFO: [HLS 214-131] Inlining function 'hardswish(ap_fixed<32, 16, (ap_q_mode)5, (ap_o_mode)3, 0>)' into 'void fc_layer<ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0>, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int, bool)' (utils.cpp:256:36)
-INFO: [HLS 214-291] Loop 'VITIS_LOOP_149_7' is marked as complete unroll implied by the pipeline pragma (utils.cpp:149:43)
-INFO: [HLS 214-291] Loop 'VITIS_LOOP_124_2' is marked as complete unroll implied by the pipeline pragma (utils.cpp:124:20)
-INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_149_7' (utils.cpp:149:43) in function 'conv_3x3' completely with a factor of 16 (utils.cpp:111:0)
-INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_124_2' (utils.cpp:124:20) in function 'conv_3x3' completely with a factor of 16 (utils.cpp:111:0)
+INFO: [HLS 214-131] Inlining function 'ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> to_act<ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<32, 16, (ap_q_mode)5, (ap_o_mode)3, 0>)' into 'conv_3x3(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [10][10], ap_int<8> (*) [16][64][3][3], ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0> (*) [16], ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [16], ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [8][8], int, int)' (utils.cpp:207:34)
+INFO: [HLS 214-131] Inlining function 'hardswish(ap_fixed<32, 16, (ap_q_mode)5, (ap_o_mode)3, 0>)' into 'conv_3x3(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [10][10], ap_int<8> (*) [16][64][3][3], ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0> (*) [16], ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [16], ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [8][8], int, int)' (utils.cpp:207:47)
+INFO: [HLS 214-131] Inlining function 'ap_fixed<8, 3, (ap_q_mode)0, (ap_o_mode)0, 0> to_act<ap_fixed<8, 3, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<32, 16, (ap_q_mode)5, (ap_o_mode)3, 0>)' into 'store_gap_tile(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [8][8], ap_fixed<8, 3, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int, int)' (utils.cpp:264:43)
+INFO: [HLS 214-131] Inlining function 'ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> to_act<ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<32, 16, (ap_q_mode)5, (ap_o_mode)3, 0>)' into 'void fc_layer<ap_fixed<8, 3, (ap_q_mode)0, (ap_o_mode)0, 0>, ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<8, 3, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int, bool)' (utils.cpp:294:22)
+INFO: [HLS 214-131] Inlining function 'ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> to_act<ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<32, 16, (ap_q_mode)5, (ap_o_mode)3, 0>)' into 'void fc_layer<ap_fixed<8, 3, (ap_q_mode)0, (ap_o_mode)0, 0>, ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<8, 3, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int, bool)' (utils.cpp:292:22)
+INFO: [HLS 214-131] Inlining function 'hardswish(ap_fixed<32, 16, (ap_q_mode)5, (ap_o_mode)3, 0>)' into 'void fc_layer<ap_fixed<8, 3, (ap_q_mode)0, (ap_o_mode)0, 0>, ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<8, 3, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int, bool)' (utils.cpp:292:36)
+INFO: [HLS 214-131] Inlining function 'ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0> to_act<ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<32, 16, (ap_q_mode)5, (ap_o_mode)3, 0>)' into 'void fc_layer<ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0>, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int, bool)' (utils.cpp:294:22)
+INFO: [HLS 214-131] Inlining function 'ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0> to_act<ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<32, 16, (ap_q_mode)5, (ap_o_mode)3, 0>)' into 'void fc_layer<ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0>, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int, bool)' (utils.cpp:292:22)
+INFO: [HLS 214-131] Inlining function 'hardswish(ap_fixed<32, 16, (ap_q_mode)5, (ap_o_mode)3, 0>)' into 'void fc_layer<ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0>, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int, bool)' (utils.cpp:292:36)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_178_7' is marked as complete unroll implied by the pipeline pragma (utils.cpp:178:20)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_182_8' is marked as complete unroll implied by the pipeline pragma (utils.cpp:182:47)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_154_2' is marked as complete unroll implied by the pipeline pragma (utils.cpp:154:20)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_178_7' (utils.cpp:178:20) in function 'conv_3x3' completely with a factor of 16 (utils.cpp:141:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_182_8' (utils.cpp:182:47) in function 'conv_3x3' completely with a factor of 2 (utils.cpp:141:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_154_2' (utils.cpp:154:20) in function 'conv_3x3' completely with a factor of 16 (utils.cpp:141:0)
 INFO: [HLS 214-178] Inlining function 'load_image_from_DRAM(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32], ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32])' into 'vgg_tiny(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32], ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*)' (vgg_tiny.cpp:35:0)
 INFO: [HLS 214-178] Inlining function 'store_gap_tile(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [8][8], ap_fixed<8, 3, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int, int)' into 'vgg_tiny(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32], ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*)' (vgg_tiny.cpp:35:0)
 INFO: [HLS 214-178] Inlining function 'void fc_layer<ap_fixed<8, 3, (ap_q_mode)0, (ap_o_mode)0, 0>, ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<8, 3, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int, bool)' into 'vgg_tiny(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32], ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*)' (vgg_tiny.cpp:35:0)
 INFO: [HLS 214-178] Inlining function 'void fc_layer<ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0>, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int, bool)' into 'vgg_tiny(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32], ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*)' (vgg_tiny.cpp:35:0)
-INFO: [HLS 214-248] Applying array_partition to 'acc': Complete partitioning on dimension 1. (utils.cpp:114:8)
-INFO: [HLS 214-248] Applying array_partition to 'conv_wt_buf': Complete partitioning on dimension 1. (vgg_tiny.cpp:64:10)
-INFO: [HLS 214-248] Applying array_partition to 'conv_bias_buf': Complete partitioning on dimension 1. (vgg_tiny.cpp:66:10)
+INFO: [HLS 214-248] Applying array_partition to 'acc': Complete partitioning on dimension 1. (utils.cpp:144:8)
+INFO: [HLS 214-248] Applying array_partition to 'conv_in_buf': Cyclic partitioning with factor 2 on dimension 1. (vgg_tiny.cpp:63:10)
+INFO: [HLS 214-248] Applying array_partition to 'conv_wt_all': Complete partitioning on dimension 2. Cyclic partitioning with factor 2 on dimension 3. (vgg_tiny.cpp:64:10)
+INFO: [HLS 214-248] Applying array_partition to 'conv_bias_all': Complete partitioning on dimension 2. (vgg_tiny.cpp:66:10)
 INFO: [HLS 214-248] Applying array_partition to 'conv_out_buf': Complete partitioning on dimension 1. (vgg_tiny.cpp:67:10)
 INFO: [HLS 214-241] Aggregating maxi variable 'input_fm' with compact=none mode in 8-bits (vgg_tiny.cpp:35:0)
-INFO: [HLS 214-115] Multiple burst writes of length 10 and bit width 16 in loop 'VITIS_LOOP_134_7'(vgg_tiny.cpp:134:23) has been inferred on bundle 'fm'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (vgg_tiny.cpp:134:23)
-INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 7.7 seconds. CPU system time: 1.15 seconds. Elapsed time: 8.87 seconds; current allocated memory: 269.660 MB.
-INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 269.660 MB.
+INFO: [HLS 214-115] Multiple burst writes of length 10 and bit width 16 in loop 'VITIS_LOOP_136_7'(vgg_tiny.cpp:136:23) has been inferred on bundle 'fm'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (vgg_tiny.cpp:136:23)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 8.23 seconds. CPU system time: 1.02 seconds. Elapsed time: 9.24 seconds; current allocated memory: 281.535 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 281.535 MB.
 INFO: [HLS 200-10] Starting code transformations ...
-INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 3.4 seconds. CPU system time: 0.07 seconds. Elapsed time: 3.47 seconds; current allocated memory: 333.660 MB.
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 12.54 seconds. CPU system time: 0.08 seconds. Elapsed time: 12.62 seconds; current allocated memory: 345.535 MB.
 INFO: [HLS 200-10] Checking synthesizability ...
-INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 10.58 seconds. CPU system time: 0.08 seconds. Elapsed time: 10.66 seconds; current allocated memory: 333.660 MB.
-WARNING: [XFORM 203-561] Updating loop lower bound from 256 to 512 for loop 'VITIS_LOOP_248_2' (utils.cpp:250:9) in function 'vgg_tiny'.
-WARNING: [XFORM 203-561] Updating loop lower bound from 10 to 256 for loop 'VITIS_LOOP_243_1' (utils.cpp:245:9) in function 'vgg_tiny'.
-WARNING: [XFORM 203-561] Updating loop upper bound from 512 to 256 for loop 'VITIS_LOOP_248_2' (utils.cpp:250:9) in function 'vgg_tiny'.
-WARNING: [XFORM 203-561] Updating loop upper bound from 256 to 10 for loop 'VITIS_LOOP_243_1' (utils.cpp:245:9) in function 'vgg_tiny'.
-INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (utils.cpp:227:40) to (utils.cpp:217:23) in function 'vgg_tiny'... converting 3 basic blocks.
-INFO: [XFORM 203-401] Performing if-conversion on hyperblock to (utils.cpp:243:23) in function 'vgg_tiny'... converting 6 basic blocks.
-INFO: [XFORM 203-401] Performing if-conversion on hyperblock to (utils.cpp:243:23) in function 'vgg_tiny'... converting 3 basic blocks.
-INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (utils.cpp:203:9) to (utils.cpp:201:35) in function 'store_output_tile'... converting 3 basic blocks.
-INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (utils.cpp:61:9) to (utils.cpp:59:30) in function 'load_input_tile'... converting 3 basic blocks.
-INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (utils.cpp:169:9) to (utils.cpp:171:32) in function 'conv_3x3'... converting 6 basic blocks.
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 55.18 seconds. CPU system time: 0.06 seconds. Elapsed time: 55.24 seconds; current allocated memory: 345.535 MB.
+WARNING: [XFORM 203-561] Updating loop lower bound from 256 to 512 for loop 'VITIS_LOOP_284_2' (utils.cpp:286:9) in function 'vgg_tiny'.
+WARNING: [XFORM 203-561] Updating loop lower bound from 10 to 256 for loop 'VITIS_LOOP_279_1' (utils.cpp:281:9) in function 'vgg_tiny'.
+WARNING: [XFORM 203-561] Updating loop upper bound from 512 to 256 for loop 'VITIS_LOOP_284_2' (utils.cpp:286:9) in function 'vgg_tiny'.
+WARNING: [XFORM 203-561] Updating loop upper bound from 256 to 10 for loop 'VITIS_LOOP_279_1' (utils.cpp:281:9) in function 'vgg_tiny'.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (utils.cpp:263:40) to (utils.cpp:253:23) in function 'vgg_tiny'... converting 3 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock to (utils.cpp:279:23) in function 'vgg_tiny'... converting 6 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock to (utils.cpp:279:23) in function 'vgg_tiny'... converting 3 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (utils.cpp:239:9) to (utils.cpp:237:35) in function 'store_output_tile'... converting 3 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (utils.cpp:176:9) to (utils.cpp:174:39) in function 'conv_3x3'... converting 33 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (utils.cpp:205:9) to (utils.cpp:207:32) in function 'conv_3x3'... converting 6 basic blocks.
 INFO: [XFORM 203-11] Balancing expressions in function 'vgg_tiny' (utils.cpp:17:31)...3 expression(s) balanced.
-INFO: [XFORM 203-11] Balancing expressions in function 'load_layer_params_from_DRAM' (utils.cpp:84:34)...7 expression(s) balanced.
 INFO: [XFORM 203-11] Balancing expressions in function 'load_input_tile' (utils.cpp:51:30)...3 expression(s) balanced.
-INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 3.88 seconds. CPU system time: 0.16 seconds. Elapsed time: 4.03 seconds; current allocated memory: 397.660 MB.
+INFO: [XFORM 203-11] Balancing expressions in function 'load_all_weights' (utils.cpp:113:35)...7 expression(s) balanced.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 54.77 seconds. CPU system time: 0.08 seconds. Elapsed time: 54.85 seconds; current allocated memory: 409.535 MB.
 INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_34_2' (utils.cpp:34:35) in function 'vgg_tiny'.
 INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_33_1' (utils.cpp:33:31) in function 'vgg_tiny'.
-INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_220_2' (utils.cpp:219:15) in function 'vgg_tiny'.
-WARNING: [HLS 200-960] Cannot flatten loop 'VITIS_LOOP_217_1' (utils.cpp:217:32) in function 'vgg_tiny' the outer loop is not a perfect loop because there is nontrivial logic in the loop latch.
-WARNING: [HLS 200-960] Cannot flatten loop 'VITIS_LOOP_119_6' (vgg_tiny.cpp:119:40) in function 'vgg_tiny' the outer loop is not a perfect loop.
-WARNING: [HLS 200-960] Cannot flatten loop 'VITIS_LOOP_116_5' (vgg_tiny.cpp:116:36) in function 'vgg_tiny' the outer loop is not a perfect loop.
-INFO: [XFORM 203-541] Flattening a loop nest 'CONV3' (vgg_tiny.cpp:114:14) in function 'vgg_tiny'.
-INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_188_2' (utils.cpp:188:40) in function 'store_output_tile'.
-INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_187_1' (utils.cpp:187:36) in function 'store_output_tile'.
-INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_200_5' (utils.cpp:200:40) in function 'store_output_tile'.
-INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_199_4' (utils.cpp:199:36) in function 'store_output_tile'.
-INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_90_3' (utils.cpp:90:28) in function 'load_layer_params_from_DRAM'.
-INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_87_2' (utils.cpp:87:35) in function 'load_layer_params_from_DRAM'.
-WARNING: [HLS 200-960] Cannot flatten loop 'VITIS_LOOP_84_1' (utils.cpp:84:31) in function 'load_layer_params_from_DRAM' the outer loop is not a perfect loop because there is nontrivial logic before entering the inner loop.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_256_2' (utils.cpp:255:15) in function 'vgg_tiny'.
+WARNING: [HLS 200-960] Cannot flatten loop 'VITIS_LOOP_253_1' (utils.cpp:253:32) in function 'vgg_tiny' the outer loop is not a perfect loop because there is nontrivial logic in the loop latch.
+WARNING: [HLS 200-960] Cannot flatten loop 'VITIS_LOOP_122_6' (vgg_tiny.cpp:122:40) in function 'vgg_tiny' the outer loop is not a perfect loop.
+WARNING: [HLS 200-960] Cannot flatten loop 'VITIS_LOOP_119_5' (vgg_tiny.cpp:119:36) in function 'vgg_tiny' the outer loop is not a perfect loop.
+INFO: [XFORM 203-541] Flattening a loop nest 'CONV3' (vgg_tiny.cpp:117:14) in function 'vgg_tiny'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_224_2' (utils.cpp:224:40) in function 'store_output_tile'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_223_1' (utils.cpp:223:36) in function 'store_output_tile'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_236_5' (utils.cpp:236:40) in function 'store_output_tile'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_235_4' (utils.cpp:235:36) in function 'store_output_tile'.
 INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_57_2' (utils.cpp:57:28) in function 'load_input_tile'.
 INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_54_1' (utils.cpp:54:31) in function 'load_input_tile'.
-INFO: [XFORM 203-541] Flattening a loop nest 'INIT' (utils.cpp:119:14) in function 'conv_3x3'.
-INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_142_5' (utils.cpp:142:44) in function 'conv_3x3'.
-INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_140_4' (utils.cpp:140:40) in function 'conv_3x3'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_140_4'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_140_4'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_140_4'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_140_4'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_140_4'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_140_4'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_140_4'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_140_4'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_140_4'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_140_4'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_140_4'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_140_4'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_140_4'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_140_4'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_140_4'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_140_4'.
-INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_138_3' (utils.cpp:138:29) in function 'conv_3x3'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_138_3'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_138_3'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_138_3'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_138_3'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_138_3'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_138_3'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_138_3'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_138_3'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_138_3'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_138_3'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_138_3'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_138_3'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_138_3'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_138_3'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_138_3'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_138_3'.
-INFO: [XFORM 203-541] Flattening a loop nest 'MAC' (utils.cpp:135:14) in function 'conv_3x3'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_140_4_VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'MAC'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_140_4_VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'MAC'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_140_4_VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'MAC'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_140_4_VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'MAC'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_140_4_VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'MAC'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_140_4_VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'MAC'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_140_4_VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'MAC'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_140_4_VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'MAC'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_140_4_VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'MAC'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_140_4_VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'MAC'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_140_4_VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'MAC'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_140_4_VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'MAC'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_140_4_VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'MAC'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_140_4_VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'MAC'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_140_4_VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'MAC'.
-WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:147:9) in loop 'VITIS_LOOP_140_4_VITIS_LOOP_142_5_VITIS_LOOP_144_6' may become invalid because the loop was flattened with the outer loop 'MAC'.
-INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_165_8' (utils.cpp:165:36) in function 'conv_3x3'.
-INFO: [XFORM 203-541] Flattening a loop nest 'ACT' (utils.cpp:163:14) in function 'conv_3x3'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_121_3' (utils.cpp:121:29) in function 'load_all_weights'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_118_2' (utils.cpp:118:36) in function 'load_all_weights'.
+WARNING: [HLS 200-960] Cannot flatten loop 'VITIS_LOOP_113_1' (utils.cpp:113:32) in function 'load_all_weights' the outer loop is not a perfect loop because there is nontrivial logic before entering the inner loop.
+INFO: [XFORM 203-541] Flattening a loop nest 'INIT' (utils.cpp:149:14) in function 'conv_3x3'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_172_5' (utils.cpp:172:44) in function 'conv_3x3'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_170_4' (utils.cpp:170:40) in function 'conv_3x3'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_170_4'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_170_4'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_170_4'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_170_4'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_170_4'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_170_4'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_170_4'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_170_4'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_170_4'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_170_4'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_170_4'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_170_4'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_170_4'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_170_4'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_170_4'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_170_4'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_168_3' (utils.cpp:168:29) in function 'conv_3x3'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_168_3'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_168_3'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_168_3'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_168_3'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_168_3'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_168_3'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_168_3'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_168_3'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_168_3'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_168_3'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_168_3'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_168_3'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_168_3'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_168_3'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_168_3'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'VITIS_LOOP_168_3'.
+INFO: [XFORM 203-541] Flattening a loop nest 'MAC' (utils.cpp:165:14) in function 'conv_3x3'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_170_4_VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'MAC'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_170_4_VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'MAC'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_170_4_VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'MAC'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_170_4_VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'MAC'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_170_4_VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'MAC'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_170_4_VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'MAC'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_170_4_VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'MAC'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_170_4_VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'MAC'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_170_4_VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'MAC'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_170_4_VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'MAC'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_170_4_VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'MAC'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_170_4_VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'MAC'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_170_4_VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'MAC'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_170_4_VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'MAC'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_170_4_VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'MAC'.
+WARNING: [HLS 200-1946] Dependence pragma (utils.cpp:177:9) in loop 'VITIS_LOOP_170_4_VITIS_LOOP_172_5_VITIS_LOOP_174_6' may become invalid because the loop was flattened with the outer loop 'MAC'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_201_9' (utils.cpp:201:36) in function 'conv_3x3'.
+INFO: [XFORM 203-541] Flattening a loop nest 'ACT' (utils.cpp:199:14) in function 'conv_3x3'.
 INFO: [HLS 200-472] Inferring partial write operation for 'fm_a.V' (utils.cpp:38:14)
-INFO: [HLS 200-472] Inferring partial write operation for 'fc_in.V' (utils.cpp:228:41)
-INFO: [HLS 200-472] Inferring partial write operation for 'fc_hid.V' (utils.cpp:256:20)
-INFO: [HLS 200-472] Inferring partial write operation for 'fc_out.V' (utils.cpp:258:20)
-INFO: [HLS 200-472] Inferring partial write operation for 'out_fm' (utils.cpp:192:56)
-INFO: [HLS 200-472] Inferring partial write operation for 'out_fm' (utils.cpp:205:79)
-INFO: [HLS 200-472] Inferring partial write operation for 'weights_buf_0' (utils.cpp:95:28)
-INFO: [HLS 200-472] Inferring partial write operation for 'scales_buf' (utils.cpp:99:23)
-INFO: [HLS 200-472] Inferring partial write operation for 'in_fm_buf' (utils.cpp:66:40)
-INFO: [HLS 200-472] Inferring partial write operation for 'acc.V' (utils.cpp:127:15)
+INFO: [HLS 200-472] Inferring partial write operation for 'fc_in.V' (utils.cpp:264:41)
+INFO: [HLS 200-472] Inferring partial write operation for 'fc_hid.V' (utils.cpp:292:20)
+INFO: [HLS 200-472] Inferring partial write operation for 'fc_out.V' (utils.cpp:294:20)
+INFO: [HLS 200-472] Inferring partial write operation for 'out_fm' (utils.cpp:228:56)
+INFO: [HLS 200-472] Inferring partial write operation for 'out_fm' (utils.cpp:241:79)
+INFO: [HLS 200-472] Inferring partial write operation for 'in_fm_buf_0' (utils.cpp:66:40)
+INFO: [HLS 200-472] Inferring partial write operation for 'in_fm_buf_0' (utils.cpp:68:40)
+INFO: [HLS 200-472] Inferring partial write operation for 'W_all_0_0' (utils.cpp:125:26)
+INFO: [HLS 200-472] Inferring partial write operation for 'S_all' (utils.cpp:128:22)
+INFO: [HLS 200-472] Inferring partial write operation for 'B_all_0' (utils.cpp:129:22)
+INFO: [HLS 200-472] Inferring partial write operation for 'acc.V' (utils.cpp:157:15)
 INFO: [HLS 200-472] Inferring partial write operation for 'acc.V' 
-INFO: [HLS 200-472] Inferring partial write operation for 'Y_buf_0' (utils.cpp:171:32)
-WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.V.15' (utils.cpp:114).
-WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.V.14' (utils.cpp:114).
-WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.V.13' (utils.cpp:114).
-WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.V.12' (utils.cpp:114).
-WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.V.11' (utils.cpp:114).
-WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.V.10' (utils.cpp:114).
-WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.V.9' (utils.cpp:114).
-WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.V.8' (utils.cpp:114).
-WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.V.7' (utils.cpp:114).
-WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.V.6' (utils.cpp:114).
-WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.V.5' (utils.cpp:114).
-WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.V.4' (utils.cpp:114).
-WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.V.3' (utils.cpp:114).
-WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.V.2' (utils.cpp:114).
-WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.V.1' (utils.cpp:114).
-WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.V' (utils.cpp:114).
-INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 5.8 seconds. CPU system time: 0.17 seconds. Elapsed time: 5.98 seconds; current allocated memory: 589.660 MB.
+INFO: [HLS 200-472] Inferring partial write operation for 'Y_buf_0' (utils.cpp:207:32)
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.V.15' (utils.cpp:144).
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.V.14' (utils.cpp:144).
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.V.13' (utils.cpp:144).
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.V.12' (utils.cpp:144).
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.V.11' (utils.cpp:144).
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.V.10' (utils.cpp:144).
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.V.9' (utils.cpp:144).
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.V.8' (utils.cpp:144).
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.V.7' (utils.cpp:144).
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.V.6' (utils.cpp:144).
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.V.5' (utils.cpp:144).
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.V.4' (utils.cpp:144).
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.V.3' (utils.cpp:144).
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.V.2' (utils.cpp:144).
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.V.1' (utils.cpp:144).
+WARNING: [ANALYSIS 214-52] Found false inter dependency for variable 'acc.V' (utils.cpp:144).
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 8.17 seconds. CPU system time: 0.11 seconds. Elapsed time: 8.28 seconds; current allocated memory: 601.535 MB.
 INFO: [HLS 200-10] Starting hardware synthesis ...
 INFO: [HLS 200-10] Synthesizing 'vgg_tiny' ...
-WARNING: [SYN 201-103] Legalizing function name 'load_layer_params_from_DRAM_Pipeline_VITIS_LOOP_87_2_VITIS_LOOP_90_3_VITIS_LOOP_' to 'load_layer_params_from_DRAM_Pipeline_VITIS_LOOP_87_2_VITIS_LOOP_90_3_VITIS_LOOP_s'.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'vgg_tiny_Pipeline_VITIS_LOOP_33_1_VITIS_LOOP_34_2_VITIS_LOOP_35_3' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
@@ -169,95 +173,95 @@ INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_33_1_VITIS_LOOP_34_2_VITIS_LOOP_35_3'.
 INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 75, loop 'VITIS_LOOP_33_1_VITIS_LOOP_34_2_VITIS_LOOP_35_3'
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.32 seconds. CPU system time: 0.06 seconds. Elapsed time: 0.37 seconds; current allocated memory: 589.660 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.33 seconds. CPU system time: 0.04 seconds. Elapsed time: 0.36 seconds; current allocated memory: 601.535 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.41 seconds. CPU system time: 0 seconds. Elapsed time: 0.42 seconds; current allocated memory: 589.660 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.42 seconds. CPU system time: 0 seconds. Elapsed time: 0.42 seconds; current allocated memory: 601.535 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'load_all_weights_Pipeline_VITIS_LOOP_118_2_VITIS_LOOP_121_3_VITIS_LOOP_122_4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_118_2_VITIS_LOOP_121_3_VITIS_LOOP_122_4'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 75, loop 'VITIS_LOOP_118_2_VITIS_LOOP_121_3_VITIS_LOOP_122_4'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.48 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.49 seconds; current allocated memory: 601.535 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.52 seconds. CPU system time: 0 seconds. Elapsed time: 0.52 seconds; current allocated memory: 601.535 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'load_all_weights' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.43 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.44 seconds; current allocated memory: 601.535 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.45 seconds. CPU system time: 0 seconds. Elapsed time: 0.46 seconds; current allocated memory: 601.535 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'load_input_tile_Pipeline_VITIS_LOOP_54_1_VITIS_LOOP_57_2_VITIS_LOOP_59_3' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_54_1_VITIS_LOOP_57_2_VITIS_LOOP_59_3'.
-INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 5, loop 'VITIS_LOOP_54_1_VITIS_LOOP_57_2_VITIS_LOOP_59_3'
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 4, loop 'VITIS_LOOP_54_1_VITIS_LOOP_57_2_VITIS_LOOP_59_3'
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.26 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.27 seconds; current allocated memory: 589.660 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.34 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.35 seconds; current allocated memory: 601.535 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.12 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.12 seconds; current allocated memory: 589.660 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.12 seconds. CPU system time: 0 seconds. Elapsed time: 0.12 seconds; current allocated memory: 601.535 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'load_input_tile' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.21 seconds. CPU system time: 0 seconds. Elapsed time: 0.21 seconds; current allocated memory: 589.660 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.21 seconds. CPU system time: 0 seconds. Elapsed time: 0.21 seconds; current allocated memory: 601.535 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.09 seconds. CPU system time: 0 seconds. Elapsed time: 0.09 seconds; current allocated memory: 589.660 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.08 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.09 seconds; current allocated memory: 601.535 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'load_layer_params_from_DRAM_Pipeline_VITIS_LOOP_87_2_VITIS_LOOP_90_3_VITIS_LOOP_s' 
+INFO: [HLS 200-42] -- Implementing module 'conv_3x3_Pipeline_INIT_VITIS_LOOP_151_1' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_87_2_VITIS_LOOP_90_3_VITIS_LOOP_92_4'.
-INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 75, loop 'VITIS_LOOP_87_2_VITIS_LOOP_90_3_VITIS_LOOP_92_4'
+INFO: [SCHED 204-61] Pipelining loop 'INIT_VITIS_LOOP_151_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'INIT_VITIS_LOOP_151_1'
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.44 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.46 seconds; current allocated memory: 589.660 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.27 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.28 seconds; current allocated memory: 601.535 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.46 seconds. CPU system time: 0 seconds. Elapsed time: 0.47 seconds; current allocated memory: 589.660 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 601.535 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'load_layer_params_from_DRAM' 
+INFO: [HLS 200-42] -- Implementing module 'conv_3x3_Pipeline_MAC_VITIS_LOOP_170_4_VITIS_LOOP_172_5_VITIS_LOOP_174_6' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'MAC_VITIS_LOOP_170_4_VITIS_LOOP_172_5_VITIS_LOOP_174_6'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 9, loop 'MAC_VITIS_LOOP_170_4_VITIS_LOOP_172_5_VITIS_LOOP_174_6'
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.42 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.44 seconds; current allocated memory: 589.660 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.69 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.7 seconds; current allocated memory: 601.535 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.45 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.46 seconds; current allocated memory: 589.660 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.42 seconds. CPU system time: 0 seconds. Elapsed time: 0.42 seconds; current allocated memory: 601.535 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'conv_3x3_Pipeline_INIT_VITIS_LOOP_121_1' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [SCHED 204-61] Pipelining loop 'INIT_VITIS_LOOP_121_1'.
-INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'INIT_VITIS_LOOP_121_1'
-INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.29 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.31 seconds; current allocated memory: 589.660 MB.
-INFO: [BIND 205-100] Starting micro-architecture generation ...
-INFO: [BIND 205-101] Performing variable lifetime analysis.
-INFO: [BIND 205-101] Exploring resource sharing.
-INFO: [BIND 205-101] Binding ...
-INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.06 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.06 seconds; current allocated memory: 589.660 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'conv_3x3_Pipeline_MAC_VITIS_LOOP_140_4_VITIS_LOOP_142_5_VITIS_LOOP_144_6' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [SCHED 204-61] Pipelining loop 'MAC_VITIS_LOOP_140_4_VITIS_LOOP_142_5_VITIS_LOOP_144_6'.
-INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 9, loop 'MAC_VITIS_LOOP_140_4_VITIS_LOOP_142_5_VITIS_LOOP_144_6'
-INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.47 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.49 seconds; current allocated memory: 589.660 MB.
-INFO: [BIND 205-100] Starting micro-architecture generation ...
-INFO: [BIND 205-101] Performing variable lifetime analysis.
-INFO: [BIND 205-101] Exploring resource sharing.
-INFO: [BIND 205-101] Binding ...
-INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.29 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.3 seconds; current allocated memory: 589.660 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'conv_3x3_Pipeline_ACT_VITIS_LOOP_165_8_VITIS_LOOP_167_9' 
+INFO: [HLS 200-42] -- Implementing module 'conv_3x3_Pipeline_ACT_VITIS_LOOP_201_9_VITIS_LOOP_203_10' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'Y_buf_15'. Use bind_storage pragma to override this type.
@@ -276,30 +280,31 @@ INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for
 INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'Y_buf_12'. Use bind_storage pragma to override this type.
 INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'Y_buf_13'. Use bind_storage pragma to override this type.
 INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'Y_buf_14'. Use bind_storage pragma to override this type.
-INFO: [SCHED 204-61] Pipelining loop 'ACT_VITIS_LOOP_165_8_VITIS_LOOP_167_9'.
-INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 18, loop 'ACT_VITIS_LOOP_165_8_VITIS_LOOP_167_9'
+INFO: [SCHED 204-61] Pipelining loop 'ACT_VITIS_LOOP_201_9_VITIS_LOOP_203_10'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 18, loop 'ACT_VITIS_LOOP_201_9_VITIS_LOOP_203_10'
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.74 seconds. CPU system time: 0.03 seconds. Elapsed time: 0.76 seconds; current allocated memory: 589.660 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.97 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.98 seconds; current allocated memory: 601.535 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.25 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.25 seconds; current allocated memory: 589.660 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.25 seconds. CPU system time: 0 seconds. Elapsed time: 0.25 seconds; current allocated memory: 601.535 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'conv_3x3' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=bound347) to 3 in order to utilize available DSP registers.
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.31 seconds. CPU system time: 0 seconds. Elapsed time: 0.32 seconds; current allocated memory: 589.660 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.35 seconds. CPU system time: 0 seconds. Elapsed time: 0.35 seconds; current allocated memory: 601.535 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.25 seconds. CPU system time: 0 seconds. Elapsed time: 0.25 seconds; current allocated memory: 589.660 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.36 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.36 seconds; current allocated memory: 601.535 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'store_output_tile_Pipeline_VITIS_LOOP_187_1_VITIS_LOOP_188_2_VITIS_LOOP_189_3' 
+INFO: [HLS 200-42] -- Implementing module 'store_output_tile_Pipeline_VITIS_LOOP_223_1_VITIS_LOOP_224_2_VITIS_LOOP_225_3' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'out_fm_buf_15'. Use bind_storage pragma to override this type.
@@ -318,18 +323,18 @@ INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for
 INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'out_fm_buf_2'. Use bind_storage pragma to override this type.
 INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'out_fm_buf_1'. Use bind_storage pragma to override this type.
 INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'out_fm_buf_0'. Use bind_storage pragma to override this type.
-INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_187_1_VITIS_LOOP_188_2_VITIS_LOOP_189_3'.
-INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 4, loop 'VITIS_LOOP_187_1_VITIS_LOOP_188_2_VITIS_LOOP_189_3'
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_223_1_VITIS_LOOP_224_2_VITIS_LOOP_225_3'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 4, loop 'VITIS_LOOP_223_1_VITIS_LOOP_224_2_VITIS_LOOP_225_3'
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.72 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.73 seconds; current allocated memory: 589.660 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.91 seconds. CPU system time: 0 seconds. Elapsed time: 0.92 seconds; current allocated memory: 601.535 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.1 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.12 seconds; current allocated memory: 589.660 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.11 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.11 seconds; current allocated memory: 601.535 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'store_output_tile_Pipeline_VITIS_LOOP_199_4_VITIS_LOOP_200_5_VITIS_LOOP_201_6' 
+INFO: [HLS 200-42] -- Implementing module 'store_output_tile_Pipeline_VITIS_LOOP_235_4_VITIS_LOOP_236_5_VITIS_LOOP_237_6' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'out_fm_buf_15'. Use bind_storage pragma to override this type.
@@ -348,30 +353,30 @@ INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for
 INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'out_fm_buf_2'. Use bind_storage pragma to override this type.
 INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'out_fm_buf_1'. Use bind_storage pragma to override this type.
 INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'out_fm_buf_0'. Use bind_storage pragma to override this type.
-INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_199_4_VITIS_LOOP_200_5_VITIS_LOOP_201_6'.
-INFO: [HLS 200-1470] Pipelining result : Target II = 2, Final II = 2, Depth = 6, loop 'VITIS_LOOP_199_4_VITIS_LOOP_200_5_VITIS_LOOP_201_6'
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_235_4_VITIS_LOOP_236_5_VITIS_LOOP_237_6'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 2, Final II = 2, Depth = 6, loop 'VITIS_LOOP_235_4_VITIS_LOOP_236_5_VITIS_LOOP_237_6'
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.49 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.51 seconds; current allocated memory: 589.660 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.49 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.5 seconds; current allocated memory: 601.535 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.21 seconds. CPU system time: 0 seconds. Elapsed time: 0.22 seconds; current allocated memory: 589.660 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.2 seconds. CPU system time: 0 seconds. Elapsed time: 0.21 seconds; current allocated memory: 601.535 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'store_output_tile' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.31 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.31 seconds; current allocated memory: 589.660 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.3 seconds. CPU system time: 0 seconds. Elapsed time: 0.3 seconds; current allocated memory: 601.535 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.13 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.13 seconds; current allocated memory: 589.660 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.14 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.13 seconds; current allocated memory: 601.535 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'vgg_tiny_Pipeline_VITIS_LOOP_220_2_VITIS_LOOP_221_3' 
+INFO: [HLS 200-42] -- Implementing module 'vgg_tiny_Pipeline_VITIS_LOOP_256_2_VITIS_LOOP_257_3' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'conv_out_buf_V_15'. Use bind_storage pragma to override this type.
@@ -390,158 +395,232 @@ INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for
 INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'conv_out_buf_V_2'. Use bind_storage pragma to override this type.
 INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'conv_out_buf_V_1'. Use bind_storage pragma to override this type.
 INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'conv_out_buf_V'. Use bind_storage pragma to override this type.
-INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_220_2_VITIS_LOOP_221_3'.
-INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'VITIS_LOOP_220_2_VITIS_LOOP_221_3'
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_256_2_VITIS_LOOP_257_3'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'VITIS_LOOP_256_2_VITIS_LOOP_257_3'
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.44 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.45 seconds; current allocated memory: 589.660 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.46 seconds. CPU system time: 0 seconds. Elapsed time: 0.47 seconds; current allocated memory: 601.535 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.07 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.07 seconds; current allocated memory: 589.660 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.08 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.07 seconds; current allocated memory: 601.535 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'vgg_tiny_Pipeline_VITIS_LOOP_248_2' 
+INFO: [HLS 200-42] -- Implementing module 'vgg_tiny_Pipeline_VITIS_LOOP_284_2' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_248_2'.
-INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 75, loop 'VITIS_LOOP_248_2'
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_284_2'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 75, loop 'VITIS_LOOP_284_2'
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.26 seconds. CPU system time: 0 seconds. Elapsed time: 0.26 seconds; current allocated memory: 589.660 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.26 seconds. CPU system time: 0 seconds. Elapsed time: 0.26 seconds; current allocated memory: 601.535 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.39 seconds. CPU system time: 0 seconds. Elapsed time: 0.39 seconds; current allocated memory: 589.660 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.4 seconds. CPU system time: 0 seconds. Elapsed time: 0.4 seconds; current allocated memory: 601.535 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'vgg_tiny_Pipeline_VITIS_LOOP_248_25' 
+INFO: [HLS 200-42] -- Implementing module 'vgg_tiny_Pipeline_VITIS_LOOP_284_25' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_248_2'.
-INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 75, loop 'VITIS_LOOP_248_2'
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_284_2'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 75, loop 'VITIS_LOOP_284_2'
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.29 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.28 seconds; current allocated memory: 589.660 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.28 seconds. CPU system time: 0 seconds. Elapsed time: 0.29 seconds; current allocated memory: 601.535 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.4 seconds. CPU system time: 0 seconds. Elapsed time: 0.4 seconds; current allocated memory: 589.660 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.41 seconds. CPU system time: 0 seconds. Elapsed time: 0.41 seconds; current allocated memory: 601.535 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'vgg_tiny_Pipeline_VITIS_LOOP_134_7' 
+INFO: [HLS 200-42] -- Implementing module 'vgg_tiny_Pipeline_VITIS_LOOP_136_7' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_134_7'.
-INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'VITIS_LOOP_134_7'
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_136_7'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'VITIS_LOOP_136_7'
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.14 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.14 seconds; current allocated memory: 589.660 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.14 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.14 seconds; current allocated memory: 601.535 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 589.660 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 601.535 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'vgg_tiny' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.76 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.77 seconds; current allocated memory: 589.660 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.75 seconds. CPU system time: 0 seconds. Elapsed time: 0.75 seconds; current allocated memory: 601.535 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 2 seconds. CPU system time: 0.03 seconds. Elapsed time: 2.03 seconds; current allocated memory: 589.660 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 2.11 seconds. CPU system time: 0.01 seconds. Elapsed time: 2.12 seconds; current allocated memory: 601.535 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'vgg_tiny_Pipeline_VITIS_LOOP_33_1_VITIS_LOOP_34_2_VITIS_LOOP_35_3' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'vgg_tiny_Pipeline_VITIS_LOOP_33_1_VITIS_LOOP_34_2_VITIS_LOOP_35_3' pipeline 'VITIS_LOOP_33_1_VITIS_LOOP_34_2_VITIS_LOOP_35_3' pipeline type 'loop pipeline'
 INFO: [RTGEN 206-100] Finished creating RTL model for 'vgg_tiny_Pipeline_VITIS_LOOP_33_1_VITIS_LOOP_34_2_VITIS_LOOP_35_3'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 2.07 seconds. CPU system time: 0.02 seconds. Elapsed time: 2.09 seconds; current allocated memory: 589.660 MB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 2.29 seconds. CPU system time: 0.01 seconds. Elapsed time: 2.29 seconds; current allocated memory: 665.535 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'load_all_weights_Pipeline_VITIS_LOOP_118_2_VITIS_LOOP_121_3_VITIS_LOOP_122_4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'load_all_weights_Pipeline_VITIS_LOOP_118_2_VITIS_LOOP_121_3_VITIS_LOOP_122_4' pipeline 'VITIS_LOOP_118_2_VITIS_LOOP_121_3_VITIS_LOOP_122_4' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'load_all_weights_Pipeline_VITIS_LOOP_118_2_VITIS_LOOP_121_3_VITIS_LOOP_122_4'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.53 seconds. CPU system time: 0.03 seconds. Elapsed time: 0.56 seconds; current allocated memory: 665.535 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'load_all_weights' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'load_all_weights'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.73 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.75 seconds; current allocated memory: 665.535 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'load_input_tile_Pipeline_VITIS_LOOP_54_1_VITIS_LOOP_57_2_VITIS_LOOP_59_3' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'load_input_tile_Pipeline_VITIS_LOOP_54_1_VITIS_LOOP_57_2_VITIS_LOOP_59_3' pipeline 'VITIS_LOOP_54_1_VITIS_LOOP_57_2_VITIS_LOOP_59_3' pipeline type 'loop pipeline'
 INFO: [RTGEN 206-100] Finished creating RTL model for 'load_input_tile_Pipeline_VITIS_LOOP_54_1_VITIS_LOOP_57_2_VITIS_LOOP_59_3'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.44 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.46 seconds; current allocated memory: 653.660 MB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.44 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.46 seconds; current allocated memory: 665.535 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'load_input_tile' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [RTGEN 206-100] Generating core module 'mul_7ns_8ns_14_1_1': 1 instance(s).
 INFO: [RTGEN 206-100] Finished creating RTL model for 'load_input_tile'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.49 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.5 seconds; current allocated memory: 653.660 MB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.51 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.52 seconds; current allocated memory: 665.535 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'load_layer_params_from_DRAM_Pipeline_VITIS_LOOP_87_2_VITIS_LOOP_90_3_VITIS_LOOP_s' 
+INFO: [HLS 200-10] -- Generating RTL for module 'conv_3x3_Pipeline_INIT_VITIS_LOOP_151_1' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'load_layer_params_from_DRAM_Pipeline_VITIS_LOOP_87_2_VITIS_LOOP_90_3_VITIS_LOOP_s' pipeline 'VITIS_LOOP_87_2_VITIS_LOOP_90_3_VITIS_LOOP_92_4' pipeline type 'loop pipeline'
-INFO: [RTGEN 206-100] Finished creating RTL model for 'load_layer_params_from_DRAM_Pipeline_VITIS_LOOP_87_2_VITIS_LOOP_90_3_VITIS_LOOP_s'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.32 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.33 seconds; current allocated memory: 653.660 MB.
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'conv_3x3_Pipeline_INIT_VITIS_LOOP_151_1' pipeline 'INIT_VITIS_LOOP_151_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv_3x3_Pipeline_INIT_VITIS_LOOP_151_1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.25 seconds. CPU system time: 0 seconds. Elapsed time: 0.25 seconds; current allocated memory: 665.535 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'load_layer_params_from_DRAM' 
+INFO: [HLS 200-10] -- Generating RTL for module 'conv_3x3_Pipeline_MAC_VITIS_LOOP_170_4_VITIS_LOOP_172_5_VITIS_LOOP_174_6' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [RTGEN 206-100] Generating core module 'mul_7ns_7ns_13_1_1': 1 instance(s).
-INFO: [RTGEN 206-100] Finished creating RTL model for 'load_layer_params_from_DRAM'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.66 seconds. CPU system time: 0.03 seconds. Elapsed time: 0.69 seconds; current allocated memory: 653.660 MB.
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'conv_3x3_Pipeline_MAC_VITIS_LOOP_170_4_VITIS_LOOP_172_5_VITIS_LOOP_174_6' pipeline 'MAC_VITIS_LOOP_170_4_VITIS_LOOP_172_5_VITIS_LOOP_174_6' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mul_8s_8s_16_1_1': 32 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv_3x3_Pipeline_MAC_VITIS_LOOP_170_4_VITIS_LOOP_172_5_VITIS_LOOP_174_6'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.29 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.3 seconds; current allocated memory: 665.535 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'conv_3x3_Pipeline_INIT_VITIS_LOOP_121_1' 
+INFO: [HLS 200-10] -- Generating RTL for module 'conv_3x3_Pipeline_ACT_VITIS_LOOP_201_9_VITIS_LOOP_203_10' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'conv_3x3_Pipeline_INIT_VITIS_LOOP_121_1' pipeline 'INIT_VITIS_LOOP_121_1' pipeline type 'loop pipeline'
-INFO: [RTGEN 206-100] Finished creating RTL model for 'conv_3x3_Pipeline_INIT_VITIS_LOOP_121_1'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.39 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.4 seconds; current allocated memory: 653.660 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'conv_3x3_Pipeline_MAC_VITIS_LOOP_140_4_VITIS_LOOP_142_5_VITIS_LOOP_144_6' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'conv_3x3_Pipeline_MAC_VITIS_LOOP_140_4_VITIS_LOOP_142_5_VITIS_LOOP_144_6' pipeline 'MAC_VITIS_LOOP_140_4_VITIS_LOOP_142_5_VITIS_LOOP_144_6' pipeline type 'loop pipeline'
-INFO: [RTGEN 206-100] Generating core module 'mul_8s_8s_16_1_1': 16 instance(s).
-INFO: [RTGEN 206-100] Finished creating RTL model for 'conv_3x3_Pipeline_MAC_VITIS_LOOP_140_4_VITIS_LOOP_142_5_VITIS_LOOP_144_6'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.23 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.25 seconds; current allocated memory: 653.660 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'conv_3x3_Pipeline_ACT_VITIS_LOOP_165_8_VITIS_LOOP_167_9' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'conv_3x3_Pipeline_ACT_VITIS_LOOP_165_8_VITIS_LOOP_167_9' pipeline 'ACT_VITIS_LOOP_165_8_VITIS_LOOP_167_9' pipeline type 'loop pipeline'
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'conv_3x3_Pipeline_ACT_VITIS_LOOP_201_9_VITIS_LOOP_203_10' pipeline 'ACT_VITIS_LOOP_201_9_VITIS_LOOP_203_10' pipeline type 'loop pipeline'
 INFO: [RTGEN 206-100] Generating core module 'mul_32s_32s_55_2_1': 1 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'mul_49ns_32s_64_5_1': 1 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'mul_64s_15ns_64_5_1': 1 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'mux_164_24_1_1': 2 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'mux_164_32_1_1': 1 instance(s).
-INFO: [RTGEN 206-100] Finished creating RTL model for 'conv_3x3_Pipeline_ACT_VITIS_LOOP_165_8_VITIS_LOOP_167_9'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1.29 seconds. CPU system time: 0.04 seconds. Elapsed time: 1.33 seconds; current allocated memory: 653.660 MB.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv_3x3_Pipeline_ACT_VITIS_LOOP_201_9_VITIS_LOOP_203_10'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1.93 seconds. CPU system time: 0.03 seconds. Elapsed time: 1.97 seconds; current allocated memory: 665.535 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'conv_3x3' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Generating core module 'mul_mul_7ns_10ns_73_4_1': 1 instance(s).
 INFO: [RTGEN 206-100] Finished creating RTL model for 'conv_3x3'.
 INFO: [RTMG 210-278] Implementing memory 'vgg_tiny_conv_3x3_acc_V_RAM_AUTO_1R1W' using auto RAMs.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.79 seconds. CPU system time: 0.03 seconds. Elapsed time: 0.82 seconds; current allocated memory: 653.660 MB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.81 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.83 seconds; current allocated memory: 665.535 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'store_output_tile_Pipeline_VITIS_LOOP_187_1_VITIS_LOOP_188_2_VITIS_LOOP_189_3' 
+INFO: [HLS 200-10] -- Generating RTL for module 'store_output_tile_Pipeline_VITIS_LOOP_223_1_VITIS_LOOP_224_2_VITIS_LOOP_225_3' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'store_output_tile_Pipeline_VITIS_LOOP_187_1_VITIS_LOOP_188_2_VITIS_LOOP_189_3' pipeline 'VITIS_LOOP_187_1_VITIS_LOOP_188_2_VITIS_LOOP_189_3' pipeline type 'loop pipeline'
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'store_output_tile_Pipeline_VITIS_LOOP_223_1_VITIS_LOOP_224_2_VITIS_LOOP_225_3' pipeline 'VITIS_LOOP_223_1_VITIS_LOOP_224_2_VITIS_LOOP_225_3' pipeline type 'loop pipeline'
 INFO: [RTGEN 206-100] Generating core module 'mux_164_8_1_1': 1 instance(s).
-INFO: [RTGEN 206-100] Finished creating RTL model for 'store_output_tile_Pipeline_VITIS_LOOP_187_1_VITIS_LOOP_188_2_VITIS_LOOP_189_3'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.7 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.71 seconds; current allocated memory: 653.660 MB.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'store_output_tile_Pipeline_VITIS_LOOP_223_1_VITIS_LOOP_224_2_VITIS_LOOP_225_3'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.92 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.94 seconds; current allocated memory: 665.535 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'store_output_tile_Pipeline_VITIS_LOOP_199_4_VITIS_LOOP_200_5_VITIS_LOOP_201_6' 
+INFO: [HLS 200-10] -- Generating RTL for module 'store_output_tile_Pipeline_VITIS_LOOP_235_4_VITIS_LOOP_236_5_VITIS_LOOP_237_6' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'store_output_tile_Pipeline_VITIS_LOOP_199_4_VITIS_LOOP_200_5_VITIS_LOOP_201_6' pipeline 'VITIS_LOOP_199_4_VITIS_LOOP_200_5_VITIS_LOOP_201_6' pipeline type 'loop pipeline'
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'store_output_tile_Pipeline_VITIS_LOOP_235_4_VITIS_LOOP_236_5_VITIS_LOOP_237_6' pipeline 'VITIS_LOOP_235_4_VITIS_LOOP_236_5_VITIS_LOOP_237_6' pipeline type 'loop pipeline'
 INFO: [RTGEN 206-100] Generating core module 'mux_164_8_1_1': 2 instance(s).
-INFO: [RTGEN 206-100] Finished creating RTL model for 'store_output_tile_Pipeline_VITIS_LOOP_199_4_VITIS_LOOP_200_5_VITIS_LOOP_201_6'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.42 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.44 seconds; current allocated memory: 653.660 MB.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'store_output_tile_Pipeline_VITIS_LOOP_235_4_VITIS_LOOP_236_5_VITIS_LOOP_237_6'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.43 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.45 seconds; current allocated memory: 665.535 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'store_output_tile' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [RTGEN 206-100] Finished creating RTL model for 'store_output_tile'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.74 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.77 seconds; current allocated memory: 653.660 MB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.77 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.78 seconds; current allocated memory: 665.535 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'vgg_tiny_Pipeline_VITIS_LOOP_220_2_VITIS_LOOP_221_3' 
+INFO: [HLS 200-10] -- Generating RTL for module 'vgg_tiny_Pipeline_VITIS_LOOP_256_2_VITIS_LOOP_257_3' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'vgg_tiny_Pipeline_VITIS_LOOP_220_2_VITIS_LOOP_221_3' pipeline 'VITIS_LOOP_220_2_VITIS_LOOP_221_3' pipeline type 'loop pipeline'
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'vgg_tiny_Pipeline_VITIS_LOOP_256_2_VITIS_LOOP_257_3' pipeline 'VITIS_LOOP_256_2_VITIS_LOOP_257_3' pipeline type 'loop pipeline'
 INFO: [RTGEN 206-100] Generating core module 'mux_164_8_1_1': 1 instance(s).
-INFO: [RTGEN 206-100] Finished creating RTL model for 'vgg_tiny_Pipeline_VITIS_LOOP_220_2_VITIS_LOOP_221_3'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.38 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.4 seconds; current allocated memory: 653.660 MB.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'vgg_tiny_Pipeline_VITIS_LOOP_256_2_VITIS_LOOP_257_3'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.39 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.4 seconds; current allocated memory: 665.535 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'vgg_tiny_Pipeline_VITIS_LOOP_248_2' 
+INFO: [HLS 200-10] -- Generating RTL for module 'vgg_tiny_Pipeline_VITIS_LOOP_284_2' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'vgg_tiny_Pipeline_VITIS_LOOP_248_2' pipeline 'VITIS_LOOP_248_2' pipeline type 'loop pipeline'
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'vgg_tiny_Pipeline_VITIS_LOOP_284_2' pipeline 'VITIS_LOOP_284_2' pipeline type 'loop pipeline'
 INFO: [RTGEN 206-100] Generating core module 'mul_8s_8s_16_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'vgg_tiny_Pipeline_VITIS_LOOP_284_2'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.26 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.26 seconds; current allocated memory: 665.535 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'vgg_tiny_Pipeline_VITIS_LOOP_284_25' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'vgg_tiny_Pipeline_VITIS_LOOP_284_25' pipeline 'VITIS_LOOP_284_2' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mul_8s_8s_16_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'vgg_tiny_Pipeline_VITIS_LOOP_284_25'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.34 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.36 seconds; current allocated memory: 665.535 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'vgg_tiny_Pipeline_VITIS_LOOP_136_7' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'vgg_tiny_Pipeline_VITIS_LOOP_136_7' pipeline 'VITIS_LOOP_136_7' pipeline type 'loop pipeline'
+WARNING: [RTGEN 206-101] Setting dangling out port 'vgg_tiny_Pipeline_VITIS_LOOP_136_7/m_axi_fm_AWVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'vgg_tiny_Pipeline_VITIS_LOOP_136_7/m_axi_fm_AWADDR' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'vgg_tiny_Pipeline_VITIS_LOOP_136_7/m_axi_fm_AWID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'vgg_tiny_Pipeline_VITIS_LOOP_136_7/m_axi_fm_AWLEN' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'vgg_tiny_Pipeline_VITIS_LOOP_136_7/m_axi_fm_AWSIZE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'vgg_tiny_Pipeline_VITIS_LOOP_136_7/m_axi_fm_AWBURST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'vgg_tiny_Pipeline_VITIS_LOOP_136_7/m_axi_fm_AWLOCK' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'vgg_tiny_Pipeline_VITIS_LOOP_136_7/m_axi_fm_AWCACHE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'vgg_tiny_Pipeline_VITIS_LOOP_136_7/m_axi_fm_AWPROT' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'vgg_tiny_Pipeline_VITIS_LOOP_136_7/m_axi_fm_AWQOS' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'vgg_tiny_Pipeline_VITIS_LOOP_136_7/m_axi_fm_AWREGION' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'vgg_tiny_Pipeline_VITIS_LOOP_136_7/m_axi_fm_AWUSER' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'vgg_tiny_Pipeline_VITIS_LOOP_136_7/m_axi_fm_BREADY' to 0.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'vgg_tiny_Pipeline_VITIS_LOOP_136_7'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.37 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.38 seconds; current allocated memory: 729.535 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'vgg_tiny' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] Design contains AXI ports. Reset is fixed to synchronous and active low.
+INFO: [RTGEN 206-500] Setting interface mode on port 'vgg_tiny/fm' to 'm_axi'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'vgg_tiny/wt' to 'm_axi'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'vgg_tiny/input_fm' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'vgg_tiny/conv1_weights' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'vgg_tiny/conv1_scales' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'vgg_tiny/conv1_biases' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'vgg_tiny/conv2_weights' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'vgg_tiny/conv2_scales' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'vgg_tiny/conv2_biases' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'vgg_tiny/conv3_weights' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'vgg_tiny/conv3_scales' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'vgg_tiny/conv3_biases' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'vgg_tiny/fc1_weights' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'vgg_tiny/fc1_scales' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'vgg_tiny/fc1_biases' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'vgg_tiny/fc2_weights' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'vgg_tiny/fc2_scales' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'vgg_tiny/fc2_biases' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'vgg_tiny/output_logits' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on function 'vgg_tiny' to 's_axilite & ap_ctrl_hs'.
+INFO: [RTGEN 206-100] Bundling port 'input_fm', 'conv1_weights', 'conv1_scales', 'conv1_biases', 'conv2_weights', 'conv2_scales', 'conv2_biases', 'conv3_weights', 'conv3_scales', 'conv3_biases', 'fc1_weights', 'fc1_scales', 'fc1_biases', 'fc2_weights', 'fc2_scales', 'fc2_biases', 'output_logits' to AXI-Lite port control.
+INFO: [RTGEN 206-100] Generating core module 'mul_32s_28s_55_2_1': 2 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_49ns_32s_64_5_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_64s_15ns_64_5_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'vgg_tiny'.
+INFO: [RTMG 210-278] Implementing memory 'vgg_tiny_fm_a_V_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'vgg_tiny_fc_in_V_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'vgg_tiny_fc_out_V_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'vgg_tiny_conv_in_buf_V_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'vgg_tiny_conv_wt_all_V_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'vgg_tiny_conv_scale_all_V_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'vgg_tiny_conv_bias_all_V_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'vgg_tiny_conv_out_buf_V_RAM_1WNR_AUTO_1R1W' using auto RAMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.62 seconds. CPU system time: 0.03 seconds. Elapsed time: 0.65 seconds; current allocated memory: 729.535 MB.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 5.56 seconds. CPU system time: 0.15 seconds. Elapsed time: 5.71 seconds; current allocated memory: 729.535 MB.
+INFO: [HLS 200-1603] Design has inferred MAXI bursts and missed bursts, see Vitis HLS GUI synthesis summary report for detailed information.
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 2.84 seconds. CPU system time: 0.05 seconds. Elapsed time: 2.89 seconds; current allocated memory: 729.535 MB.
+INFO: [VHDL 208-304] Generating VHDL RTL for vgg_tiny.
+INFO: [VLOG 209-307] Generating Verilog RTL for vgg_tiny.
+INFO: [HLS 200-790] **** Loop Constraint Status: All loop constraints were satisfied.
+INFO: [HLS 200-789] **** Estimated Fmax: 136.99 MHz
+INFO: [HLS 200-111] Finished Command csynth_design CPU user time: 189.21 seconds. CPU system time: 3.86 seconds. Elapsed time: 193.07 seconds; current allocated memory: 448.000 MB.

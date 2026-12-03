@@ -38356,7 +38356,7 @@ typedef ap_fixed<32, 1> sc_t;
 typedef ap_fixed<24, 6, AP_RND, AP_SAT> bs_t;
 typedef ap_fixed<32, 24> acc_t;
 typedef ap_fixed<32, 16> mid_t;
-# 115 "./vgg_tiny.hpp"
+# 119 "./vgg_tiny.hpp"
 __attribute__((sdx_kernel("vgg_tiny", 0))) void vgg_tiny(
     fm_t input_fm[3][32][32],
     wt_t conv1_weights[64 * 3 * 3 * 3],
@@ -38409,25 +38409,26 @@ void load_input_tile(
     int tc,
     int in_depth,
     int in_hw);
-# 79 "./utils.hpp"
-void load_layer_params_from_DRAM(
+# 88 "./utils.hpp"
+void load_all_weights(
     wt_t weights[],
     sc_t scales[],
     bs_t biases[],
-    wt_t weights_buf[16][64][3][3],
-    sc_t scales_buf[16],
-    bs_t biases_buf[16],
-    int kernel_group,
+    wt_t W_all[(128 / 16)][16][64][3][3],
+    sc_t S_all[(128 / 16)][16],
+    bs_t B_all[(128 / 16)][16],
+    int out_depth,
     int in_depth);
-# 99 "./utils.hpp"
+# 115 "./utils.hpp"
 void conv_3x3(
     fm_t X_buf[64][(8 + (2 * 1))][(8 + (2 * 1))],
-    wt_t W_buf[16][64][3][3],
-    sc_t S_buf[16],
-    bs_t B_buf[16],
+    wt_t W_all[(128 / 16)][16][64][3][3],
+    sc_t S_all[(128 / 16)][16],
+    bs_t B_all[(128 / 16)][16],
     fm_t Y_buf[16][8][8],
+    int kg,
     int in_depth);
-# 117 "./utils.hpp"
+# 134 "./utils.hpp"
 void store_output_tile(
     fm_t out_fm_buf[16][8][8],
     fm_t out_fm[64][32][32],
@@ -38448,7 +38449,7 @@ void store_gap_tile(
     int tr,
     int tc,
     int kernel_group);
-# 152 "./utils.hpp"
+# 169 "./utils.hpp"
 template <typename IN_T, typename OUT_T>
 void fc_layer(
     IN_T in[512],
@@ -38514,29 +38515,31 @@ __attribute__((sdx_kernel("vgg_tiny", 0))) void vgg_tiny(
 
 
     fm_t conv_in_buf[64][(8 + (2 * 1))][(8 + (2 * 1))];
-    wt_t conv_wt_buf[16][64][3][3];
-    sc_t conv_scale_buf[16];
-    bs_t conv_bias_buf[16];
+    wt_t conv_wt_all[(128 / 16)][16][64][3][3];
+    sc_t conv_scale_all[(128 / 16)][16];
+    bs_t conv_bias_all[(128 / 16)][16];
     fm_t conv_out_buf[16][8][8];
-#pragma HLS ARRAY_PARTITION variable = conv_wt_buf complete dim = 1
-#pragma HLS ARRAY_PARTITION variable = conv_bias_buf complete dim = 1
+#pragma HLS ARRAY_PARTITION variable = conv_wt_all complete dim = 2
+#pragma HLS ARRAY_PARTITION variable = conv_wt_all cyclic factor = 2 dim = 3
+#pragma HLS ARRAY_PARTITION variable = conv_bias_all complete dim = 2
 #pragma HLS ARRAY_PARTITION variable = conv_out_buf complete dim = 1
+#pragma HLS ARRAY_PARTITION variable = conv_in_buf cyclic factor = 2 dim = 1
 
  load_image_from_DRAM(input_fm, fm_a);
 
 
 
 
+    load_all_weights(conv1_weights, conv1_scales, conv1_biases, conv_wt_all, conv_scale_all, conv_bias_all, 64, 3);
 CONV1:
     for (int tr = 0; tr < (32 / 8); tr++)
     {
-        VITIS_LOOP_80_1: for (int tc = 0; tc < (32 / 8); tc++)
+        VITIS_LOOP_83_1: for (int tc = 0; tc < (32 / 8); tc++)
         {
             load_input_tile(fm_a, conv_in_buf, tr, tc, 3, 32);
-            VITIS_LOOP_83_2: for (int kg = 0; kg < 64 / 16; kg++)
+            VITIS_LOOP_86_2: for (int kg = 0; kg < 64 / 16; kg++)
             {
-                load_layer_params_from_DRAM(conv1_weights, conv1_scales, conv1_biases, conv_wt_buf, conv_scale_buf, conv_bias_buf, kg, 3);
-                conv_3x3(conv_in_buf, conv_wt_buf, conv_scale_buf, conv_bias_buf, conv_out_buf, 3);
+                conv_3x3(conv_in_buf, conv_wt_all, conv_scale_all, conv_bias_all, conv_out_buf, kg, 3);
                 store_output_tile(conv_out_buf, fm_b, tr, tc, kg, false);
             }
         }
@@ -38545,16 +38548,16 @@ CONV1:
 
 
 
+    load_all_weights(conv2_weights, conv2_scales, conv2_biases, conv_wt_all, conv_scale_all, conv_bias_all, 64, 64);
 CONV2:
     for (int tr = 0; tr < (32 / 8); tr++)
     {
-        VITIS_LOOP_98_3: for (int tc = 0; tc < (32 / 8); tc++)
+        VITIS_LOOP_101_3: for (int tc = 0; tc < (32 / 8); tc++)
         {
             load_input_tile(fm_b, conv_in_buf, tr, tc, 64, 32);
-            VITIS_LOOP_101_4: for (int kg = 0; kg < 64 / 16; kg++)
+            VITIS_LOOP_104_4: for (int kg = 0; kg < 64 / 16; kg++)
             {
-                load_layer_params_from_DRAM(conv2_weights, conv2_scales, conv2_biases, conv_wt_buf, conv_scale_buf, conv_bias_buf, kg, 64);
-                conv_3x3(conv_in_buf, conv_wt_buf, conv_scale_buf, conv_bias_buf, conv_out_buf, 64);
+                conv_3x3(conv_in_buf, conv_wt_all, conv_scale_all, conv_bias_all, conv_out_buf, kg, 64);
                 store_output_tile(conv_out_buf, fm_a, tr, tc, kg, true);
             }
         }
@@ -38563,16 +38566,16 @@ CONV2:
 
 
 
+    load_all_weights(conv3_weights, conv3_scales, conv3_biases, conv_wt_all, conv_scale_all, conv_bias_all, 128, 64);
 CONV3:
     for (int tr = 0; tr < (16 / 8); tr++)
     {
-        VITIS_LOOP_116_5: for (int tc = 0; tc < (16 / 8); tc++)
+        VITIS_LOOP_119_5: for (int tc = 0; tc < (16 / 8); tc++)
         {
             load_input_tile(fm_a, conv_in_buf, tr, tc, 64, 16);
-            VITIS_LOOP_119_6: for (int kg = 0; kg < 128 / 16; kg++)
+            VITIS_LOOP_122_6: for (int kg = 0; kg < 128 / 16; kg++)
             {
-                load_layer_params_from_DRAM(conv3_weights, conv3_scales, conv3_biases, conv_wt_buf, conv_scale_buf, conv_bias_buf, kg, 64);
-                conv_3x3(conv_in_buf, conv_wt_buf, conv_scale_buf, conv_bias_buf, conv_out_buf, 64);
+                conv_3x3(conv_in_buf, conv_wt_all, conv_scale_all, conv_bias_all, conv_out_buf, kg, 64);
                 store_gap_tile(conv_out_buf, fc_in, tr, tc, kg);
             }
         }
@@ -38584,7 +38587,7 @@ CONV3:
     fc_layer(fc_in, fc_hid, fc1_weights, fc1_scales, fc1_biases, 512, 256, true);
     fc_layer(fc_hid, fc_out, fc2_weights, fc2_scales, fc2_biases, 256, 10, false);
 
-    VITIS_LOOP_134_7: for (int o = 0; o < 10; o++)
+    VITIS_LOOP_136_7: for (int o = 0; o < 10; o++)
     {
 #pragma HLS PIPELINE II = 1
  output_logits[o] = fc_out[o];

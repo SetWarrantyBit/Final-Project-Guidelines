@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'conv_3x3'" level="0">
-<item name = "Date">Thu Dec  3 16:58:11 2026
+<item name = "Date">Thu Dec  3 17:45:43 2026
 </item>
 <item name = "Version">2022.2 (Build 3670227 on Oct 13 2022)</item>
 <item name = "Project">vitis.prj</item>
@@ -15,7 +15,7 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="4">Clock, Target, Estimated, Uncertainty</keys>
-<column name="ap_clk">10.00 ns, 7.281 ns, 2.70 ns</column>
+<column name="ap_clk">10.00 ns, 7.289 ns, 2.70 ns</column>
 </table>
 </item>
 </section>
@@ -24,16 +24,16 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="8">, min, max, min, max, min, max, Type</keys>
-<column name="">2849, 37985, 28.490 us, 0.380 ms, 2849, 37985, no</column>
+<column name="">2275, 19555, 22.750 us, 0.196 ms, 2275, 19555, no</column>
 </table>
 </item>
 <item name = "Detail">
 <section name = "" level="1">
 <item name = "Instance"><table name="" hasTotal="0">
 <keys size="9">Instance, Module, min, max, min, max, min, max, Type</keys>
-<column name="grp_conv_3x3_Pipeline_INIT_VITIS_LOOP_121_1_fu_288">conv_3x3_Pipeline_INIT_VITIS_LOOP_121_1, 66, 66, 0.660 us, 0.660 us, 66, 66, no</column>
-<column name="grp_conv_3x3_Pipeline_MAC_VITIS_LOOP_140_4_VITIS_LOOP_142_5_VITIS_LOOP_144_6_fu_324">conv_3x3_Pipeline_MAC_VITIS_LOOP_140_4_VITIS_LOOP_142_5_VITIS_LOOP_144_6, 1736, 36872, 17.360 us, 0.369 ms, 1736, 36872, no</column>
-<column name="grp_conv_3x3_Pipeline_ACT_VITIS_LOOP_165_8_VITIS_LOOP_167_9_fu_379">conv_3x3_Pipeline_ACT_VITIS_LOOP_165_8_VITIS_LOOP_167_9, 1042, 1042, 10.420 us, 10.420 us, 1042, 1042, no</column>
+<column name="grp_conv_3x3_Pipeline_INIT_VITIS_LOOP_151_1_fu_454">conv_3x3_Pipeline_INIT_VITIS_LOOP_151_1, 66, 66, 0.660 us, 0.660 us, 66, 66, no</column>
+<column name="grp_conv_3x3_Pipeline_MAC_VITIS_LOOP_170_4_VITIS_LOOP_172_5_VITIS_LOOP_174_6_fu_490">conv_3x3_Pipeline_MAC_VITIS_LOOP_170_4_VITIS_LOOP_172_5_VITIS_LOOP_174_6, 1160, 18440, 11.600 us, 0.184 ms, 1160, 18440, no</column>
+<column name="grp_conv_3x3_Pipeline_ACT_VITIS_LOOP_201_9_VITIS_LOOP_203_10_fu_581">conv_3x3_Pipeline_ACT_VITIS_LOOP_201_9_VITIS_LOOP_203_10, 1042, 1042, 10.420 us, 10.420 us, 1042, 1042, no</column>
 </table>
 </item>
 <item name = "Loop"><table name="" hasTotal="0">

@@ -17,7 +17,7 @@ if {${::AESL::PGuard_autoexp_gen}} {
 if {${::AESL::PGuard_autoexp_gen}} {
 if {[info proc ::AESL_LIB_XILADAPTER::xil_bram_gen] == "::AESL_LIB_XILADAPTER::xil_bram_gen"} {
 eval "::AESL_LIB_XILADAPTER::xil_bram_gen { \
-    id 15 \
+    id 111 \
     name in_fm \
     reset_level 1 \
     sync_rst true \
@@ -36,17 +36,36 @@ puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored ge
 if {${::AESL::PGuard_autoexp_gen}} {
 if {[info proc ::AESL_LIB_XILADAPTER::xil_bram_gen] == "::AESL_LIB_XILADAPTER::xil_bram_gen"} {
 eval "::AESL_LIB_XILADAPTER::xil_bram_gen { \
-    id 16 \
-    name in_fm_buf \
+    id 112 \
+    name in_fm_buf_0 \
     reset_level 1 \
     sync_rst true \
     dir O \
-    corename in_fm_buf \
+    corename in_fm_buf_0 \
     op interface \
-    ports { in_fm_buf_address0 { O 13 vector } in_fm_buf_ce0 { O 1 bit } in_fm_buf_we0 { O 1 bit } in_fm_buf_d0 { O 8 vector } } \
+    ports { in_fm_buf_0_address0 { O 12 vector } in_fm_buf_0_ce0 { O 1 bit } in_fm_buf_0_we0 { O 1 bit } in_fm_buf_0_d0 { O 8 vector } } \
 } "
 } else {
-puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored generation of bus interface for 'in_fm_buf'"
+puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored generation of bus interface for 'in_fm_buf_0'"
+}
+}
+
+
+# XIL_BRAM:
+if {${::AESL::PGuard_autoexp_gen}} {
+if {[info proc ::AESL_LIB_XILADAPTER::xil_bram_gen] == "::AESL_LIB_XILADAPTER::xil_bram_gen"} {
+eval "::AESL_LIB_XILADAPTER::xil_bram_gen { \
+    id 113 \
+    name in_fm_buf_1 \
+    reset_level 1 \
+    sync_rst true \
+    dir O \
+    corename in_fm_buf_1 \
+    op interface \
+    ports { in_fm_buf_1_address0 { O 12 vector } in_fm_buf_1_ce0 { O 1 bit } in_fm_buf_1_we0 { O 1 bit } in_fm_buf_1_d0 { O 8 vector } } \
+} "
+} else {
+puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored generation of bus interface for 'in_fm_buf_1'"
 }
 }
 
@@ -54,7 +73,7 @@ puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored ge
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 17 \
+    id 114 \
     name tr \
     type other \
     dir I \
@@ -69,7 +88,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 18 \
+    id 115 \
     name tc \
     type other \
     dir I \
@@ -84,7 +103,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 19 \
+    id 116 \
     name in_depth_offset \
     type other \
     dir I \
@@ -99,7 +118,7 @@ eval "cg_default_interface_gen_dc { \
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
-    id 20 \
+    id 117 \
     name in_hw_offset \
     type other \
     dir I \

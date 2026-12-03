@@ -13,8 +13,8 @@ module vgg_tiny_conv_in_buf_V_RAM_AUTO_1R1W (
     reset, clk);
 
 parameter DataWidth = 8;
-parameter AddressWidth = 13;
-parameter AddressRange = 6400;
+parameter AddressWidth = 12;
+parameter AddressRange = 3200;
  
 input[AddressWidth-1:0] address0;
 input ce0;
