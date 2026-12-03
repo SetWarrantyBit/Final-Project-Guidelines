@@ -1,0 +1,35 @@
+{"sourceFile": [{
+      "name": "",
+      "directive": [
+        {
+          "functionName": "vgg_tiny",
+          "label": "",
+          "functionLabel": "",
+          "id": "1",
+          "sourceFile": "\/home\/ykim131_588fa26\/Desktop\/ECE588\/Final-Project-Guidelines\/FinalReport\/hls\/vitis_hls.tcl",
+          "sourceLine": "26",
+          "pragma": {
+            "name": "TOP",
+            "option": [{
+                "name": "name",
+                "value": "vgg_tiny"
+              }]
+          }
+        },
+        {
+          "functionName": "vgg_tiny",
+          "label": "",
+          "functionLabel": "",
+          "id": "2",
+          "sourceFile": "\/home\/ykim131_588fa26\/Desktop\/ECE588\/Final-Project-Guidelines\/FinalReport\/hls\/vitis_hls.tcl",
+          "sourceLine": "26",
+          "pragma": {
+            "name": "TOP",
+            "option": [{
+                "name": "name",
+                "value": "vgg_tiny"
+              }]
+          }
+        }
+      ]
+    }]}

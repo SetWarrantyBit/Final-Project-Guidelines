@@ -1,0 +1,56 @@
+<profile>
+
+<section name = "Vitis HLS Report for 'vgg_tiny'" level="0">
+<item name = "Date">Thu Dec  3 16:58:16 2026
+</item>
+<item name = "Version">2022.2 (Build 3670227 on Oct 13 2022)</item>
+<item name = "Project">vitis.prj</item>
+<item name = "Solution">solution1 (Vivado IP Flow Target)</item>
+<item name = "Product family">zynq</item>
+<item name = "Target device">xc7z020-clg400-1</item>
+</section>
+
+<section name = "Performance Estimates" level="0">
+<item name = "Timing">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="4">Clock, Target, Estimated, Uncertainty</keys>
+<column name="ap_clk">10.00 ns, 7.300 ns, 2.70 ns</column>
+</table>
+</item>
+</section>
+</item>
+<item name = "Latency">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="8">, min, max, min, max, min, max, Type</keys>
+<column name="">1204007, 8516215, 12.040 ms, 85.162 ms, 1204008, 8516216, no</column>
+</table>
+</item>
+<item name = "Detail">
+<section name = "" level="1">
+<item name = "Instance"><table name="" hasTotal="0">
+<keys size="9">Instance, Module, min, max, min, max, min, max, Type</keys>
+</table>
+</item>
+<item name = "Loop"><table name="" hasTotal="0">
+<keys size="8">Loop Name, min, max, Latency, achieved, target, Count, Pipelined</keys>
+<column name="- CONV1">402152, 3343336, 100538 ~ 835834, -, -, 4, no</column>
+<column name=" + VITIS_LOOP_80_1">100536, 835832, 25134 ~ 208958, -, -, 4, no</column>
+<column name="  ++ VITIS_LOOP_83_2">24824, 202548, 6206 ~ 50637, -, -, 4, no</column>
+<column name="- CONV2">402152, 3343336, 100538 ~ 835834, -, -, 4, no</column>
+<column name=" + VITIS_LOOP_98_3">100536, 835832, 25134 ~ 208958, -, -, 4, no</column>
+<column name="  ++ VITIS_LOOP_101_4">24824, 202548, 6206 ~ 50637, -, -, 4, no</column>
+<column name="- CONV3_VITIS_LOOP_116_5">219576, 1649416, 54894 ~ 412354, -, -, 4, no</column>
+<column name=" + VITIS_LOOP_119_6">54584, 405944, 6823 ~ 50743, -, -, 8, no</column>
+<column name="  ++ VITIS_LOOP_217_1">1136, 1136, 71, -, -, 16, no</column>
+<column name="- VITIS_LOOP_243_1">172800, 172800, 675, -, -, 256, no</column>
+<column name="- VITIS_LOOP_243_1">4090, 4090, 409, -, -, 10, no</column>
+</table>
+</item>
+</section>
+</item>
+</section>
+</item>
+</section>
+</profile>

@@ -1,0 +1,60 @@
+/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/FinalReport/hls/vitis.prj/solution1/.autopilot/db/vgg_tiny.pp.0.cpp:33973:7: warning: Added loop label VITIS_LOOP_1211_1:   [xilinx-label-all-loops]
+      for (i = 0; i < __N - 1; ++i) {
+      ^~~
+      VITIS_LOOP_1211_1: 
+/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/FinalReport/hls/vitis.prj/solution1/.autopilot/db/vgg_tiny.pp.0.cpp:33973:7: note: FIX-IT applied suggested code changes
+/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/FinalReport/hls/vitis.prj/solution1/.autopilot/db/vgg_tiny.pp.0.cpp:34947:5: warning: Added loop label VITIS_LOOP_676_1:   [xilinx-label-all-loops]
+    for (unsigned i = low; i != high; ++i) {
+    ^~~
+    VITIS_LOOP_676_1: 
+/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/FinalReport/hls/vitis.prj/solution1/.autopilot/db/vgg_tiny.pp.0.cpp:34947:5: note: FIX-IT applied suggested code changes
+/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/FinalReport/hls/vitis.prj/solution1/.autopilot/db/vgg_tiny.pp.0.cpp:34961:5: warning: Added loop label VITIS_LOOP_690_1:   [xilinx-label-all-loops]
+    for (unsigned i = low; i != high; ++i) {
+    ^~~
+    VITIS_LOOP_690_1: 
+/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/FinalReport/hls/vitis.prj/solution1/.autopilot/db/vgg_tiny.pp.0.cpp:34961:5: note: FIX-IT applied suggested code changes
+/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/FinalReport/hls/vitis.prj/solution1/.autopilot/db/vgg_tiny.pp.0.cpp:34975:5: warning: Added loop label VITIS_LOOP_704_1:   [xilinx-label-all-loops]
+    for (unsigned i = low; i != high; ++i) {
+    ^~~
+    VITIS_LOOP_704_1: 
+/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/FinalReport/hls/vitis.prj/solution1/.autopilot/db/vgg_tiny.pp.0.cpp:34975:5: note: FIX-IT applied suggested code changes
+/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/FinalReport/hls/vitis.prj/solution1/.autopilot/db/vgg_tiny.pp.0.cpp:36574:7: warning: Added loop label VITIS_LOOP_1245_1:   [xilinx-label-all-loops]
+      for (i = 0; i < __N - 1; ++i) {
+      ^~~
+      VITIS_LOOP_1245_1: 
+/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/FinalReport/hls/vitis.prj/solution1/.autopilot/db/vgg_tiny.pp.0.cpp:36574:7: note: FIX-IT applied suggested code changes
+/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/FinalReport/hls/vitis.prj/solution1/.autopilot/db/vgg_tiny.pp.0.cpp:38533:9: warning: Added loop label VITIS_LOOP_80_1:   [xilinx-label-all-loops]
+        for (int tc = 0; tc < (32 / 8); tc++)
+        ^~~
+        VITIS_LOOP_80_1: 
+/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/FinalReport/hls/vitis.prj/solution1/.autopilot/db/vgg_tiny.pp.0.cpp:38533:9: note: FIX-IT applied suggested code changes
+/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/FinalReport/hls/vitis.prj/solution1/.autopilot/db/vgg_tiny.pp.0.cpp:38536:13: warning: Added loop label VITIS_LOOP_83_2:   [xilinx-label-all-loops]
+            for (int kg = 0; kg < 64 / 16; kg++)
+            ^~~
+            VITIS_LOOP_83_2: 
+/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/FinalReport/hls/vitis.prj/solution1/.autopilot/db/vgg_tiny.pp.0.cpp:38536:13: note: FIX-IT applied suggested code changes
+/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/FinalReport/hls/vitis.prj/solution1/.autopilot/db/vgg_tiny.pp.0.cpp:38551:9: warning: Added loop label VITIS_LOOP_98_3:   [xilinx-label-all-loops]
+        for (int tc = 0; tc < (32 / 8); tc++)
+        ^~~
+        VITIS_LOOP_98_3: 
+/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/FinalReport/hls/vitis.prj/solution1/.autopilot/db/vgg_tiny.pp.0.cpp:38551:9: note: FIX-IT applied suggested code changes
+/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/FinalReport/hls/vitis.prj/solution1/.autopilot/db/vgg_tiny.pp.0.cpp:38554:13: warning: Added loop label VITIS_LOOP_101_4:   [xilinx-label-all-loops]
+            for (int kg = 0; kg < 64 / 16; kg++)
+            ^~~
+            VITIS_LOOP_101_4: 
+/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/FinalReport/hls/vitis.prj/solution1/.autopilot/db/vgg_tiny.pp.0.cpp:38554:13: note: FIX-IT applied suggested code changes
+/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/FinalReport/hls/vitis.prj/solution1/.autopilot/db/vgg_tiny.pp.0.cpp:38569:9: warning: Added loop label VITIS_LOOP_116_5:   [xilinx-label-all-loops]
+        for (int tc = 0; tc < (16 / 8); tc++)
+        ^~~
+        VITIS_LOOP_116_5: 
+/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/FinalReport/hls/vitis.prj/solution1/.autopilot/db/vgg_tiny.pp.0.cpp:38569:9: note: FIX-IT applied suggested code changes
+/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/FinalReport/hls/vitis.prj/solution1/.autopilot/db/vgg_tiny.pp.0.cpp:38572:13: warning: Added loop label VITIS_LOOP_119_6:   [xilinx-label-all-loops]
+            for (int kg = 0; kg < 128 / 16; kg++)
+            ^~~
+            VITIS_LOOP_119_6: 
+/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/FinalReport/hls/vitis.prj/solution1/.autopilot/db/vgg_tiny.pp.0.cpp:38572:13: note: FIX-IT applied suggested code changes
+/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/FinalReport/hls/vitis.prj/solution1/.autopilot/db/vgg_tiny.pp.0.cpp:38587:5: warning: Added loop label VITIS_LOOP_134_7:   [xilinx-label-all-loops]
+    for (int o = 0; o < 10; o++)
+    ^~~
+    VITIS_LOOP_134_7: 
+/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/FinalReport/hls/vitis.prj/solution1/.autopilot/db/vgg_tiny.pp.0.cpp:38587:5: note: FIX-IT applied suggested code changes

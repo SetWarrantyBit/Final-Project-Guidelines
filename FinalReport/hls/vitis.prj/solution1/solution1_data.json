@@ -1,0 +1,3372 @@
+{
+  "Top": "vgg_tiny",
+  "RtlTop": "vgg_tiny",
+  "RtlPrefix": "",
+  "RtlSubPrefix": "vgg_tiny_",
+  "SourceLanguage": "cpp",
+  "HostMachineBits": "64",
+  "FunctionProtocol": "ap_ctrl_hs",
+  "ResetStyle": "control",
+  "Target": {
+    "Family": "zynq",
+    "Device": "xc7z020",
+    "Package": "-clg400",
+    "Speed": "-1",
+    "Triple": "fpga64-xilinx-none"
+  },
+  "Args": {
+    "input_fm": {
+      "index": "0",
+      "direction": "inout",
+      "srcType": "ap_fixed<8, 4, AP_RND, AP_SAT, 0>*",
+      "srcSize": "8",
+      "hwRefs": [
+        {
+          "type": "interface",
+          "interface": "m_axi_fm",
+          "name": "",
+          "usage": "data",
+          "direction": "inout"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "input_fm_1",
+          "usage": "address",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "input_fm_2",
+          "usage": "address",
+          "direction": "in"
+        }
+      ]
+    },
+    "conv1_weights": {
+      "index": "1",
+      "direction": "in",
+      "srcType": "ap_int<8>*",
+      "srcSize": "8",
+      "hwRefs": [
+        {
+          "type": "interface",
+          "interface": "m_axi_wt",
+          "name": "",
+          "usage": "data",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "conv1_weights_1",
+          "usage": "address",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "conv1_weights_2",
+          "usage": "address",
+          "direction": "in"
+        }
+      ]
+    },
+    "conv1_scales": {
+      "index": "2",
+      "direction": "in",
+      "srcType": "ap_fixed<32, 1, AP_TRN, AP_WRAP, 0>*",
+      "srcSize": "32",
+      "hwRefs": [
+        {
+          "type": "interface",
+          "interface": "m_axi_wt",
+          "name": "",
+          "usage": "data",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "conv1_scales_1",
+          "usage": "address",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "conv1_scales_2",
+          "usage": "address",
+          "direction": "in"
+        }
+      ]
+    },
+    "conv1_biases": {
+      "index": "3",
+      "direction": "in",
+      "srcType": "ap_fixed<24, 6, AP_RND, AP_SAT, 0>*",
+      "srcSize": "32",
+      "hwRefs": [
+        {
+          "type": "interface",
+          "interface": "m_axi_wt",
+          "name": "",
+          "usage": "data",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "conv1_biases_1",
+          "usage": "address",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "conv1_biases_2",
+          "usage": "address",
+          "direction": "in"
+        }
+      ]
+    },
+    "conv2_weights": {
+      "index": "4",
+      "direction": "in",
+      "srcType": "ap_int<8>*",
+      "srcSize": "8",
+      "hwRefs": [
+        {
+          "type": "interface",
+          "interface": "m_axi_wt",
+          "name": "",
+          "usage": "data",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "conv2_weights_1",
+          "usage": "address",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "conv2_weights_2",
+          "usage": "address",
+          "direction": "in"
+        }
+      ]
+    },
+    "conv2_scales": {
+      "index": "5",
+      "direction": "in",
+      "srcType": "ap_fixed<32, 1, AP_TRN, AP_WRAP, 0>*",
+      "srcSize": "32",
+      "hwRefs": [
+        {
+          "type": "interface",
+          "interface": "m_axi_wt",
+          "name": "",
+          "usage": "data",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "conv2_scales_1",
+          "usage": "address",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "conv2_scales_2",
+          "usage": "address",
+          "direction": "in"
+        }
+      ]
+    },
+    "conv2_biases": {
+      "index": "6",
+      "direction": "in",
+      "srcType": "ap_fixed<24, 6, AP_RND, AP_SAT, 0>*",
+      "srcSize": "32",
+      "hwRefs": [
+        {
+          "type": "interface",
+          "interface": "m_axi_wt",
+          "name": "",
+          "usage": "data",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "conv2_biases_1",
+          "usage": "address",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "conv2_biases_2",
+          "usage": "address",
+          "direction": "in"
+        }
+      ]
+    },
+    "conv3_weights": {
+      "index": "7",
+      "direction": "in",
+      "srcType": "ap_int<8>*",
+      "srcSize": "8",
+      "hwRefs": [
+        {
+          "type": "interface",
+          "interface": "m_axi_wt",
+          "name": "",
+          "usage": "data",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "conv3_weights_1",
+          "usage": "address",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "conv3_weights_2",
+          "usage": "address",
+          "direction": "in"
+        }
+      ]
+    },
+    "conv3_scales": {
+      "index": "8",
+      "direction": "in",
+      "srcType": "ap_fixed<32, 1, AP_TRN, AP_WRAP, 0>*",
+      "srcSize": "32",
+      "hwRefs": [
+        {
+          "type": "interface",
+          "interface": "m_axi_wt",
+          "name": "",
+          "usage": "data",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "conv3_scales_1",
+          "usage": "address",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "conv3_scales_2",
+          "usage": "address",
+          "direction": "in"
+        }
+      ]
+    },
+    "conv3_biases": {
+      "index": "9",
+      "direction": "in",
+      "srcType": "ap_fixed<24, 6, AP_RND, AP_SAT, 0>*",
+      "srcSize": "32",
+      "hwRefs": [
+        {
+          "type": "interface",
+          "interface": "m_axi_wt",
+          "name": "",
+          "usage": "data",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "conv3_biases_1",
+          "usage": "address",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "conv3_biases_2",
+          "usage": "address",
+          "direction": "in"
+        }
+      ]
+    },
+    "fc1_weights": {
+      "index": "10",
+      "direction": "in",
+      "srcType": "ap_int<8>*",
+      "srcSize": "8",
+      "hwRefs": [
+        {
+          "type": "interface",
+          "interface": "m_axi_wt",
+          "name": "",
+          "usage": "data",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "fc1_weights_1",
+          "usage": "address",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "fc1_weights_2",
+          "usage": "address",
+          "direction": "in"
+        }
+      ]
+    },
+    "fc1_scales": {
+      "index": "11",
+      "direction": "in",
+      "srcType": "ap_fixed<32, 1, AP_TRN, AP_WRAP, 0>*",
+      "srcSize": "32",
+      "hwRefs": [
+        {
+          "type": "interface",
+          "interface": "m_axi_wt",
+          "name": "",
+          "usage": "data",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "fc1_scales_1",
+          "usage": "address",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "fc1_scales_2",
+          "usage": "address",
+          "direction": "in"
+        }
+      ]
+    },
+    "fc1_biases": {
+      "index": "12",
+      "direction": "in",
+      "srcType": "ap_fixed<24, 6, AP_RND, AP_SAT, 0>*",
+      "srcSize": "32",
+      "hwRefs": [
+        {
+          "type": "interface",
+          "interface": "m_axi_wt",
+          "name": "",
+          "usage": "data",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "fc1_biases_1",
+          "usage": "address",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "fc1_biases_2",
+          "usage": "address",
+          "direction": "in"
+        }
+      ]
+    },
+    "fc2_weights": {
+      "index": "13",
+      "direction": "in",
+      "srcType": "ap_int<8>*",
+      "srcSize": "8",
+      "hwRefs": [
+        {
+          "type": "interface",
+          "interface": "m_axi_wt",
+          "name": "",
+          "usage": "data",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "fc2_weights_1",
+          "usage": "address",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "fc2_weights_2",
+          "usage": "address",
+          "direction": "in"
+        }
+      ]
+    },
+    "fc2_scales": {
+      "index": "14",
+      "direction": "in",
+      "srcType": "ap_fixed<32, 1, AP_TRN, AP_WRAP, 0>*",
+      "srcSize": "32",
+      "hwRefs": [
+        {
+          "type": "interface",
+          "interface": "m_axi_wt",
+          "name": "",
+          "usage": "data",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "fc2_scales_1",
+          "usage": "address",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "fc2_scales_2",
+          "usage": "address",
+          "direction": "in"
+        }
+      ]
+    },
+    "fc2_biases": {
+      "index": "15",
+      "direction": "in",
+      "srcType": "ap_fixed<24, 6, AP_RND, AP_SAT, 0>*",
+      "srcSize": "32",
+      "hwRefs": [
+        {
+          "type": "interface",
+          "interface": "m_axi_wt",
+          "name": "",
+          "usage": "data",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "fc2_biases_1",
+          "usage": "address",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "fc2_biases_2",
+          "usage": "address",
+          "direction": "in"
+        }
+      ]
+    },
+    "output_logits": {
+      "index": "16",
+      "direction": "inout",
+      "srcType": "ap_fixed<16, 8, AP_RND, AP_SAT, 0>*",
+      "srcSize": "16",
+      "hwRefs": [
+        {
+          "type": "interface",
+          "interface": "m_axi_fm",
+          "name": "",
+          "usage": "data",
+          "direction": "inout"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "output_logits_1",
+          "usage": "address",
+          "direction": "in"
+        },
+        {
+          "type": "register",
+          "interface": "s_axi_control",
+          "name": "output_logits_2",
+          "usage": "address",
+          "direction": "in"
+        }
+      ]
+    }
+  },
+  "HlsSolution": {
+    "FlowTarget": "vivado",
+    "ConfigTcl": ["config_interface -m_axi_latency=64"],
+    "DirectiveTcl": [
+      "set_directive_top vgg_tiny -name vgg_tiny",
+      "set_directive_top vgg_tiny -name vgg_tiny"
+    ],
+    "ProfileOption": "0",
+    "ProfileType": "none",
+    "KernelName": "vgg_tiny"
+  },
+  "ClockInfo": {
+    "ClockName": "ap_clk",
+    "ClockPeriod": "10",
+    "Uncertainty": "2.7",
+    "IsCombinational": "0",
+    "II": "1204008 ~ 8516216",
+    "Latency": "1204007"
+  },
+  "Xdc": {"OocClocks": ["create_clock -name ap_clk -period 10.000 [get_ports ap_clk]"]},
+  "Ipx": {
+    "Vendor": "xilinx.com",
+    "Library": "hls",
+    "Name": "vgg_tiny",
+    "Version": "1.0",
+    "DisplayName": "Vgg_tiny",
+    "Revision": "2114901058",
+    "Description": "An IP generated by Vitis HLS",
+    "Taxonomy": "\/VITIS_HLS_IP",
+    "AutoFamilySupport": "",
+    "ZipFile": "xilinx_com_hls_vgg_tiny_1_0.zip"
+  },
+  "Files": {
+    "CSource": [
+      "..\/..\/vgg_tiny.cpp",
+      "..\/..\/utils.cpp"
+    ],
+    "Vhdl": [
+      "impl\/vhdl\/vgg_tiny_control_s_axi.vhd",
+      "impl\/vhdl\/vgg_tiny_conv_3x3.vhd",
+      "impl\/vhdl\/vgg_tiny_conv_3x3_acc_V_RAM_AUTO_1R1W.vhd",
+      "impl\/vhdl\/vgg_tiny_conv_3x3_Pipeline_ACT_VITIS_LOOP_165_8_VITIS_LOOP_167_9.vhd",
+      "impl\/vhdl\/vgg_tiny_conv_3x3_Pipeline_INIT_VITIS_LOOP_121_1.vhd",
+      "impl\/vhdl\/vgg_tiny_conv_3x3_Pipeline_MAC_VITIS_LOOP_140_4_VITIS_LOOP_142_5_VITIS_LOOP_144_6.vhd",
+      "impl\/vhdl\/vgg_tiny_conv_in_buf_V_RAM_AUTO_1R1W.vhd",
+      "impl\/vhdl\/vgg_tiny_conv_out_buf_V_RAM_1WNR_AUTO_1R1W.vhd",
+      "impl\/vhdl\/vgg_tiny_conv_scale_buf_V_RAM_AUTO_1R1W.vhd",
+      "impl\/vhdl\/vgg_tiny_conv_wt_buf_V_RAM_AUTO_1R1W.vhd",
+      "impl\/vhdl\/vgg_tiny_fc_in_V_RAM_AUTO_1R1W.vhd",
+      "impl\/vhdl\/vgg_tiny_fc_out_V_RAM_AUTO_1R1W.vhd",
+      "impl\/vhdl\/vgg_tiny_flow_control_loop_pipe_sequential_init.vhd",
+      "impl\/vhdl\/vgg_tiny_fm_a_V_RAM_AUTO_1R1W.vhd",
+      "impl\/vhdl\/vgg_tiny_fm_m_axi.vhd",
+      "impl\/vhdl\/vgg_tiny_load_input_tile.vhd",
+      "impl\/vhdl\/vgg_tiny_load_input_tile_Pipeline_VITIS_LOOP_54_1_VITIS_LOOP_57_2_VITIS_LOOP_59_3.vhd",
+      "impl\/vhdl\/vgg_tiny_load_layer_params_from_DRAM.vhd",
+      "impl\/vhdl\/vgg_tiny_load_layer_params_from_DRAM_Pipeline_VITIS_LOOP_87_2_VITIS_LOOP_90_3_VITIS_LOOP_s.vhd",
+      "impl\/vhdl\/vgg_tiny_mul_7ns_7ns_13_1_1.vhd",
+      "impl\/vhdl\/vgg_tiny_mul_7ns_8ns_14_1_1.vhd",
+      "impl\/vhdl\/vgg_tiny_mul_8s_8s_16_1_1.vhd",
+      "impl\/vhdl\/vgg_tiny_mul_32s_28s_55_2_1.vhd",
+      "impl\/vhdl\/vgg_tiny_mul_32s_32s_55_2_1.vhd",
+      "impl\/vhdl\/vgg_tiny_mul_49ns_32s_64_5_1.vhd",
+      "impl\/vhdl\/vgg_tiny_mul_64s_15ns_64_5_1.vhd",
+      "impl\/vhdl\/vgg_tiny_mux_164_8_1_1.vhd",
+      "impl\/vhdl\/vgg_tiny_mux_164_24_1_1.vhd",
+      "impl\/vhdl\/vgg_tiny_mux_164_32_1_1.vhd",
+      "impl\/vhdl\/vgg_tiny_store_output_tile.vhd",
+      "impl\/vhdl\/vgg_tiny_store_output_tile_Pipeline_VITIS_LOOP_187_1_VITIS_LOOP_188_2_VITIS_LOOP_189_3.vhd",
+      "impl\/vhdl\/vgg_tiny_store_output_tile_Pipeline_VITIS_LOOP_199_4_VITIS_LOOP_200_5_VITIS_LOOP_201_6.vhd",
+      "impl\/vhdl\/vgg_tiny_vgg_tiny_Pipeline_VITIS_LOOP_33_1_VITIS_LOOP_34_2_VITIS_LOOP_35_3.vhd",
+      "impl\/vhdl\/vgg_tiny_vgg_tiny_Pipeline_VITIS_LOOP_134_7.vhd",
+      "impl\/vhdl\/vgg_tiny_vgg_tiny_Pipeline_VITIS_LOOP_220_2_VITIS_LOOP_221_3.vhd",
+      "impl\/vhdl\/vgg_tiny_vgg_tiny_Pipeline_VITIS_LOOP_248_2.vhd",
+      "impl\/vhdl\/vgg_tiny_vgg_tiny_Pipeline_VITIS_LOOP_248_25.vhd",
+      "impl\/vhdl\/vgg_tiny_wt_m_axi.vhd",
+      "impl\/vhdl\/vgg_tiny.vhd"
+    ],
+    "Verilog": [
+      "impl\/verilog\/vgg_tiny_control_s_axi.v",
+      "impl\/verilog\/vgg_tiny_conv_3x3.v",
+      "impl\/verilog\/vgg_tiny_conv_3x3_acc_V_RAM_AUTO_1R1W.v",
+      "impl\/verilog\/vgg_tiny_conv_3x3_Pipeline_ACT_VITIS_LOOP_165_8_VITIS_LOOP_167_9.v",
+      "impl\/verilog\/vgg_tiny_conv_3x3_Pipeline_INIT_VITIS_LOOP_121_1.v",
+      "impl\/verilog\/vgg_tiny_conv_3x3_Pipeline_MAC_VITIS_LOOP_140_4_VITIS_LOOP_142_5_VITIS_LOOP_144_6.v",
+      "impl\/verilog\/vgg_tiny_conv_in_buf_V_RAM_AUTO_1R1W.v",
+      "impl\/verilog\/vgg_tiny_conv_out_buf_V_RAM_1WNR_AUTO_1R1W.dat",
+      "impl\/verilog\/vgg_tiny_conv_out_buf_V_RAM_1WNR_AUTO_1R1W.v",
+      "impl\/verilog\/vgg_tiny_conv_scale_buf_V_RAM_AUTO_1R1W.v",
+      "impl\/verilog\/vgg_tiny_conv_wt_buf_V_RAM_AUTO_1R1W.v",
+      "impl\/verilog\/vgg_tiny_fc_in_V_RAM_AUTO_1R1W.dat",
+      "impl\/verilog\/vgg_tiny_fc_in_V_RAM_AUTO_1R1W.v",
+      "impl\/verilog\/vgg_tiny_fc_out_V_RAM_AUTO_1R1W.dat",
+      "impl\/verilog\/vgg_tiny_fc_out_V_RAM_AUTO_1R1W.v",
+      "impl\/verilog\/vgg_tiny_flow_control_loop_pipe_sequential_init.v",
+      "impl\/verilog\/vgg_tiny_fm_a_V_RAM_AUTO_1R1W.dat",
+      "impl\/verilog\/vgg_tiny_fm_a_V_RAM_AUTO_1R1W.v",
+      "impl\/verilog\/vgg_tiny_fm_m_axi.v",
+      "impl\/verilog\/vgg_tiny_load_input_tile.v",
+      "impl\/verilog\/vgg_tiny_load_input_tile_Pipeline_VITIS_LOOP_54_1_VITIS_LOOP_57_2_VITIS_LOOP_59_3.v",
+      "impl\/verilog\/vgg_tiny_load_layer_params_from_DRAM.v",
+      "impl\/verilog\/vgg_tiny_load_layer_params_from_DRAM_Pipeline_VITIS_LOOP_87_2_VITIS_LOOP_90_3_VITIS_LOOP_s.v",
+      "impl\/verilog\/vgg_tiny_mul_7ns_7ns_13_1_1.v",
+      "impl\/verilog\/vgg_tiny_mul_7ns_8ns_14_1_1.v",
+      "impl\/verilog\/vgg_tiny_mul_8s_8s_16_1_1.v",
+      "impl\/verilog\/vgg_tiny_mul_32s_28s_55_2_1.v",
+      "impl\/verilog\/vgg_tiny_mul_32s_32s_55_2_1.v",
+      "impl\/verilog\/vgg_tiny_mul_49ns_32s_64_5_1.v",
+      "impl\/verilog\/vgg_tiny_mul_64s_15ns_64_5_1.v",
+      "impl\/verilog\/vgg_tiny_mux_164_8_1_1.v",
+      "impl\/verilog\/vgg_tiny_mux_164_24_1_1.v",
+      "impl\/verilog\/vgg_tiny_mux_164_32_1_1.v",
+      "impl\/verilog\/vgg_tiny_store_output_tile.v",
+      "impl\/verilog\/vgg_tiny_store_output_tile_Pipeline_VITIS_LOOP_187_1_VITIS_LOOP_188_2_VITIS_LOOP_189_3.v",
+      "impl\/verilog\/vgg_tiny_store_output_tile_Pipeline_VITIS_LOOP_199_4_VITIS_LOOP_200_5_VITIS_LOOP_201_6.v",
+      "impl\/verilog\/vgg_tiny_vgg_tiny_Pipeline_VITIS_LOOP_33_1_VITIS_LOOP_34_2_VITIS_LOOP_35_3.v",
+      "impl\/verilog\/vgg_tiny_vgg_tiny_Pipeline_VITIS_LOOP_134_7.v",
+      "impl\/verilog\/vgg_tiny_vgg_tiny_Pipeline_VITIS_LOOP_220_2_VITIS_LOOP_221_3.v",
+      "impl\/verilog\/vgg_tiny_vgg_tiny_Pipeline_VITIS_LOOP_248_2.v",
+      "impl\/verilog\/vgg_tiny_vgg_tiny_Pipeline_VITIS_LOOP_248_25.v",
+      "impl\/verilog\/vgg_tiny_wt_m_axi.v",
+      "impl\/verilog\/vgg_tiny.v"
+    ],
+    "SwDriver": [
+      "impl\/misc\/drivers\/vgg_tiny_v1_0\/data\/vgg_tiny.mdd",
+      "impl\/misc\/drivers\/vgg_tiny_v1_0\/data\/vgg_tiny.tcl",
+      "impl\/misc\/drivers\/vgg_tiny_v1_0\/src\/Makefile",
+      "impl\/misc\/drivers\/vgg_tiny_v1_0\/src\/xvgg_tiny.c",
+      "impl\/misc\/drivers\/vgg_tiny_v1_0\/src\/xvgg_tiny.h",
+      "impl\/misc\/drivers\/vgg_tiny_v1_0\/src\/xvgg_tiny_hw.h",
+      "impl\/misc\/drivers\/vgg_tiny_v1_0\/src\/xvgg_tiny_linux.c",
+      "impl\/misc\/drivers\/vgg_tiny_v1_0\/src\/xvgg_tiny_sinit.c"
+    ],
+    "IpMisc": ["impl\/misc\/logo.png"],
+    "CsynthXml": "syn\/report\/csynth.xml",
+    "DebugDir": ".debug",
+    "KernelXml": ".autopilot\/db\/kernel.internal.xml",
+    "Xo": "",
+    "XoHlsDir": "",
+    "ProtoInst": [".debug\/vgg_tiny.protoinst"]
+  },
+  "SubcoreInfo": {
+    "HasXpmMemory": false,
+    "HasClockedDsp": false,
+    "Ip": []
+  },
+  "Interfaces": {
+    "s_axi_control": {
+      "type": "axi4lite",
+      "busTypeName": "aximm",
+      "mode": "slave",
+      "dataWidth": "32",
+      "addrWidth": "8",
+      "portPrefix": "s_axi_control_",
+      "paramPrefix": "C_S_AXI_CONTROL_",
+      "ports": [
+        "s_axi_control_ARADDR",
+        "s_axi_control_ARREADY",
+        "s_axi_control_ARVALID",
+        "s_axi_control_AWADDR",
+        "s_axi_control_AWREADY",
+        "s_axi_control_AWVALID",
+        "s_axi_control_BREADY",
+        "s_axi_control_BRESP",
+        "s_axi_control_BVALID",
+        "s_axi_control_RDATA",
+        "s_axi_control_RREADY",
+        "s_axi_control_RRESP",
+        "s_axi_control_RVALID",
+        "s_axi_control_WDATA",
+        "s_axi_control_WREADY",
+        "s_axi_control_WSTRB",
+        "s_axi_control_WVALID"
+      ],
+      "registers": [
+        {
+          "offset": "0x00",
+          "name": "CTRL",
+          "access": "RW",
+          "description": "Control signals",
+          "range": "32",
+          "fields": [
+            {
+              "offset": "0",
+              "width": "1",
+              "name": "AP_START",
+              "access": "RW",
+              "description": "Control signal Register for 'ap_start'."
+            },
+            {
+              "offset": "1",
+              "width": "1",
+              "name": "AP_DONE",
+              "access": "R",
+              "description": "Control signal Register for 'ap_done'."
+            },
+            {
+              "offset": "2",
+              "width": "1",
+              "name": "AP_IDLE",
+              "access": "R",
+              "description": "Control signal Register for 'ap_idle'."
+            },
+            {
+              "offset": "3",
+              "width": "1",
+              "name": "AP_READY",
+              "access": "R",
+              "description": "Control signal Register for 'ap_ready'."
+            },
+            {
+              "offset": "4",
+              "width": "3",
+              "name": "RESERVED_1",
+              "access": "R",
+              "description": "Reserved.  0s on read."
+            },
+            {
+              "offset": "7",
+              "width": "1",
+              "name": "AUTO_RESTART",
+              "access": "RW",
+              "description": "Control signal Register for 'auto_restart'."
+            },
+            {
+              "offset": "8",
+              "width": "1",
+              "name": "RESERVED_2",
+              "access": "R",
+              "description": "Reserved.  0s on read."
+            },
+            {
+              "offset": "9",
+              "width": "1",
+              "name": "INTERRUPT",
+              "access": "R",
+              "description": "Control signal Register for 'interrupt'."
+            },
+            {
+              "offset": "10",
+              "width": "22",
+              "name": "RESERVED_3",
+              "access": "R",
+              "description": "Reserved.  0s on read."
+            }
+          ]
+        },
+        {
+          "offset": "0x04",
+          "name": "GIER",
+          "access": "RW",
+          "description": "Global Interrupt Enable Register",
+          "range": "32",
+          "fields": [
+            {
+              "offset": "0",
+              "width": "1",
+              "name": "Enable",
+              "access": "RW",
+              "description": "Master enable for the device interrupt output to the system interrupt controller: 0 = Disabled, 1 = Enabled"
+            },
+            {
+              "offset": "1",
+              "width": "31",
+              "name": "RESERVED",
+              "access": "R",
+              "description": "Reserved.  0s on read."
+            }
+          ]
+        },
+        {
+          "offset": "0x08",
+          "name": "IP_IER",
+          "access": "RW",
+          "description": "IP Interrupt Enable Register",
+          "range": "32",
+          "fields": [
+            {
+              "offset": "0",
+              "width": "1",
+              "name": "CHAN0_INT_EN",
+              "access": "RW",
+              "description": "Enable Channel 0 (ap_done) Interrupt.  0 = Disabled, 1 = Enabled."
+            },
+            {
+              "offset": "1",
+              "width": "1",
+              "name": "CHAN1_INT_EN",
+              "access": "RW",
+              "description": "Enable Channel 1 (ap_ready) Interrupt.  0 = Disabled, 1 = Enabled."
+            },
+            {
+              "offset": "2",
+              "width": "30",
+              "name": "RESERVED_0",
+              "access": "R",
+              "description": "Reserved.  0s on read."
+            }
+          ]
+        },
+        {
+          "offset": "0x0c",
+          "name": "IP_ISR",
+          "access": "RW",
+          "description": "IP Interrupt Status Register",
+          "range": "32",
+          "fields": [
+            {
+              "offset": "0",
+              "width": "1",
+              "name": "CHAN0_INT_ST",
+              "access": "RTOW",
+              "description": "Channel 0 (ap_done) Interrupt Status. 0 = No Channel 0 interrupt, 1 = Channel 0 interrupt."
+            },
+            {
+              "offset": "1",
+              "width": "1",
+              "name": "CHAN1_INT_ST",
+              "access": "RTOW",
+              "description": "Channel 1 (ap_ready) Interrupt Status. 0 = No Channel 1 interrupt, 1 = Channel 1 interrupt."
+            },
+            {
+              "offset": "2",
+              "width": "30",
+              "name": "RESERVED_0",
+              "access": "R",
+              "description": "Reserved.  0s on read."
+            }
+          ]
+        },
+        {
+          "offset": "0x10",
+          "name": "input_fm_1",
+          "access": "W",
+          "description": "Data signal of input_fm",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "input_fm",
+              "access": "W",
+              "description": "Bit 31 to 0 of input_fm"
+            }]
+        },
+        {
+          "offset": "0x14",
+          "name": "input_fm_2",
+          "access": "W",
+          "description": "Data signal of input_fm",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "input_fm",
+              "access": "W",
+              "description": "Bit 63 to 32 of input_fm"
+            }]
+        },
+        {
+          "offset": "0x1c",
+          "name": "conv1_weights_1",
+          "access": "W",
+          "description": "Data signal of conv1_weights",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "conv1_weights",
+              "access": "W",
+              "description": "Bit 31 to 0 of conv1_weights"
+            }]
+        },
+        {
+          "offset": "0x20",
+          "name": "conv1_weights_2",
+          "access": "W",
+          "description": "Data signal of conv1_weights",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "conv1_weights",
+              "access": "W",
+              "description": "Bit 63 to 32 of conv1_weights"
+            }]
+        },
+        {
+          "offset": "0x28",
+          "name": "conv1_scales_1",
+          "access": "W",
+          "description": "Data signal of conv1_scales",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "conv1_scales",
+              "access": "W",
+              "description": "Bit 31 to 0 of conv1_scales"
+            }]
+        },
+        {
+          "offset": "0x2c",
+          "name": "conv1_scales_2",
+          "access": "W",
+          "description": "Data signal of conv1_scales",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "conv1_scales",
+              "access": "W",
+              "description": "Bit 63 to 32 of conv1_scales"
+            }]
+        },
+        {
+          "offset": "0x34",
+          "name": "conv1_biases_1",
+          "access": "W",
+          "description": "Data signal of conv1_biases",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "conv1_biases",
+              "access": "W",
+              "description": "Bit 31 to 0 of conv1_biases"
+            }]
+        },
+        {
+          "offset": "0x38",
+          "name": "conv1_biases_2",
+          "access": "W",
+          "description": "Data signal of conv1_biases",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "conv1_biases",
+              "access": "W",
+              "description": "Bit 63 to 32 of conv1_biases"
+            }]
+        },
+        {
+          "offset": "0x40",
+          "name": "conv2_weights_1",
+          "access": "W",
+          "description": "Data signal of conv2_weights",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "conv2_weights",
+              "access": "W",
+              "description": "Bit 31 to 0 of conv2_weights"
+            }]
+        },
+        {
+          "offset": "0x44",
+          "name": "conv2_weights_2",
+          "access": "W",
+          "description": "Data signal of conv2_weights",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "conv2_weights",
+              "access": "W",
+              "description": "Bit 63 to 32 of conv2_weights"
+            }]
+        },
+        {
+          "offset": "0x4c",
+          "name": "conv2_scales_1",
+          "access": "W",
+          "description": "Data signal of conv2_scales",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "conv2_scales",
+              "access": "W",
+              "description": "Bit 31 to 0 of conv2_scales"
+            }]
+        },
+        {
+          "offset": "0x50",
+          "name": "conv2_scales_2",
+          "access": "W",
+          "description": "Data signal of conv2_scales",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "conv2_scales",
+              "access": "W",
+              "description": "Bit 63 to 32 of conv2_scales"
+            }]
+        },
+        {
+          "offset": "0x58",
+          "name": "conv2_biases_1",
+          "access": "W",
+          "description": "Data signal of conv2_biases",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "conv2_biases",
+              "access": "W",
+              "description": "Bit 31 to 0 of conv2_biases"
+            }]
+        },
+        {
+          "offset": "0x5c",
+          "name": "conv2_biases_2",
+          "access": "W",
+          "description": "Data signal of conv2_biases",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "conv2_biases",
+              "access": "W",
+              "description": "Bit 63 to 32 of conv2_biases"
+            }]
+        },
+        {
+          "offset": "0x64",
+          "name": "conv3_weights_1",
+          "access": "W",
+          "description": "Data signal of conv3_weights",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "conv3_weights",
+              "access": "W",
+              "description": "Bit 31 to 0 of conv3_weights"
+            }]
+        },
+        {
+          "offset": "0x68",
+          "name": "conv3_weights_2",
+          "access": "W",
+          "description": "Data signal of conv3_weights",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "conv3_weights",
+              "access": "W",
+              "description": "Bit 63 to 32 of conv3_weights"
+            }]
+        },
+        {
+          "offset": "0x70",
+          "name": "conv3_scales_1",
+          "access": "W",
+          "description": "Data signal of conv3_scales",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "conv3_scales",
+              "access": "W",
+              "description": "Bit 31 to 0 of conv3_scales"
+            }]
+        },
+        {
+          "offset": "0x74",
+          "name": "conv3_scales_2",
+          "access": "W",
+          "description": "Data signal of conv3_scales",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "conv3_scales",
+              "access": "W",
+              "description": "Bit 63 to 32 of conv3_scales"
+            }]
+        },
+        {
+          "offset": "0x7c",
+          "name": "conv3_biases_1",
+          "access": "W",
+          "description": "Data signal of conv3_biases",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "conv3_biases",
+              "access": "W",
+              "description": "Bit 31 to 0 of conv3_biases"
+            }]
+        },
+        {
+          "offset": "0x80",
+          "name": "conv3_biases_2",
+          "access": "W",
+          "description": "Data signal of conv3_biases",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "conv3_biases",
+              "access": "W",
+              "description": "Bit 63 to 32 of conv3_biases"
+            }]
+        },
+        {
+          "offset": "0x88",
+          "name": "fc1_weights_1",
+          "access": "W",
+          "description": "Data signal of fc1_weights",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "fc1_weights",
+              "access": "W",
+              "description": "Bit 31 to 0 of fc1_weights"
+            }]
+        },
+        {
+          "offset": "0x8c",
+          "name": "fc1_weights_2",
+          "access": "W",
+          "description": "Data signal of fc1_weights",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "fc1_weights",
+              "access": "W",
+              "description": "Bit 63 to 32 of fc1_weights"
+            }]
+        },
+        {
+          "offset": "0x94",
+          "name": "fc1_scales_1",
+          "access": "W",
+          "description": "Data signal of fc1_scales",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "fc1_scales",
+              "access": "W",
+              "description": "Bit 31 to 0 of fc1_scales"
+            }]
+        },
+        {
+          "offset": "0x98",
+          "name": "fc1_scales_2",
+          "access": "W",
+          "description": "Data signal of fc1_scales",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "fc1_scales",
+              "access": "W",
+              "description": "Bit 63 to 32 of fc1_scales"
+            }]
+        },
+        {
+          "offset": "0xa0",
+          "name": "fc1_biases_1",
+          "access": "W",
+          "description": "Data signal of fc1_biases",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "fc1_biases",
+              "access": "W",
+              "description": "Bit 31 to 0 of fc1_biases"
+            }]
+        },
+        {
+          "offset": "0xa4",
+          "name": "fc1_biases_2",
+          "access": "W",
+          "description": "Data signal of fc1_biases",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "fc1_biases",
+              "access": "W",
+              "description": "Bit 63 to 32 of fc1_biases"
+            }]
+        },
+        {
+          "offset": "0xac",
+          "name": "fc2_weights_1",
+          "access": "W",
+          "description": "Data signal of fc2_weights",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "fc2_weights",
+              "access": "W",
+              "description": "Bit 31 to 0 of fc2_weights"
+            }]
+        },
+        {
+          "offset": "0xb0",
+          "name": "fc2_weights_2",
+          "access": "W",
+          "description": "Data signal of fc2_weights",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "fc2_weights",
+              "access": "W",
+              "description": "Bit 63 to 32 of fc2_weights"
+            }]
+        },
+        {
+          "offset": "0xb8",
+          "name": "fc2_scales_1",
+          "access": "W",
+          "description": "Data signal of fc2_scales",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "fc2_scales",
+              "access": "W",
+              "description": "Bit 31 to 0 of fc2_scales"
+            }]
+        },
+        {
+          "offset": "0xbc",
+          "name": "fc2_scales_2",
+          "access": "W",
+          "description": "Data signal of fc2_scales",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "fc2_scales",
+              "access": "W",
+              "description": "Bit 63 to 32 of fc2_scales"
+            }]
+        },
+        {
+          "offset": "0xc4",
+          "name": "fc2_biases_1",
+          "access": "W",
+          "description": "Data signal of fc2_biases",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "fc2_biases",
+              "access": "W",
+              "description": "Bit 31 to 0 of fc2_biases"
+            }]
+        },
+        {
+          "offset": "0xc8",
+          "name": "fc2_biases_2",
+          "access": "W",
+          "description": "Data signal of fc2_biases",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "fc2_biases",
+              "access": "W",
+              "description": "Bit 63 to 32 of fc2_biases"
+            }]
+        },
+        {
+          "offset": "0xd0",
+          "name": "output_logits_1",
+          "access": "W",
+          "description": "Data signal of output_logits",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "output_logits",
+              "access": "W",
+              "description": "Bit 31 to 0 of output_logits"
+            }]
+        },
+        {
+          "offset": "0xd4",
+          "name": "output_logits_2",
+          "access": "W",
+          "description": "Data signal of output_logits",
+          "range": "32",
+          "fields": [{
+              "offset": "0",
+              "width": "32",
+              "name": "output_logits",
+              "access": "W",
+              "description": "Bit 63 to 32 of output_logits"
+            }]
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_type": "pragma interface",
+          "mode": "s_axilite",
+          "register_option": "0",
+          "offset": "16",
+          "argName": "input_fm"
+        },
+        {
+          "constraint_type": "pragma interface",
+          "mode": "s_axilite",
+          "register_option": "0",
+          "offset": "28",
+          "argName": "conv1_weights"
+        },
+        {
+          "constraint_type": "pragma interface",
+          "mode": "s_axilite",
+          "register_option": "0",
+          "offset": "40",
+          "argName": "conv1_scales"
+        },
+        {
+          "constraint_type": "pragma interface",
+          "mode": "s_axilite",
+          "register_option": "0",
+          "offset": "52",
+          "argName": "conv1_biases"
+        },
+        {
+          "constraint_type": "pragma interface",
+          "mode": "s_axilite",
+          "register_option": "0",
+          "offset": "64",
+          "argName": "conv2_weights"
+        },
+        {
+          "constraint_type": "pragma interface",
+          "mode": "s_axilite",
+          "register_option": "0",
+          "offset": "76",
+          "argName": "conv2_scales"
+        },
+        {
+          "constraint_type": "pragma interface",
+          "mode": "s_axilite",
+          "register_option": "0",
+          "offset": "88",
+          "argName": "conv2_biases"
+        },
+        {
+          "constraint_type": "pragma interface",
+          "mode": "s_axilite",
+          "register_option": "0",
+          "offset": "100",
+          "argName": "conv3_weights"
+        },
+        {
+          "constraint_type": "pragma interface",
+          "mode": "s_axilite",
+          "register_option": "0",
+          "offset": "112",
+          "argName": "conv3_scales"
+        },
+        {
+          "constraint_type": "pragma interface",
+          "mode": "s_axilite",
+          "register_option": "0",
+          "offset": "124",
+          "argName": "conv3_biases"
+        },
+        {
+          "constraint_type": "pragma interface",
+          "mode": "s_axilite",
+          "register_option": "0",
+          "offset": "136",
+          "argName": "fc1_weights"
+        },
+        {
+          "constraint_type": "pragma interface",
+          "mode": "s_axilite",
+          "register_option": "0",
+          "offset": "148",
+          "argName": "fc1_scales"
+        },
+        {
+          "constraint_type": "pragma interface",
+          "mode": "s_axilite",
+          "register_option": "0",
+          "offset": "160",
+          "argName": "fc1_biases"
+        },
+        {
+          "constraint_type": "pragma interface",
+          "mode": "s_axilite",
+          "register_option": "0",
+          "offset": "172",
+          "argName": "fc2_weights"
+        },
+        {
+          "constraint_type": "pragma interface",
+          "mode": "s_axilite",
+          "register_option": "0",
+          "offset": "184",
+          "argName": "fc2_scales"
+        },
+        {
+          "constraint_type": "pragma interface",
+          "mode": "s_axilite",
+          "register_option": "0",
+          "offset": "196",
+          "argName": "fc2_biases"
+        },
+        {
+          "constraint_type": "pragma interface",
+          "mode": "s_axilite",
+          "register_option": "0",
+          "offset": "208",
+          "argName": "output_logits"
+        }
+      ]
+    },
+    "ap_clk": {
+      "type": "clock",
+      "busTypeName": "clock",
+      "mode": "slave",
+      "busParams": {
+        "ASSOCIATED_BUSIF": "s_axi_control:m_axi_fm:m_axi_wt",
+        "ASSOCIATED_RESET": "ap_rst_n"
+      },
+      "portMap": {"ap_clk": "CLK"},
+      "ports": ["ap_clk"]
+    },
+    "ap_rst_n": {
+      "type": "reset",
+      "busTypeName": "reset",
+      "mode": "slave",
+      "busParams": {"POLARITY": "ACTIVE_LOW"},
+      "portMap": {"ap_rst_n": "RST"},
+      "ports": ["ap_rst_n"]
+    },
+    "interrupt": {
+      "type": "interrupt",
+      "busTypeName": "interrupt",
+      "mode": "master",
+      "dataWidth": "1",
+      "busParams": {"SENSITIVITY": "LEVEL_HIGH"},
+      "portMap": {"interrupt": "INTERRUPT"},
+      "ports": ["interrupt"]
+    },
+    "m_axi_fm": {
+      "type": "axi4full",
+      "busTypeName": "aximm",
+      "mode": "master",
+      "dataWidth": "32",
+      "addrWidth": "64",
+      "portPrefix": "m_axi_fm_",
+      "paramPrefix": "C_M_AXI_FM_",
+      "preferredUsageValue": "MEMORY",
+      "busParams": {
+        "NUM_READ_OUTSTANDING": "16",
+        "NUM_WRITE_OUTSTANDING": "16",
+        "MAX_READ_BURST_LENGTH": "16",
+        "MAX_WRITE_BURST_LENGTH": "16",
+        "MAX_BURST_LENGTH": "256",
+        "PROTOCOL": "AXI4",
+        "READ_WRITE_MODE": "READ_WRITE",
+        "HAS_BURST": "0",
+        "SUPPORTS_NARROW_BURST": "0"
+      },
+      "ports": [
+        "m_axi_fm_ARADDR",
+        "m_axi_fm_ARBURST",
+        "m_axi_fm_ARCACHE",
+        "m_axi_fm_ARID",
+        "m_axi_fm_ARLEN",
+        "m_axi_fm_ARLOCK",
+        "m_axi_fm_ARPROT",
+        "m_axi_fm_ARQOS",
+        "m_axi_fm_ARREADY",
+        "m_axi_fm_ARREGION",
+        "m_axi_fm_ARSIZE",
+        "m_axi_fm_ARUSER",
+        "m_axi_fm_ARVALID",
+        "m_axi_fm_AWADDR",
+        "m_axi_fm_AWBURST",
+        "m_axi_fm_AWCACHE",
+        "m_axi_fm_AWID",
+        "m_axi_fm_AWLEN",
+        "m_axi_fm_AWLOCK",
+        "m_axi_fm_AWPROT",
+        "m_axi_fm_AWQOS",
+        "m_axi_fm_AWREADY",
+        "m_axi_fm_AWREGION",
+        "m_axi_fm_AWSIZE",
+        "m_axi_fm_AWUSER",
+        "m_axi_fm_AWVALID",
+        "m_axi_fm_BID",
+        "m_axi_fm_BREADY",
+        "m_axi_fm_BRESP",
+        "m_axi_fm_BUSER",
+        "m_axi_fm_BVALID",
+        "m_axi_fm_RDATA",
+        "m_axi_fm_RID",
+        "m_axi_fm_RLAST",
+        "m_axi_fm_RREADY",
+        "m_axi_fm_RRESP",
+        "m_axi_fm_RUSER",
+        "m_axi_fm_RVALID",
+        "m_axi_fm_WDATA",
+        "m_axi_fm_WID",
+        "m_axi_fm_WLAST",
+        "m_axi_fm_WREADY",
+        "m_axi_fm_WSTRB",
+        "m_axi_fm_WUSER",
+        "m_axi_fm_WVALID"
+      ],
+      "constraints": [
+        {
+          "constraint_type": "pragma interface",
+          "mode": "m_axi",
+          "register_option": "0",
+          "offset": "slave",
+          "latency": "64",
+          "num_read_outstanding": "16",
+          "num_write_outstanding": "16",
+          "max_read_burst_length": "16",
+          "max_write_burst_length": "16",
+          "max_widen_bitwidth": "0",
+          "argName": "input_fm"
+        },
+        {
+          "constraint_type": "bitwidth",
+          "orig_bitwidth": "8",
+          "final_bitwidth": "16",
+          "argName": "input_fm"
+        },
+        {
+          "constraint_type": "pragma interface",
+          "mode": "m_axi",
+          "register_option": "0",
+          "offset": "slave",
+          "latency": "64",
+          "num_read_outstanding": "16",
+          "num_write_outstanding": "16",
+          "max_read_burst_length": "16",
+          "max_write_burst_length": "16",
+          "max_widen_bitwidth": "0",
+          "argName": "output_logits"
+        },
+        {
+          "constraint_type": "bitwidth",
+          "orig_bitwidth": "16",
+          "final_bitwidth": "16",
+          "argName": "output_logits"
+        }
+      ]
+    },
+    "m_axi_wt": {
+      "type": "axi4full",
+      "busTypeName": "aximm",
+      "mode": "master",
+      "dataWidth": "32",
+      "addrWidth": "64",
+      "portPrefix": "m_axi_wt_",
+      "paramPrefix": "C_M_AXI_WT_",
+      "preferredUsageValue": "MEMORY",
+      "busParams": {
+        "NUM_READ_OUTSTANDING": "16",
+        "NUM_WRITE_OUTSTANDING": "16",
+        "MAX_READ_BURST_LENGTH": "16",
+        "MAX_WRITE_BURST_LENGTH": "16",
+        "MAX_BURST_LENGTH": "256",
+        "PROTOCOL": "AXI4",
+        "READ_WRITE_MODE": "READ_ONLY",
+        "HAS_BURST": "0",
+        "SUPPORTS_NARROW_BURST": "0"
+      },
+      "ports": [
+        "m_axi_wt_ARADDR",
+        "m_axi_wt_ARBURST",
+        "m_axi_wt_ARCACHE",
+        "m_axi_wt_ARID",
+        "m_axi_wt_ARLEN",
+        "m_axi_wt_ARLOCK",
+        "m_axi_wt_ARPROT",
+        "m_axi_wt_ARQOS",
+        "m_axi_wt_ARREADY",
+        "m_axi_wt_ARREGION",
+        "m_axi_wt_ARSIZE",
+        "m_axi_wt_ARUSER",
+        "m_axi_wt_ARVALID",
+        "m_axi_wt_AWADDR",
+        "m_axi_wt_AWBURST",
+        "m_axi_wt_AWCACHE",
+        "m_axi_wt_AWID",
+        "m_axi_wt_AWLEN",
+        "m_axi_wt_AWLOCK",
+        "m_axi_wt_AWPROT",
+        "m_axi_wt_AWQOS",
+        "m_axi_wt_AWREADY",
+        "m_axi_wt_AWREGION",
+        "m_axi_wt_AWSIZE",
+        "m_axi_wt_AWUSER",
+        "m_axi_wt_AWVALID",
+        "m_axi_wt_BID",
+        "m_axi_wt_BREADY",
+        "m_axi_wt_BRESP",
+        "m_axi_wt_BUSER",
+        "m_axi_wt_BVALID",
+        "m_axi_wt_RDATA",
+        "m_axi_wt_RID",
+        "m_axi_wt_RLAST",
+        "m_axi_wt_RREADY",
+        "m_axi_wt_RRESP",
+        "m_axi_wt_RUSER",
+        "m_axi_wt_RVALID",
+        "m_axi_wt_WDATA",
+        "m_axi_wt_WID",
+        "m_axi_wt_WLAST",
+        "m_axi_wt_WREADY",
+        "m_axi_wt_WSTRB",
+        "m_axi_wt_WUSER",
+        "m_axi_wt_WVALID"
+      ],
+      "constraints": [
+        {
+          "constraint_type": "pragma interface",
+          "mode": "m_axi",
+          "register_option": "0",
+          "offset": "slave",
+          "latency": "64",
+          "num_read_outstanding": "16",
+          "num_write_outstanding": "16",
+          "max_read_burst_length": "16",
+          "max_write_burst_length": "16",
+          "max_widen_bitwidth": "0",
+          "argName": "conv1_weights"
+        },
+        {
+          "constraint_type": "bitwidth",
+          "orig_bitwidth": "8",
+          "final_bitwidth": "32",
+          "argName": "conv1_weights"
+        },
+        {
+          "constraint_type": "pragma interface",
+          "mode": "m_axi",
+          "register_option": "0",
+          "offset": "slave",
+          "latency": "64",
+          "num_read_outstanding": "16",
+          "num_write_outstanding": "16",
+          "max_read_burst_length": "16",
+          "max_write_burst_length": "16",
+          "max_widen_bitwidth": "0",
+          "argName": "conv1_scales"
+        },
+        {
+          "constraint_type": "bitwidth",
+          "orig_bitwidth": "32",
+          "final_bitwidth": "32",
+          "argName": "conv1_scales"
+        },
+        {
+          "constraint_type": "pragma interface",
+          "mode": "m_axi",
+          "register_option": "0",
+          "offset": "slave",
+          "latency": "64",
+          "num_read_outstanding": "16",
+          "num_write_outstanding": "16",
+          "max_read_burst_length": "16",
+          "max_write_burst_length": "16",
+          "max_widen_bitwidth": "0",
+          "argName": "conv1_biases"
+        },
+        {
+          "constraint_type": "bitwidth",
+          "orig_bitwidth": "24",
+          "final_bitwidth": "32",
+          "argName": "conv1_biases"
+        },
+        {
+          "constraint_type": "pragma interface",
+          "mode": "m_axi",
+          "register_option": "0",
+          "offset": "slave",
+          "latency": "64",
+          "num_read_outstanding": "16",
+          "num_write_outstanding": "16",
+          "max_read_burst_length": "16",
+          "max_write_burst_length": "16",
+          "max_widen_bitwidth": "0",
+          "argName": "conv2_weights"
+        },
+        {
+          "constraint_type": "bitwidth",
+          "orig_bitwidth": "8",
+          "final_bitwidth": "32",
+          "argName": "conv2_weights"
+        },
+        {
+          "constraint_type": "pragma interface",
+          "mode": "m_axi",
+          "register_option": "0",
+          "offset": "slave",
+          "latency": "64",
+          "num_read_outstanding": "16",
+          "num_write_outstanding": "16",
+          "max_read_burst_length": "16",
+          "max_write_burst_length": "16",
+          "max_widen_bitwidth": "0",
+          "argName": "conv2_scales"
+        },
+        {
+          "constraint_type": "bitwidth",
+          "orig_bitwidth": "32",
+          "final_bitwidth": "32",
+          "argName": "conv2_scales"
+        },
+        {
+          "constraint_type": "pragma interface",
+          "mode": "m_axi",
+          "register_option": "0",
+          "offset": "slave",
+          "latency": "64",
+          "num_read_outstanding": "16",
+          "num_write_outstanding": "16",
+          "max_read_burst_length": "16",
+          "max_write_burst_length": "16",
+          "max_widen_bitwidth": "0",
+          "argName": "conv2_biases"
+        },
+        {
+          "constraint_type": "bitwidth",
+          "orig_bitwidth": "24",
+          "final_bitwidth": "32",
+          "argName": "conv2_biases"
+        },
+        {
+          "constraint_type": "pragma interface",
+          "mode": "m_axi",
+          "register_option": "0",
+          "offset": "slave",
+          "latency": "64",
+          "num_read_outstanding": "16",
+          "num_write_outstanding": "16",
+          "max_read_burst_length": "16",
+          "max_write_burst_length": "16",
+          "max_widen_bitwidth": "0",
+          "argName": "conv3_weights"
+        },
+        {
+          "constraint_type": "bitwidth",
+          "orig_bitwidth": "8",
+          "final_bitwidth": "32",
+          "argName": "conv3_weights"
+        },
+        {
+          "constraint_type": "pragma interface",
+          "mode": "m_axi",
+          "register_option": "0",
+          "offset": "slave",
+          "latency": "64",
+          "num_read_outstanding": "16",
+          "num_write_outstanding": "16",
+          "max_read_burst_length": "16",
+          "max_write_burst_length": "16",
+          "max_widen_bitwidth": "0",
+          "argName": "conv3_scales"
+        },
+        {
+          "constraint_type": "bitwidth",
+          "orig_bitwidth": "32",
+          "final_bitwidth": "32",
+          "argName": "conv3_scales"
+        },
+        {
+          "constraint_type": "pragma interface",
+          "mode": "m_axi",
+          "register_option": "0",
+          "offset": "slave",
+          "latency": "64",
+          "num_read_outstanding": "16",
+          "num_write_outstanding": "16",
+          "max_read_burst_length": "16",
+          "max_write_burst_length": "16",
+          "max_widen_bitwidth": "0",
+          "argName": "conv3_biases"
+        },
+        {
+          "constraint_type": "bitwidth",
+          "orig_bitwidth": "24",
+          "final_bitwidth": "32",
+          "argName": "conv3_biases"
+        },
+        {
+          "constraint_type": "pragma interface",
+          "mode": "m_axi",
+          "register_option": "0",
+          "offset": "slave",
+          "latency": "64",
+          "num_read_outstanding": "16",
+          "num_write_outstanding": "16",
+          "max_read_burst_length": "16",
+          "max_write_burst_length": "16",
+          "max_widen_bitwidth": "0",
+          "argName": "fc1_weights"
+        },
+        {
+          "constraint_type": "bitwidth",
+          "orig_bitwidth": "8",
+          "final_bitwidth": "32",
+          "argName": "fc1_weights"
+        },
+        {
+          "constraint_type": "pragma interface",
+          "mode": "m_axi",
+          "register_option": "0",
+          "offset": "slave",
+          "latency": "64",
+          "num_read_outstanding": "16",
+          "num_write_outstanding": "16",
+          "max_read_burst_length": "16",
+          "max_write_burst_length": "16",
+          "max_widen_bitwidth": "0",
+          "argName": "fc1_scales"
+        },
+        {
+          "constraint_type": "bitwidth",
+          "orig_bitwidth": "32",
+          "final_bitwidth": "32",
+          "argName": "fc1_scales"
+        },
+        {
+          "constraint_type": "pragma interface",
+          "mode": "m_axi",
+          "register_option": "0",
+          "offset": "slave",
+          "latency": "64",
+          "num_read_outstanding": "16",
+          "num_write_outstanding": "16",
+          "max_read_burst_length": "16",
+          "max_write_burst_length": "16",
+          "max_widen_bitwidth": "0",
+          "argName": "fc1_biases"
+        },
+        {
+          "constraint_type": "bitwidth",
+          "orig_bitwidth": "24",
+          "final_bitwidth": "32",
+          "argName": "fc1_biases"
+        },
+        {
+          "constraint_type": "pragma interface",
+          "mode": "m_axi",
+          "register_option": "0",
+          "offset": "slave",
+          "latency": "64",
+          "num_read_outstanding": "16",
+          "num_write_outstanding": "16",
+          "max_read_burst_length": "16",
+          "max_write_burst_length": "16",
+          "max_widen_bitwidth": "0",
+          "argName": "fc2_weights"
+        },
+        {
+          "constraint_type": "bitwidth",
+          "orig_bitwidth": "8",
+          "final_bitwidth": "32",
+          "argName": "fc2_weights"
+        },
+        {
+          "constraint_type": "pragma interface",
+          "mode": "m_axi",
+          "register_option": "0",
+          "offset": "slave",
+          "latency": "64",
+          "num_read_outstanding": "16",
+          "num_write_outstanding": "16",
+          "max_read_burst_length": "16",
+          "max_write_burst_length": "16",
+          "max_widen_bitwidth": "0",
+          "argName": "fc2_scales"
+        },
+        {
+          "constraint_type": "bitwidth",
+          "orig_bitwidth": "32",
+          "final_bitwidth": "32",
+          "argName": "fc2_scales"
+        },
+        {
+          "constraint_type": "pragma interface",
+          "mode": "m_axi",
+          "register_option": "0",
+          "offset": "slave",
+          "latency": "64",
+          "num_read_outstanding": "16",
+          "num_write_outstanding": "16",
+          "max_read_burst_length": "16",
+          "max_write_burst_length": "16",
+          "max_widen_bitwidth": "0",
+          "argName": "fc2_biases"
+        },
+        {
+          "constraint_type": "bitwidth",
+          "orig_bitwidth": "24",
+          "final_bitwidth": "32",
+          "argName": "fc2_biases"
+        }
+      ]
+    }
+  },
+  "RtlPorts": {
+    "s_axi_control_AWVALID": {
+      "dir": "in",
+      "width": "1"
+    },
+    "s_axi_control_AWREADY": {
+      "dir": "out",
+      "width": "1"
+    },
+    "s_axi_control_AWADDR": {
+      "dir": "in",
+      "width": "8"
+    },
+    "s_axi_control_WVALID": {
+      "dir": "in",
+      "width": "1"
+    },
+    "s_axi_control_WREADY": {
+      "dir": "out",
+      "width": "1"
+    },
+    "s_axi_control_WDATA": {
+      "dir": "in",
+      "width": "32"
+    },
+    "s_axi_control_WSTRB": {
+      "dir": "in",
+      "width": "4"
+    },
+    "s_axi_control_ARVALID": {
+      "dir": "in",
+      "width": "1"
+    },
+    "s_axi_control_ARREADY": {
+      "dir": "out",
+      "width": "1"
+    },
+    "s_axi_control_ARADDR": {
+      "dir": "in",
+      "width": "8"
+    },
+    "s_axi_control_RVALID": {
+      "dir": "out",
+      "width": "1"
+    },
+    "s_axi_control_RREADY": {
+      "dir": "in",
+      "width": "1"
+    },
+    "s_axi_control_RDATA": {
+      "dir": "out",
+      "width": "32"
+    },
+    "s_axi_control_RRESP": {
+      "dir": "out",
+      "width": "2"
+    },
+    "s_axi_control_BVALID": {
+      "dir": "out",
+      "width": "1"
+    },
+    "s_axi_control_BREADY": {
+      "dir": "in",
+      "width": "1"
+    },
+    "s_axi_control_BRESP": {
+      "dir": "out",
+      "width": "2"
+    },
+    "ap_clk": {
+      "dir": "in",
+      "width": "1"
+    },
+    "ap_rst_n": {
+      "dir": "in",
+      "width": "1"
+    },
+    "interrupt": {
+      "dir": "out",
+      "width": "1"
+    },
+    "m_axi_fm_AWVALID": {
+      "dir": "out",
+      "width": "1"
+    },
+    "m_axi_fm_AWREADY": {
+      "dir": "in",
+      "width": "1"
+    },
+    "m_axi_fm_AWADDR": {
+      "dir": "out",
+      "width": "64"
+    },
+    "m_axi_fm_AWID": {
+      "dir": "out",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_fm_AWLEN": {
+      "dir": "out",
+      "width": "8"
+    },
+    "m_axi_fm_AWSIZE": {
+      "dir": "out",
+      "width": "3"
+    },
+    "m_axi_fm_AWBURST": {
+      "dir": "out",
+      "width": "2"
+    },
+    "m_axi_fm_AWLOCK": {
+      "dir": "out",
+      "width": "2"
+    },
+    "m_axi_fm_AWCACHE": {
+      "dir": "out",
+      "width": "4"
+    },
+    "m_axi_fm_AWPROT": {
+      "dir": "out",
+      "width": "3"
+    },
+    "m_axi_fm_AWQOS": {
+      "dir": "out",
+      "width": "4"
+    },
+    "m_axi_fm_AWREGION": {
+      "dir": "out",
+      "width": "4"
+    },
+    "m_axi_fm_AWUSER": {
+      "dir": "out",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_fm_WVALID": {
+      "dir": "out",
+      "width": "1"
+    },
+    "m_axi_fm_WREADY": {
+      "dir": "in",
+      "width": "1"
+    },
+    "m_axi_fm_WDATA": {
+      "dir": "out",
+      "width": "32"
+    },
+    "m_axi_fm_WSTRB": {
+      "dir": "out",
+      "width": "4"
+    },
+    "m_axi_fm_WLAST": {
+      "dir": "out",
+      "width": "1"
+    },
+    "m_axi_fm_WID": {
+      "dir": "out",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_fm_WUSER": {
+      "dir": "out",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_fm_ARVALID": {
+      "dir": "out",
+      "width": "1"
+    },
+    "m_axi_fm_ARREADY": {
+      "dir": "in",
+      "width": "1"
+    },
+    "m_axi_fm_ARADDR": {
+      "dir": "out",
+      "width": "64"
+    },
+    "m_axi_fm_ARID": {
+      "dir": "out",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_fm_ARLEN": {
+      "dir": "out",
+      "width": "8"
+    },
+    "m_axi_fm_ARSIZE": {
+      "dir": "out",
+      "width": "3"
+    },
+    "m_axi_fm_ARBURST": {
+      "dir": "out",
+      "width": "2"
+    },
+    "m_axi_fm_ARLOCK": {
+      "dir": "out",
+      "width": "2"
+    },
+    "m_axi_fm_ARCACHE": {
+      "dir": "out",
+      "width": "4"
+    },
+    "m_axi_fm_ARPROT": {
+      "dir": "out",
+      "width": "3"
+    },
+    "m_axi_fm_ARQOS": {
+      "dir": "out",
+      "width": "4"
+    },
+    "m_axi_fm_ARREGION": {
+      "dir": "out",
+      "width": "4"
+    },
+    "m_axi_fm_ARUSER": {
+      "dir": "out",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_fm_RVALID": {
+      "dir": "in",
+      "width": "1"
+    },
+    "m_axi_fm_RREADY": {
+      "dir": "out",
+      "width": "1"
+    },
+    "m_axi_fm_RDATA": {
+      "dir": "in",
+      "width": "32"
+    },
+    "m_axi_fm_RLAST": {
+      "dir": "in",
+      "width": "1"
+    },
+    "m_axi_fm_RID": {
+      "dir": "in",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_fm_RUSER": {
+      "dir": "in",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_fm_RRESP": {
+      "dir": "in",
+      "width": "2"
+    },
+    "m_axi_fm_BVALID": {
+      "dir": "in",
+      "width": "1"
+    },
+    "m_axi_fm_BREADY": {
+      "dir": "out",
+      "width": "1"
+    },
+    "m_axi_fm_BRESP": {
+      "dir": "in",
+      "width": "2"
+    },
+    "m_axi_fm_BID": {
+      "dir": "in",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_fm_BUSER": {
+      "dir": "in",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_wt_AWVALID": {
+      "dir": "out",
+      "width": "1"
+    },
+    "m_axi_wt_AWREADY": {
+      "dir": "in",
+      "width": "1"
+    },
+    "m_axi_wt_AWADDR": {
+      "dir": "out",
+      "width": "64"
+    },
+    "m_axi_wt_AWID": {
+      "dir": "out",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_wt_AWLEN": {
+      "dir": "out",
+      "width": "8"
+    },
+    "m_axi_wt_AWSIZE": {
+      "dir": "out",
+      "width": "3"
+    },
+    "m_axi_wt_AWBURST": {
+      "dir": "out",
+      "width": "2"
+    },
+    "m_axi_wt_AWLOCK": {
+      "dir": "out",
+      "width": "2"
+    },
+    "m_axi_wt_AWCACHE": {
+      "dir": "out",
+      "width": "4"
+    },
+    "m_axi_wt_AWPROT": {
+      "dir": "out",
+      "width": "3"
+    },
+    "m_axi_wt_AWQOS": {
+      "dir": "out",
+      "width": "4"
+    },
+    "m_axi_wt_AWREGION": {
+      "dir": "out",
+      "width": "4"
+    },
+    "m_axi_wt_AWUSER": {
+      "dir": "out",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_wt_WVALID": {
+      "dir": "out",
+      "width": "1"
+    },
+    "m_axi_wt_WREADY": {
+      "dir": "in",
+      "width": "1"
+    },
+    "m_axi_wt_WDATA": {
+      "dir": "out",
+      "width": "32"
+    },
+    "m_axi_wt_WSTRB": {
+      "dir": "out",
+      "width": "4"
+    },
+    "m_axi_wt_WLAST": {
+      "dir": "out",
+      "width": "1"
+    },
+    "m_axi_wt_WID": {
+      "dir": "out",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_wt_WUSER": {
+      "dir": "out",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_wt_ARVALID": {
+      "dir": "out",
+      "width": "1"
+    },
+    "m_axi_wt_ARREADY": {
+      "dir": "in",
+      "width": "1"
+    },
+    "m_axi_wt_ARADDR": {
+      "dir": "out",
+      "width": "64"
+    },
+    "m_axi_wt_ARID": {
+      "dir": "out",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_wt_ARLEN": {
+      "dir": "out",
+      "width": "8"
+    },
+    "m_axi_wt_ARSIZE": {
+      "dir": "out",
+      "width": "3"
+    },
+    "m_axi_wt_ARBURST": {
+      "dir": "out",
+      "width": "2"
+    },
+    "m_axi_wt_ARLOCK": {
+      "dir": "out",
+      "width": "2"
+    },
+    "m_axi_wt_ARCACHE": {
+      "dir": "out",
+      "width": "4"
+    },
+    "m_axi_wt_ARPROT": {
+      "dir": "out",
+      "width": "3"
+    },
+    "m_axi_wt_ARQOS": {
+      "dir": "out",
+      "width": "4"
+    },
+    "m_axi_wt_ARREGION": {
+      "dir": "out",
+      "width": "4"
+    },
+    "m_axi_wt_ARUSER": {
+      "dir": "out",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_wt_RVALID": {
+      "dir": "in",
+      "width": "1"
+    },
+    "m_axi_wt_RREADY": {
+      "dir": "out",
+      "width": "1"
+    },
+    "m_axi_wt_RDATA": {
+      "dir": "in",
+      "width": "32"
+    },
+    "m_axi_wt_RLAST": {
+      "dir": "in",
+      "width": "1"
+    },
+    "m_axi_wt_RID": {
+      "dir": "in",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_wt_RUSER": {
+      "dir": "in",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_wt_RRESP": {
+      "dir": "in",
+      "width": "2"
+    },
+    "m_axi_wt_BVALID": {
+      "dir": "in",
+      "width": "1"
+    },
+    "m_axi_wt_BREADY": {
+      "dir": "out",
+      "width": "1"
+    },
+    "m_axi_wt_BRESP": {
+      "dir": "in",
+      "width": "2"
+    },
+    "m_axi_wt_BID": {
+      "dir": "in",
+      "width": "1",
+      "isVector": "true"
+    },
+    "m_axi_wt_BUSER": {
+      "dir": "in",
+      "width": "1",
+      "isVector": "true"
+    }
+  },
+  "ModuleInfo": {
+    "Hierarchy": {
+      "ModuleName": "vgg_tiny",
+      "Instances": [
+        {
+          "ModuleName": "vgg_tiny_Pipeline_VITIS_LOOP_33_1_VITIS_LOOP_34_2_VITIS_LOOP_35_3",
+          "InstanceName": "grp_vgg_tiny_Pipeline_VITIS_LOOP_33_1_VITIS_LOOP_34_2_VITIS_LOOP_35_3_fu_867"
+        },
+        {
+          "ModuleName": "load_input_tile",
+          "InstanceName": "grp_load_input_tile_fu_878",
+          "Instances": [{
+              "ModuleName": "load_input_tile_Pipeline_VITIS_LOOP_54_1_VITIS_LOOP_57_2_VITIS_LOOP_59_3",
+              "InstanceName": "grp_load_input_tile_Pipeline_VITIS_LOOP_54_1_VITIS_LOOP_57_2_VITIS_LOOP_59_3_fu_62"
+            }]
+        },
+        {
+          "ModuleName": "load_layer_params_from_DRAM",
+          "InstanceName": "grp_load_layer_params_from_DRAM_fu_894",
+          "Instances": [{
+              "ModuleName": "load_layer_params_from_DRAM_Pipeline_VITIS_LOOP_87_2_VITIS_LOOP_90_3_VITIS_LOOP_s",
+              "InstanceName": "grp_load_layer_params_from_DRAM_Pipeline_VITIS_LOOP_87_2_VITIS_LOOP_90_3_VITIS_LOOP_s_fu_359"
+            }]
+        },
+        {
+          "ModuleName": "conv_3x3",
+          "InstanceName": "grp_conv_3x3_fu_942",
+          "Instances": [
+            {
+              "ModuleName": "conv_3x3_Pipeline_INIT_VITIS_LOOP_121_1",
+              "InstanceName": "grp_conv_3x3_Pipeline_INIT_VITIS_LOOP_121_1_fu_288"
+            },
+            {
+              "ModuleName": "conv_3x3_Pipeline_MAC_VITIS_LOOP_140_4_VITIS_LOOP_142_5_VITIS_LOOP_144_6",
+              "InstanceName": "grp_conv_3x3_Pipeline_MAC_VITIS_LOOP_140_4_VITIS_LOOP_142_5_VITIS_LOOP_144_6_fu_324"
+            },
+            {
+              "ModuleName": "conv_3x3_Pipeline_ACT_VITIS_LOOP_165_8_VITIS_LOOP_167_9",
+              "InstanceName": "grp_conv_3x3_Pipeline_ACT_VITIS_LOOP_165_8_VITIS_LOOP_167_9_fu_379"
+            }
+          ]
+        },
+        {
+          "ModuleName": "store_output_tile",
+          "InstanceName": "grp_store_output_tile_fu_999",
+          "Instances": [
+            {
+              "ModuleName": "store_output_tile_Pipeline_VITIS_LOOP_187_1_VITIS_LOOP_188_2_VITIS_LOOP_189_3",
+              "InstanceName": "grp_store_output_tile_Pipeline_VITIS_LOOP_187_1_VITIS_LOOP_188_2_VITIS_LOOP_189_3_fu_88"
+            },
+            {
+              "ModuleName": "store_output_tile_Pipeline_VITIS_LOOP_199_4_VITIS_LOOP_200_5_VITIS_LOOP_201_6",
+              "InstanceName": "grp_store_output_tile_Pipeline_VITIS_LOOP_199_4_VITIS_LOOP_200_5_VITIS_LOOP_201_6_fu_129"
+            }
+          ]
+        },
+        {
+          "ModuleName": "vgg_tiny_Pipeline_VITIS_LOOP_220_2_VITIS_LOOP_221_3",
+          "InstanceName": "grp_vgg_tiny_Pipeline_VITIS_LOOP_220_2_VITIS_LOOP_221_3_fu_1030"
+        },
+        {
+          "ModuleName": "vgg_tiny_Pipeline_VITIS_LOOP_248_2",
+          "InstanceName": "grp_vgg_tiny_Pipeline_VITIS_LOOP_248_2_fu_1052"
+        },
+        {
+          "ModuleName": "vgg_tiny_Pipeline_VITIS_LOOP_248_25",
+          "InstanceName": "grp_vgg_tiny_Pipeline_VITIS_LOOP_248_25_fu_1064"
+        },
+        {
+          "ModuleName": "vgg_tiny_Pipeline_VITIS_LOOP_134_7",
+          "InstanceName": "grp_vgg_tiny_Pipeline_VITIS_LOOP_134_7_fu_1076"
+        }
+      ]
+    },
+    "Info": {
+      "vgg_tiny_Pipeline_VITIS_LOOP_33_1_VITIS_LOOP_34_2_VITIS_LOOP_35_3": {
+        "FunctionProtocol": "ap_ctrl_hs",
+        "isTaskLevelControl": "0",
+        "isPipelined": "1",
+        "isCombinational": "0",
+        "isOneStateSeq": "0"
+      },
+      "load_input_tile_Pipeline_VITIS_LOOP_54_1_VITIS_LOOP_57_2_VITIS_LOOP_59_3": {
+        "FunctionProtocol": "ap_ctrl_hs",
+        "isTaskLevelControl": "0",
+        "isPipelined": "1",
+        "isCombinational": "0",
+        "isOneStateSeq": "0"
+      },
+      "load_input_tile": {
+        "FunctionProtocol": "ap_ctrl_hs",
+        "isTaskLevelControl": "0",
+        "isPipelined": "0",
+        "isCombinational": "0",
+        "isOneStateSeq": "0"
+      },
+      "load_layer_params_from_DRAM_Pipeline_VITIS_LOOP_87_2_VITIS_LOOP_90_3_VITIS_LOOP_s": {
+        "FunctionProtocol": "ap_ctrl_hs",
+        "isTaskLevelControl": "0",
+        "isPipelined": "1",
+        "isCombinational": "0",
+        "isOneStateSeq": "0"
+      },
+      "load_layer_params_from_DRAM": {
+        "FunctionProtocol": "ap_ctrl_hs",
+        "isTaskLevelControl": "0",
+        "isPipelined": "0",
+        "isCombinational": "0",
+        "isOneStateSeq": "0"
+      },
+      "conv_3x3_Pipeline_INIT_VITIS_LOOP_121_1": {
+        "FunctionProtocol": "ap_ctrl_hs",
+        "isTaskLevelControl": "0",
+        "isPipelined": "1",
+        "isCombinational": "0",
+        "isOneStateSeq": "0"
+      },
+      "conv_3x3_Pipeline_MAC_VITIS_LOOP_140_4_VITIS_LOOP_142_5_VITIS_LOOP_144_6": {
+        "FunctionProtocol": "ap_ctrl_hs",
+        "isTaskLevelControl": "0",
+        "isPipelined": "1",
+        "isCombinational": "0",
+        "isOneStateSeq": "0"
+      },
+      "conv_3x3_Pipeline_ACT_VITIS_LOOP_165_8_VITIS_LOOP_167_9": {
+        "FunctionProtocol": "ap_ctrl_hs",
+        "isTaskLevelControl": "0",
+        "isPipelined": "1",
+        "isCombinational": "0",
+        "isOneStateSeq": "0"
+      },
+      "conv_3x3": {
+        "FunctionProtocol": "ap_ctrl_hs",
+        "isTaskLevelControl": "0",
+        "isPipelined": "0",
+        "isCombinational": "0",
+        "isOneStateSeq": "0"
+      },
+      "store_output_tile_Pipeline_VITIS_LOOP_187_1_VITIS_LOOP_188_2_VITIS_LOOP_189_3": {
+        "FunctionProtocol": "ap_ctrl_hs",
+        "isTaskLevelControl": "0",
+        "isPipelined": "1",
+        "isCombinational": "0",
+        "isOneStateSeq": "0"
+      },
+      "store_output_tile_Pipeline_VITIS_LOOP_199_4_VITIS_LOOP_200_5_VITIS_LOOP_201_6": {
+        "FunctionProtocol": "ap_ctrl_hs",
+        "isTaskLevelControl": "0",
+        "isPipelined": "1",
+        "isCombinational": "0",
+        "isOneStateSeq": "0"
+      },
+      "store_output_tile": {
+        "FunctionProtocol": "ap_ctrl_hs",
+        "isTaskLevelControl": "0",
+        "isPipelined": "0",
+        "isCombinational": "0",
+        "isOneStateSeq": "0"
+      },
+      "vgg_tiny_Pipeline_VITIS_LOOP_220_2_VITIS_LOOP_221_3": {
+        "FunctionProtocol": "ap_ctrl_hs",
+        "isTaskLevelControl": "0",
+        "isPipelined": "1",
+        "isCombinational": "0",
+        "isOneStateSeq": "0"
+      },
+      "vgg_tiny_Pipeline_VITIS_LOOP_248_2": {
+        "FunctionProtocol": "ap_ctrl_hs",
+        "isTaskLevelControl": "0",
+        "isPipelined": "1",
+        "isCombinational": "0",
+        "isOneStateSeq": "0"
+      },
+      "vgg_tiny_Pipeline_VITIS_LOOP_248_25": {
+        "FunctionProtocol": "ap_ctrl_hs",
+        "isTaskLevelControl": "0",
+        "isPipelined": "1",
+        "isCombinational": "0",
+        "isOneStateSeq": "0"
+      },
+      "vgg_tiny_Pipeline_VITIS_LOOP_134_7": {
+        "FunctionProtocol": "ap_ctrl_hs",
+        "isTaskLevelControl": "0",
+        "isPipelined": "1",
+        "isCombinational": "0",
+        "isOneStateSeq": "0"
+      },
+      "vgg_tiny": {
+        "FunctionProtocol": "ap_ctrl_hs",
+        "isTaskLevelControl": "0",
+        "isPipelined": "0",
+        "isCombinational": "0",
+        "isOneStateSeq": "0"
+      }
+    },
+    "Metrics": {
+      "vgg_tiny_Pipeline_VITIS_LOOP_33_1_VITIS_LOOP_34_2_VITIS_LOOP_35_3": {
+        "Latency": {
+          "LatencyBest": "3147",
+          "LatencyAvg": "3147",
+          "LatencyWorst": "3147",
+          "PipelineII": "3147",
+          "PipelineDepth": "",
+          "PipelineType": "no"
+        },
+        "Timing": {
+          "Target": "10.00",
+          "Uncertainty": "2.70",
+          "Estimate": "7.300"
+        },
+        "Loops": [{
+            "Name": "VITIS_LOOP_33_1_VITIS_LOOP_34_2_VITIS_LOOP_35_3",
+            "TripCount": "3072",
+            "Latency": "3145",
+            "PipelineII": "1",
+            "PipelineDepth": "75"
+          }],
+        "Area": {
+          "FF": "485",
+          "AVAIL_FF": "106400",
+          "UTIL_FF": "~0",
+          "LUT": "569",
+          "AVAIL_LUT": "53200",
+          "UTIL_LUT": "1",
+          "BRAM_18K": "0",
+          "AVAIL_BRAM": "280",
+          "UTIL_BRAM": "0",
+          "DSP": "0",
+          "AVAIL_DSP": "220",
+          "UTIL_DSP": "0",
+          "URAM": "0",
+          "AVAIL_URAM": "0",
+          "UTIL_URAM": "0"
+        }
+      },
+      "load_input_tile_Pipeline_VITIS_LOOP_54_1_VITIS_LOOP_57_2_VITIS_LOOP_59_3": {
+        "Latency": {
+          "LatencyBest": "305",
+          "LatencyAvg": "3305",
+          "LatencyWorst": "6405",
+          "PipelineIIMin": "305",
+          "PipelineIIMax": "6405",
+          "PipelineII": "305 ~ 6405",
+          "PipelineDepth": "",
+          "PipelineType": "no"
+        },
+        "Timing": {
+          "Target": "10.00",
+          "Uncertainty": "2.70",
+          "Estimate": "7.111"
+        },
+        "Loops": [{
+            "Name": "VITIS_LOOP_54_1_VITIS_LOOP_57_2_VITIS_LOOP_59_3",
+            "TripCount": "",
+            "LatencyMin": "303",
+            "LatencyMax": "6403",
+            "Latency": "303 ~ 6403",
+            "PipelineII": "1",
+            "PipelineDepth": "5"
+          }],
+        "Area": {
+          "FF": "167",
+          "AVAIL_FF": "106400",
+          "UTIL_FF": "~0",
+          "LUT": "472",
+          "AVAIL_LUT": "53200",
+          "UTIL_LUT": "~0",
+          "BRAM_18K": "0",
+          "AVAIL_BRAM": "280",
+          "UTIL_BRAM": "0",
+          "DSP": "0",
+          "AVAIL_DSP": "220",
+          "UTIL_DSP": "0",
+          "URAM": "0",
+          "AVAIL_URAM": "0",
+          "UTIL_URAM": "0"
+        }
+      },
+      "load_input_tile": {
+        "Latency": {
+          "LatencyBest": "307",
+          "LatencyAvg": "3307",
+          "LatencyWorst": "6407",
+          "PipelineIIMin": "307",
+          "PipelineIIMax": "6407",
+          "PipelineII": "307 ~ 6407",
+          "PipelineDepth": "",
+          "PipelineType": "no"
+        },
+        "Timing": {
+          "Target": "10.00",
+          "Uncertainty": "2.70",
+          "Estimate": "7.111"
+        },
+        "Area": {
+          "DSP": "0",
+          "AVAIL_DSP": "220",
+          "UTIL_DSP": "0",
+          "FF": "195",
+          "AVAIL_FF": "106400",
+          "UTIL_FF": "~0",
+          "LUT": "561",
+          "AVAIL_LUT": "53200",
+          "UTIL_LUT": "1",
+          "BRAM_18K": "0",
+          "AVAIL_BRAM": "280",
+          "UTIL_BRAM": "0",
+          "URAM": "0",
+          "AVAIL_URAM": "0",
+          "UTIL_URAM": "0"
+        }
+      },
+      "load_layer_params_from_DRAM_Pipeline_VITIS_LOOP_87_2_VITIS_LOOP_90_3_VITIS_LOOP_s": {
+        "Latency": {
+          "LatencyBest": "102",
+          "LatencyAvg": "372",
+          "LatencyWorst": "651",
+          "PipelineIIMin": "102",
+          "PipelineIIMax": "651",
+          "PipelineII": "102 ~ 651",
+          "PipelineDepth": "",
+          "PipelineType": "no"
+        },
+        "Timing": {
+          "Target": "10.00",
+          "Uncertainty": "2.70",
+          "Estimate": "7.300"
+        },
+        "Loops": [{
+            "Name": "VITIS_LOOP_87_2_VITIS_LOOP_90_3_VITIS_LOOP_92_4",
+            "TripCount": "",
+            "LatencyMin": "100",
+            "LatencyMax": "649",
+            "Latency": "100 ~ 649",
+            "PipelineII": "1",
+            "PipelineDepth": "75"
+          }],
+        "Area": {
+          "FF": "483",
+          "AVAIL_FF": "106400",
+          "UTIL_FF": "~0",
+          "LUT": "972",
+          "AVAIL_LUT": "53200",
+          "UTIL_LUT": "1",
+          "BRAM_18K": "0",
+          "AVAIL_BRAM": "280",
+          "UTIL_BRAM": "0",
+          "DSP": "0",
+          "AVAIL_DSP": "220",
+          "UTIL_DSP": "0",
+          "URAM": "0",
+          "AVAIL_URAM": "0",
+          "UTIL_URAM": "0"
+        }
+      },
+      "load_layer_params_from_DRAM": {
+        "Latency": {
+          "LatencyBest": "2833",
+          "LatencyAvg": "7153",
+          "LatencyWorst": "11617",
+          "PipelineIIMin": "2833",
+          "PipelineIIMax": "11617",
+          "PipelineII": "2833 ~ 11617",
+          "PipelineDepth": "",
+          "PipelineType": "no"
+        },
+        "Timing": {
+          "Target": "10.00",
+          "Uncertainty": "2.70",
+          "Estimate": "7.300"
+        },
+        "Loops": [{
+            "Name": "VITIS_LOOP_84_1",
+            "TripCount": "16",
+            "LatencyMin": "2832",
+            "LatencyMax": "11616",
+            "Latency": "2832 ~ 11616",
+            "PipelineII": "",
+            "PipelineDepthMin": "177",
+            "PipelineDepthMax": "726",
+            "PipelineDepth": "177 ~ 726"
+          }],
+        "Area": {
+          "DSP": "0",
+          "AVAIL_DSP": "220",
+          "UTIL_DSP": "0",
+          "FF": "896",
+          "AVAIL_FF": "106400",
+          "UTIL_FF": "~0",
+          "LUT": "1883",
+          "AVAIL_LUT": "53200",
+          "UTIL_LUT": "3",
+          "BRAM_18K": "0",
+          "AVAIL_BRAM": "280",
+          "UTIL_BRAM": "0",
+          "URAM": "0",
+          "AVAIL_URAM": "0",
+          "UTIL_URAM": "0"
+        }
+      },
+      "conv_3x3_Pipeline_INIT_VITIS_LOOP_121_1": {
+        "Latency": {
+          "LatencyBest": "66",
+          "LatencyAvg": "66",
+          "LatencyWorst": "66",
+          "PipelineII": "66",
+          "PipelineDepth": "",
+          "PipelineType": "no"
+        },
+        "Timing": {
+          "Target": "10.00",
+          "Uncertainty": "2.70",
+          "Estimate": "5.649"
+        },
+        "Loops": [{
+            "Name": "INIT_VITIS_LOOP_121_1",
+            "TripCount": "64",
+            "Latency": "64",
+            "PipelineII": "1",
+            "PipelineDepth": "2"
+          }],
+        "Area": {
+          "FF": "24",
+          "AVAIL_FF": "106400",
+          "UTIL_FF": "~0",
+          "LUT": "156",
+          "AVAIL_LUT": "53200",
+          "UTIL_LUT": "~0",
+          "BRAM_18K": "0",
+          "AVAIL_BRAM": "280",
+          "UTIL_BRAM": "0",
+          "DSP": "0",
+          "AVAIL_DSP": "220",
+          "UTIL_DSP": "0",
+          "URAM": "0",
+          "AVAIL_URAM": "0",
+          "UTIL_URAM": "0"
+        }
+      },
+      "conv_3x3_Pipeline_MAC_VITIS_LOOP_140_4_VITIS_LOOP_142_5_VITIS_LOOP_144_6": {
+        "Latency": {
+          "LatencyBest": "1736",
+          "LatencyAvg": "19016",
+          "LatencyWorst": "36872",
+          "PipelineIIMin": "1736",
+          "PipelineIIMax": "36872",
+          "PipelineII": "1736 ~ 36872",
+          "PipelineDepth": "",
+          "PipelineType": "no"
+        },
+        "Timing": {
+          "Target": "10.00",
+          "Uncertainty": "2.70",
+          "Estimate": "7.281"
+        },
+        "Loops": [{
+            "Name": "MAC_VITIS_LOOP_140_4_VITIS_LOOP_142_5_VITIS_LOOP_144_6",
+            "TripCount": "",
+            "LatencyMin": "1734",
+            "LatencyMax": "36870",
+            "Latency": "1734 ~ 36870",
+            "PipelineII": "1",
+            "PipelineDepth": "8"
+          }],
+        "Area": {
+          "DSP": "0",
+          "AVAIL_DSP": "220",
+          "UTIL_DSP": "0",
+          "FF": "1276",
+          "AVAIL_FF": "106400",
+          "UTIL_FF": "1",
+          "LUT": "2072",
+          "AVAIL_LUT": "53200",
+          "UTIL_LUT": "3",
+          "BRAM_18K": "0",
+          "AVAIL_BRAM": "280",
+          "UTIL_BRAM": "0",
+          "URAM": "0",
+          "AVAIL_URAM": "0",
+          "UTIL_URAM": "0"
+        }
+      },
+      "conv_3x3_Pipeline_ACT_VITIS_LOOP_165_8_VITIS_LOOP_167_9": {
+        "Latency": {
+          "LatencyBest": "1042",
+          "LatencyAvg": "1042",
+          "LatencyWorst": "1042",
+          "PipelineII": "1042",
+          "PipelineDepth": "",
+          "PipelineType": "no"
+        },
+        "Timing": {
+          "Target": "10.00",
+          "Uncertainty": "2.70",
+          "Estimate": "7.250"
+        },
+        "Loops": [{
+            "Name": "ACT_VITIS_LOOP_165_8_VITIS_LOOP_167_9",
+            "TripCount": "1024",
+            "Latency": "1040",
+            "PipelineII": "1",
+            "PipelineDepth": "18"
+          }],
+        "Area": {
+          "DSP": "10",
+          "AVAIL_DSP": "220",
+          "UTIL_DSP": "4",
+          "FF": "1869",
+          "AVAIL_FF": "106400",
+          "UTIL_FF": "1",
+          "LUT": "1403",
+          "AVAIL_LUT": "53200",
+          "UTIL_LUT": "2",
+          "BRAM_18K": "0",
+          "AVAIL_BRAM": "280",
+          "UTIL_BRAM": "0",
+          "URAM": "0",
+          "AVAIL_URAM": "0",
+          "UTIL_URAM": "0"
+        }
+      },
+      "conv_3x3": {
+        "Latency": {
+          "LatencyBest": "2849",
+          "LatencyAvg": "20129",
+          "LatencyWorst": "37985",
+          "PipelineIIMin": "2849",
+          "PipelineIIMax": "37985",
+          "PipelineII": "2849 ~ 37985",
+          "PipelineDepth": "",
+          "PipelineType": "no"
+        },
+        "Timing": {
+          "Target": "10.00",
+          "Uncertainty": "2.70",
+          "Estimate": "7.281"
+        },
+        "Area": {
+          "BRAM_18K": "32",
+          "AVAIL_BRAM": "280",
+          "UTIL_BRAM": "11",
+          "DSP": "10",
+          "AVAIL_DSP": "220",
+          "UTIL_DSP": "4",
+          "FF": "3189",
+          "AVAIL_FF": "106400",
+          "UTIL_FF": "2",
+          "LUT": "4924",
+          "AVAIL_LUT": "53200",
+          "UTIL_LUT": "9",
+          "URAM": "0",
+          "AVAIL_URAM": "0",
+          "UTIL_URAM": "0"
+        }
+      },
+      "store_output_tile_Pipeline_VITIS_LOOP_187_1_VITIS_LOOP_188_2_VITIS_LOOP_189_3": {
+        "Latency": {
+          "LatencyBest": "1028",
+          "LatencyAvg": "1028",
+          "LatencyWorst": "1028",
+          "PipelineII": "1028",
+          "PipelineDepth": "",
+          "PipelineType": "no"
+        },
+        "Timing": {
+          "Target": "10.00",
+          "Uncertainty": "2.70",
+          "Estimate": "6.906"
+        },
+        "Loops": [{
+            "Name": "VITIS_LOOP_187_1_VITIS_LOOP_188_2_VITIS_LOOP_189_3",
+            "TripCount": "1024",
+            "Latency": "1026",
+            "PipelineII": "1",
+            "PipelineDepth": "4"
+          }],
+        "Area": {
+          "FF": "88",
+          "AVAIL_FF": "106400",
+          "UTIL_FF": "~0",
+          "LUT": "409",
+          "AVAIL_LUT": "53200",
+          "UTIL_LUT": "~0",
+          "BRAM_18K": "0",
+          "AVAIL_BRAM": "280",
+          "UTIL_BRAM": "0",
+          "DSP": "0",
+          "AVAIL_DSP": "220",
+          "UTIL_DSP": "0",
+          "URAM": "0",
+          "AVAIL_URAM": "0",
+          "UTIL_URAM": "0"
+        }
+      },
+      "store_output_tile_Pipeline_VITIS_LOOP_199_4_VITIS_LOOP_200_5_VITIS_LOOP_201_6": {
+        "Latency": {
+          "LatencyBest": "517",
+          "LatencyAvg": "517",
+          "LatencyWorst": "517",
+          "PipelineII": "517",
+          "PipelineDepth": "",
+          "PipelineType": "no"
+        },
+        "Timing": {
+          "Target": "10.00",
+          "Uncertainty": "2.70",
+          "Estimate": "6.971"
+        },
+        "Loops": [{
+            "Name": "VITIS_LOOP_199_4_VITIS_LOOP_200_5_VITIS_LOOP_201_6",
+            "TripCount": "256",
+            "Latency": "515",
+            "PipelineII": "2",
+            "PipelineDepth": "6"
+          }],
+        "Area": {
+          "FF": "132",
+          "AVAIL_FF": "106400",
+          "UTIL_FF": "~0",
+          "LUT": "1090",
+          "AVAIL_LUT": "53200",
+          "UTIL_LUT": "2",
+          "BRAM_18K": "0",
+          "AVAIL_BRAM": "280",
+          "UTIL_BRAM": "0",
+          "DSP": "0",
+          "AVAIL_DSP": "220",
+          "UTIL_DSP": "0",
+          "URAM": "0",
+          "AVAIL_URAM": "0",
+          "UTIL_URAM": "0"
+        }
+      },
+      "store_output_tile": {
+        "Latency": {
+          "LatencyBest": "518",
+          "LatencyAvg": "774",
+          "LatencyWorst": "1029",
+          "PipelineIIMin": "518",
+          "PipelineIIMax": "1029",
+          "PipelineII": "518 ~ 1029",
+          "PipelineDepth": "",
+          "PipelineType": "no"
+        },
+        "Timing": {
+          "Target": "10.00",
+          "Uncertainty": "2.70",
+          "Estimate": "6.971"
+        },
+        "Area": {
+          "FF": "238",
+          "AVAIL_FF": "106400",
+          "UTIL_FF": "~0",
+          "LUT": "2163",
+          "AVAIL_LUT": "53200",
+          "UTIL_LUT": "4",
+          "BRAM_18K": "0",
+          "AVAIL_BRAM": "280",
+          "UTIL_BRAM": "0",
+          "DSP": "0",
+          "AVAIL_DSP": "220",
+          "UTIL_DSP": "0",
+          "URAM": "0",
+          "AVAIL_URAM": "0",
+          "UTIL_URAM": "0"
+        }
+      },
+      "vgg_tiny_Pipeline_VITIS_LOOP_220_2_VITIS_LOOP_221_3": {
+        "Latency": {
+          "LatencyBest": "67",
+          "LatencyAvg": "67",
+          "LatencyWorst": "67",
+          "PipelineII": "67",
+          "PipelineDepth": "",
+          "PipelineType": "no"
+        },
+        "Timing": {
+          "Target": "10.00",
+          "Uncertainty": "2.70",
+          "Estimate": "6.906"
+        },
+        "Loops": [{
+            "Name": "VITIS_LOOP_220_2_VITIS_LOOP_221_3",
+            "TripCount": "64",
+            "Latency": "65",
+            "PipelineII": "1",
+            "PipelineDepth": "3"
+          }],
+        "Area": {
+          "FF": "55",
+          "AVAIL_FF": "106400",
+          "UTIL_FF": "~0",
+          "LUT": "263",
+          "AVAIL_LUT": "53200",
+          "UTIL_LUT": "~0",
+          "BRAM_18K": "0",
+          "AVAIL_BRAM": "280",
+          "UTIL_BRAM": "0",
+          "DSP": "0",
+          "AVAIL_DSP": "220",
+          "UTIL_DSP": "0",
+          "URAM": "0",
+          "AVAIL_URAM": "0",
+          "UTIL_URAM": "0"
+        }
+      },
+      "vgg_tiny_Pipeline_VITIS_LOOP_248_2": {
+        "Latency": {
+          "LatencyBest": "587",
+          "LatencyAvg": "587",
+          "LatencyWorst": "587",
+          "PipelineII": "587",
+          "PipelineDepth": "",
+          "PipelineType": "no"
+        },
+        "Timing": {
+          "Target": "10.00",
+          "Uncertainty": "2.70",
+          "Estimate": "7.300"
+        },
+        "Loops": [{
+            "Name": "VITIS_LOOP_248_2",
+            "TripCount": "512",
+            "Latency": "585",
+            "PipelineII": "1",
+            "PipelineDepth": "75"
+          }],
+        "Area": {
+          "DSP": "0",
+          "AVAIL_DSP": "220",
+          "UTIL_DSP": "0",
+          "FF": "520",
+          "AVAIL_FF": "106400",
+          "UTIL_FF": "~0",
+          "LUT": "503",
+          "AVAIL_LUT": "53200",
+          "UTIL_LUT": "~0",
+          "BRAM_18K": "0",
+          "AVAIL_BRAM": "280",
+          "UTIL_BRAM": "0",
+          "URAM": "0",
+          "AVAIL_URAM": "0",
+          "UTIL_URAM": "0"
+        }
+      },
+      "vgg_tiny_Pipeline_VITIS_LOOP_248_25": {
+        "Latency": {
+          "LatencyBest": "331",
+          "LatencyAvg": "331",
+          "LatencyWorst": "331",
+          "PipelineII": "331",
+          "PipelineDepth": "",
+          "PipelineType": "no"
+        },
+        "Timing": {
+          "Target": "10.00",
+          "Uncertainty": "2.70",
+          "Estimate": "7.300"
+        },
+        "Loops": [{
+            "Name": "VITIS_LOOP_248_2",
+            "TripCount": "256",
+            "Latency": "329",
+            "PipelineII": "1",
+            "PipelineDepth": "75"
+          }],
+        "Area": {
+          "DSP": "0",
+          "AVAIL_DSP": "220",
+          "UTIL_DSP": "0",
+          "FF": "518",
+          "AVAIL_FF": "106400",
+          "UTIL_FF": "~0",
+          "LUT": "504",
+          "AVAIL_LUT": "53200",
+          "UTIL_LUT": "~0",
+          "BRAM_18K": "0",
+          "AVAIL_BRAM": "280",
+          "UTIL_BRAM": "0",
+          "URAM": "0",
+          "AVAIL_URAM": "0",
+          "UTIL_URAM": "0"
+        }
+      },
+      "vgg_tiny_Pipeline_VITIS_LOOP_134_7": {
+        "Latency": {
+          "LatencyBest": "13",
+          "LatencyAvg": "13",
+          "LatencyWorst": "13",
+          "PipelineII": "13",
+          "PipelineDepth": "",
+          "PipelineType": "no"
+        },
+        "Timing": {
+          "Target": "10.00",
+          "Uncertainty": "2.70",
+          "Estimate": "7.300"
+        },
+        "Loops": [{
+            "Name": "VITIS_LOOP_134_7",
+            "TripCount": "10",
+            "Latency": "11",
+            "PipelineII": "1",
+            "PipelineDepth": "3"
+          }],
+        "Area": {
+          "FF": "25",
+          "AVAIL_FF": "106400",
+          "UTIL_FF": "~0",
+          "LUT": "71",
+          "AVAIL_LUT": "53200",
+          "UTIL_LUT": "~0",
+          "BRAM_18K": "0",
+          "AVAIL_BRAM": "280",
+          "UTIL_BRAM": "0",
+          "DSP": "0",
+          "AVAIL_DSP": "220",
+          "UTIL_DSP": "0",
+          "URAM": "0",
+          "AVAIL_URAM": "0",
+          "UTIL_URAM": "0"
+        }
+      },
+      "vgg_tiny": {
+        "Latency": {
+          "LatencyBest": "1204007",
+          "LatencyAvg": "4800775",
+          "LatencyWorst": "8516215",
+          "PipelineIIMin": "1204008",
+          "PipelineIIMax": "8516216",
+          "PipelineII": "1204008 ~ 8516216",
+          "PipelineDepth": "",
+          "PipelineType": "no"
+        },
+        "Timing": {
+          "Target": "10.00",
+          "Uncertainty": "2.70",
+          "Estimate": "7.300"
+        },
+        "Loops": [
+          {
+            "Name": "CONV1",
+            "TripCount": "4",
+            "LatencyMin": "402152",
+            "LatencyMax": "3343336",
+            "Latency": "402152 ~ 3343336",
+            "PipelineII": "",
+            "PipelineDepthMin": "100538",
+            "PipelineDepthMax": "835834",
+            "PipelineDepth": "100538 ~ 835834",
+            "Loops": [{
+                "Name": "VITIS_LOOP_80_1",
+                "TripCount": "4",
+                "LatencyMin": "100536",
+                "LatencyMax": "835832",
+                "Latency": "100536 ~ 835832",
+                "PipelineII": "",
+                "PipelineDepthMin": "25134",
+                "PipelineDepthMax": "208958",
+                "PipelineDepth": "25134 ~ 208958",
+                "Loops": [{
+                    "Name": "VITIS_LOOP_83_2",
+                    "TripCount": "4",
+                    "LatencyMin": "24824",
+                    "LatencyMax": "202548",
+                    "Latency": "24824 ~ 202548",
+                    "PipelineII": "",
+                    "PipelineDepthMin": "6206",
+                    "PipelineDepthMax": "50637",
+                    "PipelineDepth": "6206 ~ 50637"
+                  }]
+              }]
+          },
+          {
+            "Name": "CONV2",
+            "TripCount": "4",
+            "LatencyMin": "402152",
+            "LatencyMax": "3343336",
+            "Latency": "402152 ~ 3343336",
+            "PipelineII": "",
+            "PipelineDepthMin": "100538",
+            "PipelineDepthMax": "835834",
+            "PipelineDepth": "100538 ~ 835834",
+            "Loops": [{
+                "Name": "VITIS_LOOP_98_3",
+                "TripCount": "4",
+                "LatencyMin": "100536",
+                "LatencyMax": "835832",
+                "Latency": "100536 ~ 835832",
+                "PipelineII": "",
+                "PipelineDepthMin": "25134",
+                "PipelineDepthMax": "208958",
+                "PipelineDepth": "25134 ~ 208958",
+                "Loops": [{
+                    "Name": "VITIS_LOOP_101_4",
+                    "TripCount": "4",
+                    "LatencyMin": "24824",
+                    "LatencyMax": "202548",
+                    "Latency": "24824 ~ 202548",
+                    "PipelineII": "",
+                    "PipelineDepthMin": "6206",
+                    "PipelineDepthMax": "50637",
+                    "PipelineDepth": "6206 ~ 50637"
+                  }]
+              }]
+          },
+          {
+            "Name": "CONV3_VITIS_LOOP_116_5",
+            "TripCount": "4",
+            "LatencyMin": "219576",
+            "LatencyMax": "1649416",
+            "Latency": "219576 ~ 1649416",
+            "PipelineII": "",
+            "PipelineDepthMin": "54894",
+            "PipelineDepthMax": "412354",
+            "PipelineDepth": "54894 ~ 412354",
+            "Loops": [{
+                "Name": "VITIS_LOOP_119_6",
+                "TripCount": "8",
+                "LatencyMin": "54584",
+                "LatencyMax": "405944",
+                "Latency": "54584 ~ 405944",
+                "PipelineII": "",
+                "PipelineDepthMin": "6823",
+                "PipelineDepthMax": "50743",
+                "PipelineDepth": "6823 ~ 50743",
+                "Loops": [{
+                    "Name": "VITIS_LOOP_217_1",
+                    "TripCount": "16",
+                    "Latency": "1136",
+                    "PipelineII": "",
+                    "PipelineDepth": "71"
+                  }]
+              }]
+          },
+          {
+            "Name": "VITIS_LOOP_243_1",
+            "TripCount": "256",
+            "Latency": "172800",
+            "PipelineII": "",
+            "PipelineDepth": "675"
+          },
+          {
+            "Name": "VITIS_LOOP_243_1",
+            "TripCount": "10",
+            "Latency": "4090",
+            "PipelineII": "",
+            "PipelineDepth": "409"
+          }
+        ],
+        "Area": {
+          "BRAM_18K": "119",
+          "AVAIL_BRAM": "280",
+          "UTIL_BRAM": "42",
+          "DSP": "23",
+          "AVAIL_DSP": "220",
+          "UTIL_DSP": "10",
+          "FF": "13515",
+          "AVAIL_FF": "106400",
+          "UTIL_FF": "12",
+          "LUT": "21893",
+          "AVAIL_LUT": "53200",
+          "UTIL_LUT": "41",
+          "URAM": "0",
+          "AVAIL_URAM": "0",
+          "UTIL_URAM": "0"
+        }
+      }
+    }
+  },
+  "GenerateBdFiles": "0",
+  "GenData": {
+    "DataVersion": "0.2",
+    "Time": "2026-12-03 16:58:36 CST",
+    "ToolName": "vitis_hls",
+    "ToolVersion": "2022.2"
+  }
+}

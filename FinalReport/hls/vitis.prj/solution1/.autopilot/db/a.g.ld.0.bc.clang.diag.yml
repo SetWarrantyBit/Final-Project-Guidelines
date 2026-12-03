@@ -1,0 +1,1142 @@
+--- !Passed
+Pass:            inline
+Name:            AlwaysInline
+DebugLoc:        { File: utils.cpp, Line: 171, Column: 34 }
+Function:        _Z8conv_3x3PA10_A10_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEPA64_A3_A3_6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EEPA8_A8_S2_i
+Args:            
+  - String:          'Inlining function '''
+  - Callee:          'ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> to_act<ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<32, 16, (ap_q_mode)5, (ap_o_mode)3, 0>)'
+    DebugLoc:        { File: ./utils.hpp, Line: 31, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          'conv_3x3(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [10][10], ap_int<8> (*) [64][3][3], ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [8][8], int)'
+    DebugLoc:        { File: utils.cpp, Line: 111, Column: 0 }
+  - String:          ''''
+...
+--- !Passed
+Pass:            inline
+Name:            AlwaysInline
+DebugLoc:        { File: utils.cpp, Line: 171, Column: 47 }
+Function:        _Z8conv_3x3PA10_A10_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEPA64_A3_A3_6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EEPA8_A8_S2_i
+Args:            
+  - String:          'Inlining function '''
+  - Callee:          'hardswish(ap_fixed<32, 16, (ap_q_mode)5, (ap_o_mode)3, 0>)'
+    DebugLoc:        { File: utils.cpp, Line: 19, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          'conv_3x3(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [10][10], ap_int<8> (*) [64][3][3], ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [8][8], int)'
+    DebugLoc:        { File: utils.cpp, Line: 111, Column: 0 }
+  - String:          ''''
+...
+--- !Passed
+Pass:            inline
+Name:            AlwaysInline
+DebugLoc:        { File: utils.cpp, Line: 228, Column: 43 }
+Function:        _Z14store_gap_tilePA8_A8_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEPS_ILi8ELi3ELS0_0ELS1_0ELi0EEiii
+Args:            
+  - String:          'Inlining function '''
+  - Callee:          'ap_fixed<8, 3, (ap_q_mode)0, (ap_o_mode)0, 0> to_act<ap_fixed<8, 3, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<32, 16, (ap_q_mode)5, (ap_o_mode)3, 0>)'
+    DebugLoc:        { File: ./utils.hpp, Line: 31, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          'store_gap_tile(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [8][8], ap_fixed<8, 3, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int, int)'
+    DebugLoc:        { File: utils.cpp, Line: 216, Column: 0 }
+  - String:          ''''
+...
+--- !Passed
+Pass:            inline
+Name:            AlwaysInline
+DebugLoc:        { File: utils.cpp, Line: 258, Column: 22 }
+Function:        _Z8fc_layerI8ap_fixedILi8ELi3EL9ap_q_mode0EL9ap_o_mode0ELi0EES0_ILi8ELi4ELS1_0ELS2_0ELi0EEEvPT_PT0_P6ap_intILi8EEPS0_ILi32ELi1ELS1_5ELS2_3ELi0EEPS0_ILi24ELi6ELS1_0ELS2_0ELi0EEiib
+Args:            
+  - String:          'Inlining function '''
+  - Callee:          'ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> to_act<ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<32, 16, (ap_q_mode)5, (ap_o_mode)3, 0>)'
+    DebugLoc:        { File: ./utils.hpp, Line: 31, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          'void fc_layer<ap_fixed<8, 3, (ap_q_mode)0, (ap_o_mode)0, 0>, ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<8, 3, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int, bool)'
+    DebugLoc:        { File: utils.cpp, Line: 242, Column: 0 }
+  - String:          ''''
+...
+--- !Passed
+Pass:            inline
+Name:            AlwaysInline
+DebugLoc:        { File: utils.cpp, Line: 256, Column: 22 }
+Function:        _Z8fc_layerI8ap_fixedILi8ELi3EL9ap_q_mode0EL9ap_o_mode0ELi0EES0_ILi8ELi4ELS1_0ELS2_0ELi0EEEvPT_PT0_P6ap_intILi8EEPS0_ILi32ELi1ELS1_5ELS2_3ELi0EEPS0_ILi24ELi6ELS1_0ELS2_0ELi0EEiib
+Args:            
+  - String:          'Inlining function '''
+  - Callee:          'ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> to_act<ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<32, 16, (ap_q_mode)5, (ap_o_mode)3, 0>)'
+    DebugLoc:        { File: ./utils.hpp, Line: 31, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          'void fc_layer<ap_fixed<8, 3, (ap_q_mode)0, (ap_o_mode)0, 0>, ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<8, 3, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int, bool)'
+    DebugLoc:        { File: utils.cpp, Line: 242, Column: 0 }
+  - String:          ''''
+...
+--- !Passed
+Pass:            inline
+Name:            AlwaysInline
+DebugLoc:        { File: utils.cpp, Line: 256, Column: 36 }
+Function:        _Z8fc_layerI8ap_fixedILi8ELi3EL9ap_q_mode0EL9ap_o_mode0ELi0EES0_ILi8ELi4ELS1_0ELS2_0ELi0EEEvPT_PT0_P6ap_intILi8EEPS0_ILi32ELi1ELS1_5ELS2_3ELi0EEPS0_ILi24ELi6ELS1_0ELS2_0ELi0EEiib
+Args:            
+  - String:          'Inlining function '''
+  - Callee:          'hardswish(ap_fixed<32, 16, (ap_q_mode)5, (ap_o_mode)3, 0>)'
+    DebugLoc:        { File: utils.cpp, Line: 19, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          'void fc_layer<ap_fixed<8, 3, (ap_q_mode)0, (ap_o_mode)0, 0>, ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<8, 3, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int, bool)'
+    DebugLoc:        { File: utils.cpp, Line: 242, Column: 0 }
+  - String:          ''''
+...
+--- !Passed
+Pass:            inline
+Name:            AlwaysInline
+DebugLoc:        { File: utils.cpp, Line: 258, Column: 22 }
+Function:        _Z8fc_layerI8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EES0_ILi16ELi8ELS1_0ELS2_0ELi0EEEvPT_PT0_P6ap_intILi8EEPS0_ILi32ELi1ELS1_5ELS2_3ELi0EEPS0_ILi24ELi6ELS1_0ELS2_0ELi0EEiib
+Args:            
+  - String:          'Inlining function '''
+  - Callee:          'ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0> to_act<ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<32, 16, (ap_q_mode)5, (ap_o_mode)3, 0>)'
+    DebugLoc:        { File: ./utils.hpp, Line: 31, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          'void fc_layer<ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0>, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int, bool)'
+    DebugLoc:        { File: utils.cpp, Line: 242, Column: 0 }
+  - String:          ''''
+...
+--- !Passed
+Pass:            inline
+Name:            AlwaysInline
+DebugLoc:        { File: utils.cpp, Line: 256, Column: 22 }
+Function:        _Z8fc_layerI8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EES0_ILi16ELi8ELS1_0ELS2_0ELi0EEEvPT_PT0_P6ap_intILi8EEPS0_ILi32ELi1ELS1_5ELS2_3ELi0EEPS0_ILi24ELi6ELS1_0ELS2_0ELi0EEiib
+Args:            
+  - String:          'Inlining function '''
+  - Callee:          'ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0> to_act<ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<32, 16, (ap_q_mode)5, (ap_o_mode)3, 0>)'
+    DebugLoc:        { File: ./utils.hpp, Line: 31, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          'void fc_layer<ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0>, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int, bool)'
+    DebugLoc:        { File: utils.cpp, Line: 242, Column: 0 }
+  - String:          ''''
+...
+--- !Passed
+Pass:            inline
+Name:            AlwaysInline
+DebugLoc:        { File: utils.cpp, Line: 256, Column: 36 }
+Function:        _Z8fc_layerI8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EES0_ILi16ELi8ELS1_0ELS2_0ELi0EEEvPT_PT0_P6ap_intILi8EEPS0_ILi32ELi1ELS1_5ELS2_3ELi0EEPS0_ILi24ELi6ELS1_0ELS2_0ELi0EEiib
+Args:            
+  - String:          'Inlining function '''
+  - Callee:          'hardswish(ap_fixed<32, 16, (ap_q_mode)5, (ap_o_mode)3, 0>)'
+    DebugLoc:        { File: utils.cpp, Line: 19, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          'void fc_layer<ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0>, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int, bool)'
+    DebugLoc:        { File: utils.cpp, Line: 242, Column: 0 }
+  - String:          ''''
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: utils.cpp, Line: 149, Column: 43 }
+Function:        _Z8conv_3x3PA10_A10_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEPA64_A3_A3_6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EEPA8_A8_S2_i
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_149_7
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: utils.cpp, Line: 124, Column: 20 }
+Function:        _Z8conv_3x3PA10_A10_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEPA64_A3_A3_6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EEPA8_A8_S2_i
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_124_2
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: utils.cpp, Line: 111, Column: 0 }
+Function:        _Z8conv_3x3PA10_A10_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEPA64_A3_A3_6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EEPA8_A8_S2_i
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_149_7
+  - String:          ''' ('
+  - LoopLoc:         'utils.cpp:149:43'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          conv_3x3
+  - String:          ''' completely with a factor of '
+  - Factor:          '16'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: utils.cpp, Line: 111, Column: 0 }
+Function:        _Z8conv_3x3PA10_A10_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEPA64_A3_A3_6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EEPA8_A8_S2_i
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_124_2
+  - String:          ''' ('
+  - LoopLoc:         'utils.cpp:124:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          conv_3x3
+  - String:          ''' completely with a factor of '
+  - Factor:          '16'
+...
+--- !Passed
+Pass:            reflow-inliner
+Name:            AutoInline
+DebugLoc:        { File: vgg_tiny.cpp, Line: 35, Column: 0 }
+Function:        _Z8vgg_tinyPA32_A32_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEP6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EES8_SA_SC_S8_SA_SC_S8_SA_SC_S8_SA_SC_PS_ILi16ELi8ELS0_0ELS1_0ELi0EE
+Args:            
+  - String:          'Inlining function '''
+  - Callee:          'load_image_from_DRAM(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32], ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32])'
+    DebugLoc:        { File: utils.cpp, Line: 32, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          'vgg_tiny(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32], ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*)'
+    DebugLoc:        { File: vgg_tiny.cpp, Line: 35, Column: 0 }
+  - String:          ''''
+...
+--- !Passed
+Pass:            reflow-inliner
+Name:            AutoInline
+DebugLoc:        { File: vgg_tiny.cpp, Line: 35, Column: 0 }
+Function:        _Z8vgg_tinyPA32_A32_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEP6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EES8_SA_SC_S8_SA_SC_S8_SA_SC_S8_SA_SC_PS_ILi16ELi8ELS0_0ELS1_0ELi0EE
+Args:            
+  - String:          'Inlining function '''
+  - Callee:          'store_gap_tile(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [8][8], ap_fixed<8, 3, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int, int)'
+    DebugLoc:        { File: utils.cpp, Line: 216, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          'vgg_tiny(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32], ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*)'
+    DebugLoc:        { File: vgg_tiny.cpp, Line: 35, Column: 0 }
+  - String:          ''''
+...
+--- !Passed
+Pass:            reflow-inliner
+Name:            AutoInline
+DebugLoc:        { File: vgg_tiny.cpp, Line: 35, Column: 0 }
+Function:        _Z8vgg_tinyPA32_A32_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEP6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EES8_SA_SC_S8_SA_SC_S8_SA_SC_S8_SA_SC_PS_ILi16ELi8ELS0_0ELS1_0ELi0EE
+Args:            
+  - String:          'Inlining function '''
+  - Callee:          'void fc_layer<ap_fixed<8, 3, (ap_q_mode)0, (ap_o_mode)0, 0>, ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<8, 3, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int, bool)'
+    DebugLoc:        { File: utils.cpp, Line: 242, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          'vgg_tiny(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32], ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*)'
+    DebugLoc:        { File: vgg_tiny.cpp, Line: 35, Column: 0 }
+  - String:          ''''
+...
+--- !Passed
+Pass:            reflow-inliner
+Name:            AutoInline
+DebugLoc:        { File: vgg_tiny.cpp, Line: 35, Column: 0 }
+Function:        _Z8vgg_tinyPA32_A32_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEP6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EES8_SA_SC_S8_SA_SC_S8_SA_SC_S8_SA_SC_PS_ILi16ELi8ELS0_0ELS1_0ELi0EE
+Args:            
+  - String:          'Inlining function '''
+  - Callee:          'void fc_layer<ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0>, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0> >(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int, bool)'
+    DebugLoc:        { File: utils.cpp, Line: 242, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          'vgg_tiny(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32], ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*)'
+    DebugLoc:        { File: vgg_tiny.cpp, Line: 35, Column: 0 }
+  - String:          ''''
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: utils.cpp, Line: 114, Column: 8 }
+Function:        _Z8conv_3x3PA10_A10_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEPA64_A3_A3_6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EEPA8_A8_S2_i
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          acc
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: vgg_tiny.cpp, Line: 64, Column: 10 }
+Function:        _Z8vgg_tinyPA32_A32_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEP6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EES8_SA_SC_S8_SA_SC_S8_SA_SC_S8_SA_SC_PS_ILi16ELi8ELS0_0ELS1_0ELi0EE
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          conv_wt_buf
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: vgg_tiny.cpp, Line: 66, Column: 10 }
+Function:        _Z8vgg_tinyPA32_A32_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEP6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EES8_SA_SC_S8_SA_SC_S8_SA_SC_S8_SA_SC_PS_ILi16ELi8ELS0_0ELS1_0ELi0EE
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          conv_bias_buf
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: vgg_tiny.cpp, Line: 67, Column: 10 }
+Function:        _Z8vgg_tinyPA32_A32_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEP6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EES8_SA_SC_S8_SA_SC_S8_SA_SC_S8_SA_SC_PS_ILi16ELi8ELS0_0ELS1_0ELi0EE
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          conv_out_buf
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-aggr
+Name:            AggrSucc
+DebugLoc:        { File: vgg_tiny.cpp, Line: 35, Column: 0 }
+Function:        _Z8vgg_tinyPA32_A32_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEP6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EES8_SA_SC_S8_SA_SC_S8_SA_SC_S8_SA_SC_PS_ILi16ELi8ELS0_0ELS1_0ELi0EE
+Args:            
+  - String:          'Aggregating '
+  - HwTyName:        maxi
+  - String:          ' variable '''
+  - Name:            input_fm
+  - String:          ''' with '
+  - AggregateTypeName: 'compact=none'
+  - String:          ' mode in '
+  - Bitwidth:        '8'
+  - String:          '-bits'
+...
+--- !Passed
+Pass:            reflow-burst-inference
+Name:            BurstInferred
+DebugLoc:        { File: utils.cpp, Line: 33, Column: 22 }
+Function:        _Z8vgg_tinyPA32_A32_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEP6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EES8_SA_SC_S8_SA_SC_S8_SA_SC_S8_SA_SC_PS_ILi16ELi8ELS0_0ELS1_0ELi0EE
+Args:            
+  - String:          'Sequential '
+  - Direction:       read
+  - String:          ' of length '
+  - Length:          '3072'
+  - String:          ' has been inferred'
+  - String:          ' _XLX_SEP_ OldID='
+  - String:          for.inc.i.load.6
+  - String:          ', '
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        input_fm1seq
+  - String:          ' '
+  - ArrayName:       input_fm
+  - String:          ' '
+  - BundleName:      fm
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_33_1
+  - String:          ' '
+  - LoopLoc:         'utils.cpp:33:22'
+  - String:          ' '
+  - Function:        'vgg_tiny(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32], ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*)'
+    DebugLoc:        { File: vgg_tiny.cpp, Line: 35, Column: 0 }
+  - String:          ' '
+...
+--- !Passed
+Pass:            reflow-burst-inference
+Name:            BurstInferred
+DebugLoc:        { File: utils.cpp, Line: 243, Column: 23 }
+Function:        _Z8vgg_tinyPA32_A32_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEP6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EES8_SA_SC_S8_SA_SC_S8_SA_SC_S8_SA_SC_PS_ILi16ELi8ELS0_0ELS1_0ELi0EE
+Args:            
+  - String:          'Sequential '
+  - Direction:       read
+  - String:          ' of length '
+  - Length:          '131072'
+  - String:          ' has been inferred'
+  - String:          ' _XLX_SEP_ OldID='
+  - String:          for.body4.i.load.10
+  - String:          ', '
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        fc1_weightsseq
+  - String:          ' '
+  - ArrayName:       fc1_weights
+  - String:          ' '
+  - BundleName:      wt
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_243_1
+  - String:          ' '
+  - LoopLoc:         'utils.cpp:243:23'
+  - String:          ' '
+  - Function:        'vgg_tiny(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32], ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*)'
+    DebugLoc:        { File: vgg_tiny.cpp, Line: 35, Column: 0 }
+  - String:          ' '
+...
+--- !Passed
+Pass:            reflow-burst-inference
+Name:            BurstInferred
+DebugLoc:        { File: utils.cpp, Line: 243, Column: 23 }
+Function:        _Z8vgg_tinyPA32_A32_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEP6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EES8_SA_SC_S8_SA_SC_S8_SA_SC_S8_SA_SC_PS_ILi16ELi8ELS0_0ELS1_0ELi0EE
+Args:            
+  - String:          'Sequential '
+  - Direction:       read
+  - String:          ' of length '
+  - Length:          '256'
+  - String:          ' has been inferred'
+  - String:          ' _XLX_SEP_ OldID='
+  - String:          for.end.i.load.9
+  - String:          ', '
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        fc1_scalesseq
+  - String:          ' '
+  - ArrayName:       fc1_scales
+  - String:          ' '
+  - BundleName:      wt
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_243_1
+  - String:          ' '
+  - LoopLoc:         'utils.cpp:243:23'
+  - String:          ' '
+  - Function:        'vgg_tiny(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32], ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*)'
+    DebugLoc:        { File: vgg_tiny.cpp, Line: 35, Column: 0 }
+  - String:          ' '
+...
+--- !Passed
+Pass:            reflow-burst-inference
+Name:            BurstInferred
+DebugLoc:        { File: utils.cpp, Line: 243, Column: 23 }
+Function:        _Z8vgg_tinyPA32_A32_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEP6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EES8_SA_SC_S8_SA_SC_S8_SA_SC_S8_SA_SC_PS_ILi16ELi8ELS0_0ELS1_0ELi0EE
+Args:            
+  - String:          'Sequential '
+  - Direction:       read
+  - String:          ' of length '
+  - Length:          '256'
+  - String:          ' has been inferred'
+  - String:          ' _XLX_SEP_ OldID='
+  - String:          for.end.i.load.38
+  - String:          ', '
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        fc1_biasesseq
+  - String:          ' '
+  - ArrayName:       fc1_biases
+  - String:          ' '
+  - BundleName:      wt
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_243_1
+  - String:          ' '
+  - LoopLoc:         'utils.cpp:243:23'
+  - String:          ' '
+  - Function:        'vgg_tiny(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32], ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*)'
+    DebugLoc:        { File: vgg_tiny.cpp, Line: 35, Column: 0 }
+  - String:          ' '
+...
+--- !Passed
+Pass:            reflow-burst-inference
+Name:            BurstInferred
+DebugLoc:        { File: utils.cpp, Line: 243, Column: 23 }
+Function:        _Z8vgg_tinyPA32_A32_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEP6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EES8_SA_SC_S8_SA_SC_S8_SA_SC_S8_SA_SC_PS_ILi16ELi8ELS0_0ELS1_0ELi0EE
+Args:            
+  - String:          'Sequential '
+  - Direction:       read
+  - String:          ' of length '
+  - Length:          '2560'
+  - String:          ' has been inferred'
+  - String:          ' _XLX_SEP_ OldID='
+  - String:          for.body4.i54.load.10
+  - String:          ', '
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        fc2_weightsseq
+  - String:          ' '
+  - ArrayName:       fc2_weights
+  - String:          ' '
+  - BundleName:      wt
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_243_1
+  - String:          ' '
+  - LoopLoc:         'utils.cpp:243:23'
+  - String:          ' '
+  - Function:        'vgg_tiny(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32], ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*)'
+    DebugLoc:        { File: vgg_tiny.cpp, Line: 35, Column: 0 }
+  - String:          ' '
+...
+--- !Passed
+Pass:            reflow-burst-inference
+Name:            BurstInferred
+DebugLoc:        { File: utils.cpp, Line: 243, Column: 23 }
+Function:        _Z8vgg_tinyPA32_A32_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEP6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EES8_SA_SC_S8_SA_SC_S8_SA_SC_S8_SA_SC_PS_ILi16ELi8ELS0_0ELS1_0ELi0EE
+Args:            
+  - String:          'Sequential '
+  - Direction:       read
+  - String:          ' of length '
+  - Length:          '10'
+  - String:          ' has been inferred'
+  - String:          ' _XLX_SEP_ OldID='
+  - String:          for.end.i78.load.9
+  - String:          ', '
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        fc2_scalesseq
+  - String:          ' '
+  - ArrayName:       fc2_scales
+  - String:          ' '
+  - BundleName:      wt
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_243_1
+  - String:          ' '
+  - LoopLoc:         'utils.cpp:243:23'
+  - String:          ' '
+  - Function:        'vgg_tiny(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32], ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*)'
+    DebugLoc:        { File: vgg_tiny.cpp, Line: 35, Column: 0 }
+  - String:          ' '
+...
+--- !Passed
+Pass:            reflow-burst-inference
+Name:            BurstInferred
+DebugLoc:        { File: utils.cpp, Line: 243, Column: 23 }
+Function:        _Z8vgg_tinyPA32_A32_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEP6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EES8_SA_SC_S8_SA_SC_S8_SA_SC_S8_SA_SC_PS_ILi16ELi8ELS0_0ELS1_0ELi0EE
+Args:            
+  - String:          'Sequential '
+  - Direction:       read
+  - String:          ' of length '
+  - Length:          '10'
+  - String:          ' has been inferred'
+  - String:          ' _XLX_SEP_ OldID='
+  - String:          for.end.i78.load.38
+  - String:          ', '
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        fc2_biasesseq
+  - String:          ' '
+  - ArrayName:       fc2_biases
+  - String:          ' '
+  - BundleName:      wt
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_243_1
+  - String:          ' '
+  - LoopLoc:         'utils.cpp:243:23'
+  - String:          ' '
+  - Function:        'vgg_tiny(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32], ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*)'
+    DebugLoc:        { File: vgg_tiny.cpp, Line: 35, Column: 0 }
+  - String:          ' '
+...
+--- !Passed
+Pass:            reflow-burst-inference
+Name:            BurstInferred
+DebugLoc:        { File: vgg_tiny.cpp, Line: 134, Column: 23 }
+Function:        _Z8vgg_tinyPA32_A32_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEP6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EES8_SA_SC_S8_SA_SC_S8_SA_SC_S8_SA_SC_PS_ILi16ELi8ELS0_0ELS1_0ELi0EE
+Args:            
+  - String:          'Sequential '
+  - Direction:       write
+  - String:          ' of length '
+  - Length:          '10'
+  - String:          ' has been inferred'
+  - String:          ' _XLX_SEP_ OldID='
+  - String:          for.inc236.store.6
+  - String:          ', '
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        output_logitsseq
+  - String:          ' '
+  - ArrayName:       output_logits
+  - String:          ' '
+  - BundleName:      fm
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_134_7
+  - String:          ' '
+  - LoopLoc:         'vgg_tiny.cpp:134:23'
+  - String:          ' '
+  - Function:        'vgg_tiny(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32], ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*)'
+    DebugLoc:        { File: vgg_tiny.cpp, Line: 35, Column: 0 }
+  - String:          ' '
+...
+--- !Passed
+Pass:            reflow-burst-inference
+Name:            BurstInferred
+DebugLoc:        { File: utils.cpp, Line: 84, Column: 22 }
+Function:        _Z27load_layer_params_from_DRAMP6ap_intILi8EEP8ap_fixedILi32ELi1EL9ap_q_mode5EL9ap_o_mode3ELi0EEPS2_ILi24ELi6ELS3_0ELS4_0ELi0EEPA64_A3_A3_S0_S6_S8_ii
+Args:            
+  - String:          'Sequential '
+  - Direction:       read
+  - String:          ' of '
+  - Length:          variable
+  - String:          ' length'
+  - String:          ' has been inferred'
+  - String:          ' _XLX_SEP_ OldID='
+  - String:          for.inc.load.38
+  - String:          ', '
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        scevgepseq
+  - String:          ' '
+  - ArrayName:       weights
+  - String:          ' '
+  - BundleName:      wt,wt,wt
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_84_1
+  - String:          ' '
+  - LoopLoc:         'utils.cpp:84:22'
+  - String:          ' '
+  - Function:        'load_layer_params_from_DRAM(ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8> (*) [64][3][3], ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int)'
+    DebugLoc:        { File: utils.cpp, Line: 83, Column: 0 }
+  - String:          ' '
+...
+--- !Passed
+Pass:            reflow-burst-inference
+Name:            BurstInferred
+DebugLoc:        { File: utils.cpp, Line: 84, Column: 22 }
+Function:        _Z27load_layer_params_from_DRAMP6ap_intILi8EEP8ap_fixedILi32ELi1EL9ap_q_mode5EL9ap_o_mode3ELi0EEPS2_ILi24ELi6ELS3_0ELS4_0ELi0EEPA64_A3_A3_S0_S6_S8_ii
+Args:            
+  - String:          'Sequential '
+  - Direction:       read
+  - String:          ' of length '
+  - Length:          '16'
+  - String:          ' has been inferred'
+  - String:          ' _XLX_SEP_ OldID='
+  - String:          for.inc41.load.3
+  - String:          ', '
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        scevgep1seq
+  - String:          ' '
+  - ArrayName:       scales
+  - String:          ' '
+  - BundleName:      wt,wt,wt
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_84_1
+  - String:          ' '
+  - LoopLoc:         'utils.cpp:84:22'
+  - String:          ' '
+  - Function:        'load_layer_params_from_DRAM(ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8> (*) [64][3][3], ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int)'
+    DebugLoc:        { File: utils.cpp, Line: 83, Column: 0 }
+  - String:          ' '
+...
+--- !Passed
+Pass:            reflow-burst-inference
+Name:            BurstInferred
+DebugLoc:        { File: utils.cpp, Line: 84, Column: 22 }
+Function:        _Z27load_layer_params_from_DRAMP6ap_intILi8EEP8ap_fixedILi32ELi1EL9ap_q_mode5EL9ap_o_mode3ELi0EEPS2_ILi24ELi6ELS3_0ELS4_0ELi0EEPA64_A3_A3_S0_S6_S8_ii
+Args:            
+  - String:          'Sequential '
+  - Direction:       read
+  - String:          ' of length '
+  - Length:          '16'
+  - String:          ' has been inferred'
+  - String:          ' _XLX_SEP_ OldID='
+  - String:          for.inc41.load.7
+  - String:          ', '
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        scevgep2seq
+  - String:          ' '
+  - ArrayName:       biases
+  - String:          ' '
+  - BundleName:      wt,wt,wt
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_84_1
+  - String:          ' '
+  - LoopLoc:         'utils.cpp:84:22'
+  - String:          ' '
+  - Function:        'load_layer_params_from_DRAM(ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8> (*) [64][3][3], ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int)'
+    DebugLoc:        { File: utils.cpp, Line: 83, Column: 0 }
+  - String:          ' '
+...
+--- !Missed
+Pass:            reflow-burst-widen
+Name:            GreaterOrEqualThreshold
+DebugLoc:        { File: vgg_tiny.cpp, Line: 134, Column: 23 }
+Function:        _Z8vgg_tinyPA32_A32_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEP6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EES8_SA_SC_S8_SA_SC_S8_SA_SC_S8_SA_SC_PS_ILi16ELi8ELS0_0ELS1_0ELi0EE
+Args:            
+  - String:          'Could not widen since type '
+  - Type:            i16
+  - String:          ' size is greater than or equal to the max_widen_bitwidth threshold of '
+  - Threshold:       '0'
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        output_logitsseq
+  - String:          ' '
+  - ArrayName:       output_logits
+  - String:          ' '
+  - BundleName:      fm
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_134_7
+  - String:          ' '
+  - LoopLoc:         'vgg_tiny.cpp:134:23'
+  - String:          ' '
+  - Function:        'vgg_tiny(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32], ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*)'
+    DebugLoc:        { File: vgg_tiny.cpp, Line: 35, Column: 0 }
+  - String:          ' '
+...
+--- !Missed
+Pass:            reflow-burst-widen
+Name:            GreaterOrEqualThreshold
+DebugLoc:        { File: utils.cpp, Line: 243, Column: 23 }
+Function:        _Z8vgg_tinyPA32_A32_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEP6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EES8_SA_SC_S8_SA_SC_S8_SA_SC_S8_SA_SC_PS_ILi16ELi8ELS0_0ELS1_0ELi0EE
+Args:            
+  - String:          'Could not widen since type '
+  - Type:            i32
+  - String:          ' size is greater than or equal to the max_widen_bitwidth threshold of '
+  - Threshold:       '0'
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        fc2_scalesseq
+  - String:          ' '
+  - ArrayName:       fc2_scales
+  - String:          ' '
+  - BundleName:      wt
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_243_1
+  - String:          ' '
+  - LoopLoc:         'utils.cpp:243:23'
+  - String:          ' '
+  - Function:        'vgg_tiny(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32], ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*)'
+    DebugLoc:        { File: vgg_tiny.cpp, Line: 35, Column: 0 }
+  - String:          ' '
+...
+--- !Missed
+Pass:            reflow-burst-widen
+Name:            TypeAllocSizePaddingMemoryAccess
+DebugLoc:        { File: utils.cpp, Line: 243, Column: 23 }
+Function:        _Z8vgg_tinyPA32_A32_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEP6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EES8_SA_SC_S8_SA_SC_S8_SA_SC_S8_SA_SC_PS_ILi16ELi8ELS0_0ELS1_0ELi0EE
+Args:            
+  - Type:            i24
+  - String:          ' allocated space contains padding. This is unsupported'
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        fc2_biasesseq
+  - String:          ' '
+  - ArrayName:       fc2_biases
+  - String:          ' '
+  - BundleName:      wt
+  - String:          ' '
+  - Function:        'vgg_tiny(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32], ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*)'
+    DebugLoc:        { File: vgg_tiny.cpp, Line: 35, Column: 0 }
+  - String:          ' '
+...
+--- !Missed
+Pass:            reflow-burst-widen
+Name:            GreaterOrEqualThreshold
+DebugLoc:        { File: utils.cpp, Line: 243, Column: 23 }
+Function:        _Z8vgg_tinyPA32_A32_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEP6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EES8_SA_SC_S8_SA_SC_S8_SA_SC_S8_SA_SC_PS_ILi16ELi8ELS0_0ELS1_0ELi0EE
+Args:            
+  - String:          'Could not widen since type '
+  - Type:            i8
+  - String:          ' size is greater than or equal to the max_widen_bitwidth threshold of '
+  - Threshold:       '0'
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        fc2_weightsseq
+  - String:          ' '
+  - ArrayName:       fc2_weights
+  - String:          ' '
+  - BundleName:      wt
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_248_2
+  - String:          ' '
+  - LoopLoc:         'utils.cpp:248:27'
+  - String:          ' '
+  - Function:        'vgg_tiny(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32], ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*)'
+    DebugLoc:        { File: vgg_tiny.cpp, Line: 35, Column: 0 }
+  - String:          ' '
+...
+--- !Missed
+Pass:            reflow-burst-widen
+Name:            GreaterOrEqualThreshold
+DebugLoc:        { File: utils.cpp, Line: 243, Column: 23 }
+Function:        _Z8vgg_tinyPA32_A32_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEP6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EES8_SA_SC_S8_SA_SC_S8_SA_SC_S8_SA_SC_PS_ILi16ELi8ELS0_0ELS1_0ELi0EE
+Args:            
+  - String:          'Could not widen since type '
+  - Type:            i32
+  - String:          ' size is greater than or equal to the max_widen_bitwidth threshold of '
+  - Threshold:       '0'
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        fc1_scalesseq
+  - String:          ' '
+  - ArrayName:       fc1_scales
+  - String:          ' '
+  - BundleName:      wt
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_243_1
+  - String:          ' '
+  - LoopLoc:         'utils.cpp:243:23'
+  - String:          ' '
+  - Function:        'vgg_tiny(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32], ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*)'
+    DebugLoc:        { File: vgg_tiny.cpp, Line: 35, Column: 0 }
+  - String:          ' '
+...
+--- !Missed
+Pass:            reflow-burst-widen
+Name:            TypeAllocSizePaddingMemoryAccess
+DebugLoc:        { File: utils.cpp, Line: 243, Column: 23 }
+Function:        _Z8vgg_tinyPA32_A32_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEP6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EES8_SA_SC_S8_SA_SC_S8_SA_SC_S8_SA_SC_PS_ILi16ELi8ELS0_0ELS1_0ELi0EE
+Args:            
+  - Type:            i24
+  - String:          ' allocated space contains padding. This is unsupported'
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        fc1_biasesseq
+  - String:          ' '
+  - ArrayName:       fc1_biases
+  - String:          ' '
+  - BundleName:      wt
+  - String:          ' '
+  - Function:        'vgg_tiny(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32], ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*)'
+    DebugLoc:        { File: vgg_tiny.cpp, Line: 35, Column: 0 }
+  - String:          ' '
+...
+--- !Missed
+Pass:            reflow-burst-widen
+Name:            GreaterOrEqualThreshold
+DebugLoc:        { File: utils.cpp, Line: 243, Column: 23 }
+Function:        _Z8vgg_tinyPA32_A32_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEP6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EES8_SA_SC_S8_SA_SC_S8_SA_SC_S8_SA_SC_PS_ILi16ELi8ELS0_0ELS1_0ELi0EE
+Args:            
+  - String:          'Could not widen since type '
+  - Type:            i8
+  - String:          ' size is greater than or equal to the max_widen_bitwidth threshold of '
+  - Threshold:       '0'
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        fc1_weightsseq
+  - String:          ' '
+  - ArrayName:       fc1_weights
+  - String:          ' '
+  - BundleName:      wt
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_248_2
+  - String:          ' '
+  - LoopLoc:         'utils.cpp:248:27'
+  - String:          ' '
+  - Function:        'vgg_tiny(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32], ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*)'
+    DebugLoc:        { File: vgg_tiny.cpp, Line: 35, Column: 0 }
+  - String:          ' '
+...
+--- !Missed
+Pass:            reflow-burst-widen
+Name:            GreaterOrEqualThreshold
+DebugLoc:        { File: utils.cpp, Line: 33, Column: 22 }
+Function:        _Z8vgg_tinyPA32_A32_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEP6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EES8_SA_SC_S8_SA_SC_S8_SA_SC_S8_SA_SC_PS_ILi16ELi8ELS0_0ELS1_0ELi0EE
+Args:            
+  - String:          'Could not widen since type '
+  - Type:            i8
+  - String:          ' size is greater than or equal to the max_widen_bitwidth threshold of '
+  - Threshold:       '0'
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        input_fm1seq
+  - String:          ' '
+  - ArrayName:       input_fm
+  - String:          ' '
+  - BundleName:      fm
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_35_3
+  - String:          ' '
+  - LoopLoc:         'utils.cpp:35:30'
+  - String:          ' '
+  - Function:        'vgg_tiny(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32], ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*)'
+    DebugLoc:        { File: vgg_tiny.cpp, Line: 35, Column: 0 }
+  - String:          ' '
+...
+--- !Missed
+Pass:            reflow-burst-widen
+Name:            GreaterOrEqualThreshold
+DebugLoc:        { File: utils.cpp, Line: 84, Column: 22 }
+Function:        _Z27load_layer_params_from_DRAMP6ap_intILi8EEP8ap_fixedILi32ELi1EL9ap_q_mode5EL9ap_o_mode3ELi0EEPS2_ILi24ELi6ELS3_0ELS4_0ELi0EEPA64_A3_A3_S0_S6_S8_ii
+Args:            
+  - String:          'Could not widen since type '
+  - Type:            i32
+  - String:          ' size is greater than or equal to the max_widen_bitwidth threshold of '
+  - Threshold:       '0'
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        scevgep1seq
+  - String:          ' '
+  - ArrayName:       scales
+  - String:          ' '
+  - BundleName:      wt,wt,wt
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_84_1
+  - String:          ' '
+  - LoopLoc:         'utils.cpp:84:22'
+  - String:          ' '
+  - Function:        'load_layer_params_from_DRAM(ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8> (*) [64][3][3], ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int)'
+    DebugLoc:        { File: utils.cpp, Line: 83, Column: 0 }
+  - String:          ' '
+...
+--- !Missed
+Pass:            reflow-burst-widen
+Name:            TypeAllocSizePaddingMemoryAccess
+DebugLoc:        { File: utils.cpp, Line: 84, Column: 22 }
+Function:        _Z27load_layer_params_from_DRAMP6ap_intILi8EEP8ap_fixedILi32ELi1EL9ap_q_mode5EL9ap_o_mode3ELi0EEPS2_ILi24ELi6ELS3_0ELS4_0ELi0EEPA64_A3_A3_S0_S6_S8_ii
+Args:            
+  - Type:            i24
+  - String:          ' allocated space contains padding. This is unsupported'
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        scevgep2seq
+  - String:          ' '
+  - ArrayName:       biases
+  - String:          ' '
+  - BundleName:      wt,wt,wt
+  - String:          ' '
+  - Function:        'load_layer_params_from_DRAM(ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8> (*) [64][3][3], ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int)'
+    DebugLoc:        { File: utils.cpp, Line: 83, Column: 0 }
+  - String:          ' '
+...
+--- !Missed
+Pass:            reflow-burst-widen
+Name:            GreaterOrEqualThreshold
+DebugLoc:        { File: utils.cpp, Line: 84, Column: 22 }
+Function:        _Z27load_layer_params_from_DRAMP6ap_intILi8EEP8ap_fixedILi32ELi1EL9ap_q_mode5EL9ap_o_mode3ELi0EEPS2_ILi24ELi6ELS3_0ELS4_0ELi0EEPA64_A3_A3_S0_S6_S8_ii
+Args:            
+  - String:          'Could not widen since type '
+  - Type:            i8
+  - String:          ' size is greater than or equal to the max_widen_bitwidth threshold of '
+  - Threshold:       '0'
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        scevgepseq
+  - String:          ' '
+  - ArrayName:       weights
+  - String:          ' '
+  - BundleName:      wt,wt,wt
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_92_4
+  - String:          ' '
+  - LoopLoc:         'utils.cpp:92:34'
+  - String:          ' '
+  - Function:        'load_layer_params_from_DRAM(ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8> (*) [64][3][3], ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int)'
+    DebugLoc:        { File: utils.cpp, Line: 83, Column: 0 }
+  - String:          ' '
+...
+--- !Missed
+Pass:            reflow-supported-subset
+Name:            MismatchPortAndBurstAccessWidth
+DebugLoc:        { File: utils.cpp, Line: 33, Column: 22 }
+Function:        _Z8vgg_tinyPA32_A32_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEP6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EES8_SA_SC_S8_SA_SC_S8_SA_SC_S8_SA_SC_PS_ILi16ELi8ELS0_0ELS1_0ELi0EE
+Args:            
+  - String:          Inferred burst reverted due to burst accesses data width is different from m_axi port width
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        input_fm1seq
+  - String:          ' '
+  - ArrayName:       ''
+  - String:          ' '
+  - BundleName:      input_fm
+  - String:          ' '
+  - Function:        'vgg_tiny(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32], ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*)'
+    DebugLoc:        { File: vgg_tiny.cpp, Line: 35, Column: 0 }
+  - String:          ' '
+...
+--- !Missed
+Pass:            reflow-supported-subset
+Name:            MismatchPortAndBurstAccessWidth
+DebugLoc:        { File: utils.cpp, Line: 243, Column: 23 }
+Function:        _Z8vgg_tinyPA32_A32_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEP6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EES8_SA_SC_S8_SA_SC_S8_SA_SC_S8_SA_SC_PS_ILi16ELi8ELS0_0ELS1_0ELi0EE
+Args:            
+  - String:          Inferred burst reverted due to burst accesses data width is different from m_axi port width
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        fc1_weightsseq
+  - String:          ' '
+  - ArrayName:       ''
+  - String:          ' '
+  - BundleName:      fc1_weights
+  - String:          ' '
+  - Function:        'vgg_tiny(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32], ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*)'
+    DebugLoc:        { File: vgg_tiny.cpp, Line: 35, Column: 0 }
+  - String:          ' '
+...
+--- !Missed
+Pass:            reflow-supported-subset
+Name:            MismatchPortAndBurstAccessWidth
+DebugLoc:        { File: utils.cpp, Line: 243, Column: 23 }
+Function:        _Z8vgg_tinyPA32_A32_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEP6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EES8_SA_SC_S8_SA_SC_S8_SA_SC_S8_SA_SC_PS_ILi16ELi8ELS0_0ELS1_0ELi0EE
+Args:            
+  - String:          Inferred burst reverted due to burst accesses data width is different from m_axi port width
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        fc2_weightsseq
+  - String:          ' '
+  - ArrayName:       ''
+  - String:          ' '
+  - BundleName:      fc2_weights
+  - String:          ' '
+  - Function:        'vgg_tiny(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32], ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*)'
+    DebugLoc:        { File: vgg_tiny.cpp, Line: 35, Column: 0 }
+  - String:          ' '
+...
+--- !Missed
+Pass:            reflow-supported-subset
+Name:            MismatchPortAndBurstAccessWidth
+DebugLoc:        { File: utils.cpp, Line: 84, Column: 22 }
+Function:        _Z27load_layer_params_from_DRAMP6ap_intILi8EEP8ap_fixedILi32ELi1EL9ap_q_mode5EL9ap_o_mode3ELi0EEPS2_ILi24ELi6ELS3_0ELS4_0ELi0EEPA64_A3_A3_S0_S6_S8_ii
+Args:            
+  - String:          Inferred burst reverted due to burst accesses data width is different from m_axi port width
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        scevgepseq
+  - String:          ' '
+  - ArrayName:       ''
+  - String:          ' '
+  - BundleName:      weights
+  - String:          ' '
+  - Function:        'load_layer_params_from_DRAM(ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8> (*) [64][3][3], ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int)'
+    DebugLoc:        { File: utils.cpp, Line: 83, Column: 0 }
+  - String:          ' '
+...
+--- !Missed
+Pass:            reflow-burst-inference
+Name:            BurstConflict
+DebugLoc:        { File: utils.cpp, Line: 84, Column: 22 }
+Function:        _Z27load_layer_params_from_DRAMP6ap_intILi8EEP8ap_fixedILi32ELi1EL9ap_q_mode5EL9ap_o_mode3ELi0EEPS2_ILi24ELi6ELS3_0ELS4_0ELi0EEPA64_A3_A3_S0_S6_S8_ii.1
+Args:            
+  - String:          'Could not burst due to multiple potential '
+  - Direction:       reads
+  - String:          ' to the same bundle in the same region.'
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        seq
+  - String:          ' '
+  - ArrayName:       ''
+  - String:          ' '
+  - BundleName:      wt
+  - String:          ' '
+  - Function:        'load_layer_params_from_DRAM(ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8> (*) [64][3][3], ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int) (.1)'
+    DebugLoc:        { File: utils.cpp, Line: 83, Column: 0 }
+  - String:          ' '
+...
+--- !Missed
+Pass:            reflow-burst-inference
+Name:            BurstConflict
+DebugLoc:        { File: utils.cpp, Line: 84, Column: 22 }
+Function:        _Z27load_layer_params_from_DRAMP6ap_intILi8EEP8ap_fixedILi32ELi1EL9ap_q_mode5EL9ap_o_mode3ELi0EEPS2_ILi24ELi6ELS3_0ELS4_0ELi0EEPA64_A3_A3_S0_S6_S8_ii.1
+Args:            
+  - String:          'Could not burst due to multiple potential '
+  - Direction:       reads
+  - String:          ' to the same bundle in the same region.'
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        seq1
+  - String:          ' '
+  - ArrayName:       ''
+  - String:          ' '
+  - BundleName:      wt
+  - String:          ' '
+  - Function:        'load_layer_params_from_DRAM(ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8> (*) [64][3][3], ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, int, int) (.1)'
+    DebugLoc:        { File: utils.cpp, Line: 83, Column: 0 }
+  - String:          ' '
+...
+--- !Missed
+Pass:            reflow-burst-inference
+Name:            BurstConflict
+DebugLoc:        { File: utils.cpp, Line: 243, Column: 23 }
+Function:        _Z8vgg_tinyPA32_A32_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEP6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EES8_SA_SC_S8_SA_SC_S8_SA_SC_S8_SA_SC_PS_ILi16ELi8ELS0_0ELS1_0ELi0EE
+Args:            
+  - String:          'Could not burst due to multiple potential '
+  - Direction:       reads
+  - String:          ' to the same bundle in the same region.'
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        seq
+  - String:          ' '
+  - ArrayName:       ''
+  - String:          ' '
+  - BundleName:      wt
+  - String:          ' '
+  - Function:        'vgg_tiny(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32], ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*)'
+    DebugLoc:        { File: vgg_tiny.cpp, Line: 35, Column: 0 }
+  - String:          ' '
+...
+--- !Missed
+Pass:            reflow-burst-inference
+Name:            BurstConflict
+DebugLoc:        { File: utils.cpp, Line: 243, Column: 23 }
+Function:        _Z8vgg_tinyPA32_A32_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEP6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EES8_SA_SC_S8_SA_SC_S8_SA_SC_S8_SA_SC_PS_ILi16ELi8ELS0_0ELS1_0ELi0EE
+Args:            
+  - String:          'Could not burst due to multiple potential '
+  - Direction:       reads
+  - String:          ' to the same bundle in the same region.'
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        seq1
+  - String:          ' '
+  - ArrayName:       ''
+  - String:          ' '
+  - BundleName:      wt
+  - String:          ' '
+  - Function:        'vgg_tiny(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32], ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*)'
+    DebugLoc:        { File: vgg_tiny.cpp, Line: 35, Column: 0 }
+  - String:          ' '
+...
+--- !Missed
+Pass:            reflow-burst-inference
+Name:            BurstConflict
+DebugLoc:        { File: utils.cpp, Line: 243, Column: 23 }
+Function:        _Z8vgg_tinyPA32_A32_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEP6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EES8_SA_SC_S8_SA_SC_S8_SA_SC_S8_SA_SC_PS_ILi16ELi8ELS0_0ELS1_0ELi0EE
+Args:            
+  - String:          'Could not burst due to multiple potential '
+  - Direction:       reads
+  - String:          ' to the same bundle in the same region.'
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        seq2
+  - String:          ' '
+  - ArrayName:       ''
+  - String:          ' '
+  - BundleName:      wt
+  - String:          ' '
+  - Function:        'vgg_tiny(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32], ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*)'
+    DebugLoc:        { File: vgg_tiny.cpp, Line: 35, Column: 0 }
+  - String:          ' '
+...
+--- !Missed
+Pass:            reflow-burst-inference
+Name:            BurstConflict
+DebugLoc:        { File: utils.cpp, Line: 243, Column: 23 }
+Function:        _Z8vgg_tinyPA32_A32_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEP6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EES8_SA_SC_S8_SA_SC_S8_SA_SC_S8_SA_SC_PS_ILi16ELi8ELS0_0ELS1_0ELi0EE
+Args:            
+  - String:          'Could not burst due to multiple potential '
+  - Direction:       reads
+  - String:          ' to the same bundle in the same region.'
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        seq3
+  - String:          ' '
+  - ArrayName:       ''
+  - String:          ' '
+  - BundleName:      wt
+  - String:          ' '
+  - Function:        'vgg_tiny(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32], ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*)'
+    DebugLoc:        { File: vgg_tiny.cpp, Line: 35, Column: 0 }
+  - String:          ' '
+...
+--- !Passed
+Pass:            reflow-burst-summary
+Name:            BurstInferredVerboseSummary
+DebugLoc:        { File: vgg_tiny.cpp, Line: 134, Column: 23 }
+Function:        _Z8vgg_tinyPA32_A32_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEP6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EES8_SA_SC_S8_SA_SC_S8_SA_SC_S8_SA_SC_PS_ILi16ELi8ELS0_0ELS1_0ELi0EE
+Args:            
+  - String:          'Multiple burst '
+  - Direction:       writes
+  - String:          ' of length '
+  - Length:          '10'
+  - String:          ' and bit width '
+  - Width:           '16'
+  - String:          ' has been inferred.'
+  - String:          ' These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings.'
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        seq4
+  - String:          ' '
+  - ArrayName:       ''
+  - String:          ' '
+  - BundleName:      fm
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_134_7
+  - String:          ' '
+  - LoopLoc:         'vgg_tiny.cpp:134:23'
+  - String:          ' '
+  - Function:        'vgg_tiny(ap_fixed<8, 4, (ap_q_mode)0, (ap_o_mode)0, 0> (*) [32][32], ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_int<8>*, ap_fixed<32, 1, (ap_q_mode)5, (ap_o_mode)3, 0>*, ap_fixed<24, 6, (ap_q_mode)0, (ap_o_mode)0, 0>*, ap_fixed<16, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*)'
+    DebugLoc:        { File: vgg_tiny.cpp, Line: 35, Column: 0 }
+  - String:          ' '
+...
+--- !Passed
+Pass:            reflow-burst-summary
+Name:            BurstInferredSummary
+DebugLoc:        { File: vgg_tiny.cpp, Line: 134, Column: 23 }
+Function:        _Z8vgg_tinyPA32_A32_8ap_fixedILi8ELi4EL9ap_q_mode0EL9ap_o_mode0ELi0EEP6ap_intILi8EEPS_ILi32ELi1ELS0_5ELS1_3ELi0EEPS_ILi24ELi6ELS0_0ELS1_0ELi0EES8_SA_SC_S8_SA_SC_S8_SA_SC_S8_SA_SC_PS_ILi16ELi8ELS0_0ELS1_0ELi0EE
+Args:            
+  - String:          'Multiple burst '
+  - Direction:       writes
+  - String:          ' of length '
+  - Length:          '10'
+  - String:          ' and bit width '
+  - Width:           '16'
+  - String:          ' in loop '''
+  - LoopName:        VITIS_LOOP_134_7
+  - String:          '''('
+  - LoopLoc:         'vgg_tiny.cpp:134:23'
+  - String:          ')'
+  - String:          ' has been inferred on bundle '''
+  - BundleName:      fm
+  - String:          '''.'
+  - String:          ' These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings.'
+...
