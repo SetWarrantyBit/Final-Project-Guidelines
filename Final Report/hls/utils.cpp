@@ -10,15 +10,20 @@
 
 using namespace std;
 
-fm_t hardswish(mid_t x)
+#ifndef __SYNTHESIS__
+long act_count = 0;
+long act_sat_count = 0;
+#endif
+
+mid_t hardswish(mid_t x)
 {
 #pragma HLS INLINE
     const mid_t ONE_SIXTH = 0.16666666666666666;
     if (x <= -3)
         return 0;
     if (x >= 3)
-        return (fm_t)x;
-    return (fm_t)(x * (x + 3) * ONE_SIXTH);
+        return x;
+    return (mid_t)(x * (x + 3) * ONE_SIXTH);
 }
 
 void load_image_from_DRAM(
@@ -125,7 +130,7 @@ INIT:
     }
 
     // Each input pixel is multiplied by the INT8 weights of all OUT_BUF_DEPTH
-    // kernels in parallel (OUT_BUF_DEPTH MACs per cycle). INT8 x fm_t is exact.
+    // kernels in parallel (OUT_BUF_DEPTH MACs per cycle). INT8 x 8-bit fm_t is exact.
 MAC:
     for (int m = 0; m < in_depth; m++)
     {
@@ -163,7 +168,7 @@ ACT:
             {
 #pragma HLS PIPELINE II = 1
                 mid_t y = (mid_t)(acc[n][r][c] * S_buf[n]) + B_buf[n];
-                Y_buf[n][r][c] = hardswish(y);
+                Y_buf[n][r][c] = to_act<fm_t>(hardswish(y));
             }
         }
     }
@@ -204,7 +209,7 @@ void store_output_tile(
 
 void store_gap_tile(
     fm_t out_fm_buf[OUT_BUF_DEPTH][OUT_BUF_HW][OUT_BUF_HW],
-    fm_t fc_in[FC1_IN],
+    fcin_t fc_in[FC1_IN],
     int tr,
     int tc,
     int kernel_group)
@@ -220,13 +225,14 @@ void store_gap_tile(
             }
         // PyTorch flatten order of [128][2][2]: channel * 4 + row * 2 + col
         int out_ch = kernel_group * OUT_BUF_DEPTH + n;
-        fc_in[out_ch * 4 + tr * 2 + tc] = (fm_t)(sum >> 6); // divide by 64
+        fc_in[out_ch * 4 + tr * 2 + tc] = to_act<fcin_t>(sum >> 6); // divide by 64
     }
 }
 
+template <typename IN_T, typename OUT_T>
 void fc_layer(
-    fm_t in[FC1_IN],
-    fm_t out[FC1_IN],
+    IN_T in[FC1_IN],
+    OUT_T out[FC1_IN],
     wt_t weights[],
     sc_t scales[],
     bs_t biases[],
@@ -237,6 +243,7 @@ void fc_layer(
     for (int o = 0; o < n_out; o++)
     {
 #pragma HLS LOOP_TRIPCOUNT min = 10 max = 256
+#pragma HLS LOOP_FLATTEN off // keep scales[o]/biases[o] reads out of the II=1 inner loop
         acc_t sum = 0;
         for (int i = 0; i < n_in; i++)
         {
@@ -246,8 +253,12 @@ void fc_layer(
         }
         mid_t y = (mid_t)(sum * scales[o]) + biases[o];
         if (use_hardswish)
-            out[o] = hardswish(y);
+            out[o] = to_act<OUT_T>(hardswish(y));
         else
-            out[o] = (fm_t)y;
+            out[o] = to_act<OUT_T>(y);
     }
 }
+
+// The two fc layers of VGGTiny
+template void fc_layer<fcin_t, fm_t>(fcin_t[FC1_IN], fm_t[FC1_IN], wt_t[], sc_t[], bs_t[], int, int, bool);
+template void fc_layer<fm_t, out_t>(fm_t[FC1_IN], out_t[FC1_IN], wt_t[], sc_t[], bs_t[], int, int, bool);

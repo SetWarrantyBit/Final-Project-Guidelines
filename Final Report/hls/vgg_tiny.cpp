@@ -31,7 +31,7 @@ void vgg_tiny(
     wt_t fc2_weights[NUM_CLASSES * FC1_OUT],
     sc_t fc2_scales[NUM_CLASSES],
     bs_t fc2_biases[NUM_CLASSES],
-    fm_t output_logits[NUM_CLASSES])
+    out_t output_logits[NUM_CLASSES])
 {
 #pragma HLS INTERFACE m_axi depth = 3072 port = input_fm bundle = fm
 #pragma HLS INTERFACE m_axi depth = 1728 port = conv1_weights bundle = wt
@@ -55,9 +55,9 @@ void vgg_tiny(
     // On-chip feature maps between layers
     static fm_t fm_a[MAX_C][MAX_HW][MAX_HW];
     static fm_t fm_b[MAX_C][MAX_HW][MAX_HW];
-    static fm_t fc_in[FC1_IN];
+    static fcin_t fc_in[FC1_IN];
     static fm_t fc_hid[FC1_IN];
-    static fm_t fc_out[FC1_IN];
+    static out_t fc_out[FC1_IN];
 
     // Tile buffers (same as Lab 4)
     fm_t conv_in_buf[IN_BUF_DEPTH][IN_BUF_HW][IN_BUF_HW];

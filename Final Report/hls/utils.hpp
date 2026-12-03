@@ -5,12 +5,39 @@
  * Feature maps between layers stay on chip in arrays of size
  * [MAX_C][MAX_HW][MAX_HW]; a 16x16 map uses the top-left corner.
  */
+#include <cmath>
 #include "vgg_tiny.hpp"
 
 /**
  * @brief Hardswish: 0 for x <= -3, x for x >= 3, x * (x + 3) / 6 in between.
  */
-fm_t hardswish(mid_t x);
+mid_t hardswish(mid_t x);
+
+#ifndef __SYNTHESIS__
+// csim only: how many activations were written, and how many of them did not
+// fit their 8-bit type and were clamped by AP_SAT (printed by the testbench)
+extern long act_count;
+extern long act_sat_count;
+#endif
+
+/**
+ * @brief Round a wide value to an activation type T (ap_fixed with AP_RND, AP_SAT).
+ *
+ * Values outside T's range are clamped to its largest/smallest value.
+ * In csim the clamped values are counted in act_sat_count.
+ */
+template <typename T>
+T to_act(mid_t x)
+{
+#pragma HLS INLINE
+#ifndef __SYNTHESIS__
+    const double limit = std::ldexp(1.0, T::iwidth - 1); // T holds [-limit, limit)
+    act_count++;
+    if ((double)x >= limit || (double)x < -limit)
+        act_sat_count++;
+#endif
+    return (T)x;
+}
 
 /**
  * @brief Copy the input image from DRAM to the on-chip feature map.
@@ -103,13 +130,15 @@ void store_output_tile(
  */
 void store_gap_tile(
     fm_t out_fm_buf[OUT_BUF_DEPTH][OUT_BUF_HW][OUT_BUF_HW],
-    fm_t fc_in[FC1_IN],
+    fcin_t fc_in[FC1_IN],
     int tr,
     int tc,
     int kernel_group);
 
 /**
  * @brief Fully connected layer: out = (weights * in) * scales + biases (+ Hardswish).
+ *
+ * fc1: fcin_t in -> fm_t out, fc2: fm_t in -> out_t out (instantiated in utils.cpp).
  *
  * @param in Input vector.
  * @param out Output vector.
@@ -120,9 +149,10 @@ void store_gap_tile(
  * @param n_out Number of outputs.
  * @param use_hardswish Apply Hardswish (fc1) or not (fc2).
  */
+template <typename IN_T, typename OUT_T>
 void fc_layer(
-    fm_t in[FC1_IN],
-    fm_t out[FC1_IN],
+    IN_T in[FC1_IN],
+    OUT_T out[FC1_IN],
     wt_t weights[],
     sc_t scales[],
     bs_t biases[],

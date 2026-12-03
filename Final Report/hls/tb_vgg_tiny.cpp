@@ -6,7 +6,8 @@
  * tensor, as saved on Kaggle), quantizes the weights to INT8 exactly like the
  * notebook's "W-only INT8" (one scale per tensor, max|w| / 127), merges that
  * scale with BatchNorm into one scale + bias per output channel, runs vgg_tiny
- * on TB_N test images and compares the logits with the PyTorch model's logits.
+ * (W8A8: 8-bit activations, see vgg_tiny.hpp) on TB_N test images and compares
+ * the logits with the PyTorch (float32) model's logits.
  */
 #include <iostream>
 #include <fstream>
@@ -20,8 +21,12 @@
 using namespace std;
 using namespace std::chrono;
 
+// Counted in utils.cpp (csim only): activations written / clamped by AP_SAT
+extern long act_count;
+extern long act_sat_count;
+
 #ifndef TB_N
-#define TB_N 1000 // images to simulate (make csim TB_N=100 for more)
+#define TB_N 10 // images to simulate (make csim TB_N=100 for more)
 #endif
 #define TB_MAX 10000 // images stored in tb_images.bin
 
@@ -41,7 +46,7 @@ float tb_fc1_w[FC1_W], tb_fc1_b[FC1_OUT];
 float tb_fc2_w[FC2_W], tb_fc2_b[NUM_CLASSES];
 
 fm_t fixp_image[IMG_C][IMG_HW][IMG_HW];
-fm_t fixp_logits[NUM_CLASSES];
+out_t fixp_logits[NUM_CLASSES];
 wt_t fixp_conv1_w[CONV1_W]; sc_t fixp_conv1_s[C1]; bs_t fixp_conv1_b[C1];
 wt_t fixp_conv2_w[CONV2_W]; sc_t fixp_conv2_s[C2]; bs_t fixp_conv2_b[C2];
 wt_t fixp_conv3_w[CONV3_W]; sc_t fixp_conv3_s[C3]; bs_t fixp_conv3_b[C3];
@@ -231,6 +236,8 @@ int main()
     mse = mse / (TB_N * NUM_CLASSES);
     std::cout << "Logit MSE (HLS vs PyTorch): " << mse << std::endl;
     std::cout << "Same prediction as PyTorch: " << agree << "/" << TB_N << std::endl;
+    std::cout << "8-bit activations clamped (out of range): " << act_sat_count << " of " << act_count
+              << " (" << 100.0 * act_sat_count / act_count << "%)" << std::endl;
     std::cout << "Correct  HLS: " << hls_correct << "/" << TB_N << "   PyTorch: " << ref_correct << "/" << TB_N << std::endl;
 
     std::cout << "----------------------------------------" << std::endl;

@@ -15,9 +15,9 @@
 #include <ap_int.h>
 
 //--------------------------------------------------------------------------
-// INT8 weight-only quantization (same as "W-only INT8" in the notebook)
+// W8A8: INT8 weights and 8-bit fixed point activations
 //
-// Every conv/fc weight tensor is quantized with one scale per tensor:
+// Weights: every conv/fc weight tensor is quantized with one scale per tensor:
 //   q = round(w / scale), scale = max|w| / 127, q in [-128, 127]
 // BatchNorm is applied after the sum, so each output channel n computes
 //   y[n] = (sum of q * x) * scale_n + bias_n,  then Hardswish
@@ -25,15 +25,36 @@
 //      bias_n  = beta_n - mean_n * gamma_n / sqrt(var_n + eps)
 // For fc layers scale_n = scale and bias_n = the fc bias.
 //
-//   fm_t : feature maps, 16-bit, range +-128, 8 fractional bits
-//   wt_t : INT8 weights
-//   sc_t : per output channel scale (trained model: 0.0006 to 0.05)
-//   bs_t : per output channel bias (trained model: up to 2.15)
-//   acc_t: exact sum of INT8 x fm_t products (8 fractional bits, like fm_t)
-//   mid_t: scaled value before the activation, and pooling sums
-// AP_SAT clamps instead of wrapping around if a value goes out of range.
+// Activations: ap_fixed<8, I> = 8 bits in total, I of them integer bits
+// (sign included), 8 - I fractional bits. I is picked per tensor from the
+// value ranges measured in csim on the test images (trained model):
+//   image           max |x| =  2.8
+//   conv1 out       max |x| = 21    (99.99% of values below 11)
+//   conv2/conv3 out max |x| = 15    (99.99% below 7)
+//   GAP out (fc_in) max |x| =  3.6
+//   fc1 out         max |x| =  6.1
+//   logits          max |x| = 17.5
+// AP_RND rounds to nearest, AP_SAT clamps a value that does not fit to the
+// largest/smallest value instead of wrapping around (a wrap would flip the sign).
+// Only the rare conv1 values above 8 get clamped. ap_fixed<8,4> beat
+// ap_fixed<8,5> in csim (agreement with PyTorch 969 vs 954 of 1000 images):
+// the finer step matters more than those few clamped values.
+//
+//   fm_t   : feature maps and image, 8-bit, range [-8, 7.9375], step 1/16
+//            (conv1/conv2/conv3 in and out, and fc1 out)
+//   fcin_t : GAP output = fc1 input, 8-bit, range [-4, 3.97], step 1/32
+//   out_t  : logits written to DRAM, 16-bit (only 10 values, never multiplied)
+//   wt_t   : INT8 weights
+//   sc_t   : per output channel scale (trained model: 0.0006 to 0.05)
+//   bs_t   : per output channel bias (trained model: up to 2.15)
+//   acc_t  : exact sum of INT8 x 8-bit activation products. It cannot overflow:
+//            worst case 576 products of 128 x 8 = 589,824 < 2^23, and it keeps
+//            8 fractional bits (activations have at most 5)
+//   mid_t  : scaled value before the activation, and pooling sums
 //--------------------------------------------------------------------------
-typedef ap_fixed<16, 8, AP_RND, AP_SAT> fm_t;
+typedef ap_fixed<8, 4, AP_RND, AP_SAT> fm_t;
+typedef ap_fixed<8, 3, AP_RND, AP_SAT> fcin_t;
+typedef ap_fixed<16, 8, AP_RND, AP_SAT> out_t;
 typedef ap_int<8> wt_t;
 typedef ap_fixed<32, 1> sc_t;
 typedef ap_fixed<24, 6, AP_RND, AP_SAT> bs_t;
@@ -108,6 +129,6 @@ void vgg_tiny(
     wt_t fc2_weights[NUM_CLASSES * FC1_OUT],
     sc_t fc2_scales[NUM_CLASSES],
     bs_t fc2_biases[NUM_CLASSES],
-    fm_t output_logits[NUM_CLASSES]);
+    out_t output_logits[NUM_CLASSES]);
 
 #endif
