@@ -1,13 +1,10 @@
 VHLS_PATH := $(dir $(shell which vitis_hls))/..
 VHLS_INC ?= ${VHLS_PATH}/include
 
-# Number of test images to simulate (max 100)
-TB_N ?= 10
-
-CFLAGS = -O2 -g -I${VHLS_INC} -std=c++11 -DTB_N=$(TB_N)
+CFLAGS = -O2 -g -I${VHLS_INC} -std=c++11
 
 csim: utils.cpp vgg_tiny.cpp tb_vgg_tiny.cpp
-	@echo "Simulating the full VGGTiny network on $(TB_N) CIFAR-10 test images"
+	@echo "Simulating the full VGGTiny network on CIFAR-10 test images"
 	g++ ${CFLAGS} $^ -o vgg_tiny -lrt
 	./vgg_tiny
 

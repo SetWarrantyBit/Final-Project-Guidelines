@@ -20,9 +20,9 @@ using namespace std;
 using namespace std::chrono;
 
 #ifndef TB_N
-#define TB_N 10 // images to simulate (make csim TB_N=100 for more)
+#define TB_N 1000 // images to simulate (make csim TB_N=100 for more)
 #endif
-#define TB_MAX 100 // images stored in tb_images.bin
+#define TB_MAX 10000 // images stored in tb_images.bin
 
 #define CONV1_W (C1 * IMG_C * K * K)
 #define CONV2_W (C2 * C1 * K * K)
