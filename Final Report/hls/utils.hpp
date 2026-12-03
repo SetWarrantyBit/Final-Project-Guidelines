@@ -1,0 +1,123 @@
+/**
+ * @file utils.hpp
+ * @brief Helper functions for the VGGTiny accelerator (Lab 4 structure).
+ *
+ * Feature maps between layers stay on chip in arrays of size
+ * [MAX_C][MAX_HW][MAX_HW]; a 16x16 map uses the top-left corner.
+ */
+#include "vgg_tiny.hpp"
+
+/**
+ * @brief Hardswish: 0 for x <= -3, x for x >= 3, x * (x + 3) / 6 in between.
+ */
+fm_t hardswish(acc_t x);
+
+/**
+ * @brief Copy the input image from DRAM to the on-chip feature map.
+ */
+void load_image_from_DRAM(
+    fm_t input_fm[IMG_C][IMG_HW][IMG_HW],
+    fm_t fm[MAX_C][MAX_HW][MAX_HW]);
+
+/**
+ * @brief Load one input tile (with a 1-pixel zero-padded margin) into the buffer.
+ *
+ * @param in_fm Input feature maps of the layer.
+ * @param in_fm_buf Buffer for the input tile.
+ * @param tr Tile row index.
+ * @param tc Tile column index.
+ * @param in_depth Number of input channels of the layer.
+ * @param in_hw Height/width of the layer's input.
+ */
+void load_input_tile(
+    fm_t in_fm[MAX_C][MAX_HW][MAX_HW],
+    fm_t in_fm_buf[IN_BUF_DEPTH][IN_BUF_HW][IN_BUF_HW],
+    int tr,
+    int tc,
+    int in_depth,
+    int in_hw);
+
+/**
+ * @brief Load the weights and biases of one kernel group from DRAM.
+ *
+ * @param weights Weights of the layer in DRAM (flat, PyTorch order).
+ * @param biases Biases of the layer in DRAM.
+ * @param weights_buf Buffer for the kernel group's weights.
+ * @param biases_buf Buffer for the kernel group's biases.
+ * @param kernel_group Index of the kernel group.
+ * @param in_depth Number of input channels of the layer.
+ */
+void load_layer_params_from_DRAM(
+    wt_t weights[],
+    wt_t biases[],
+    wt_t weights_buf[OUT_BUF_DEPTH][IN_BUF_DEPTH][K][K],
+    wt_t biases_buf[OUT_BUF_DEPTH],
+    int kernel_group,
+    int in_depth);
+
+/**
+ * @brief 3x3 convolution + bias + Hardswish on one tile.
+ *
+ * @param X_buf Input tile buffer.
+ * @param W_buf Weights buffer.
+ * @param B_buf Biases buffer.
+ * @param Y_buf Output tile buffer.
+ * @param in_depth Number of input channels of the layer.
+ */
+void conv_3x3(
+    fm_t X_buf[IN_BUF_DEPTH][IN_BUF_HW][IN_BUF_HW],
+    wt_t W_buf[OUT_BUF_DEPTH][IN_BUF_DEPTH][K][K],
+    wt_t B_buf[OUT_BUF_DEPTH],
+    fm_t Y_buf[OUT_BUF_DEPTH][OUT_BUF_HW][OUT_BUF_HW],
+    int in_depth);
+
+/**
+ * @brief Store one output tile, optionally with 2x2 average pooling.
+ *
+ * @param out_fm_buf Output tile buffer.
+ * @param out_fm Output feature maps of the layer.
+ * @param tr Tile row index.
+ * @param tc Tile column index.
+ * @param kernel_group Index of the kernel group.
+ * @param pool true: 2x2 average pool (conv2), false: copy as is (conv1).
+ */
+void store_output_tile(
+    fm_t out_fm_buf[OUT_BUF_DEPTH][OUT_BUF_HW][OUT_BUF_HW],
+    fm_t out_fm[MAX_C][MAX_HW][MAX_HW],
+    int tr,
+    int tc,
+    int kernel_group,
+    bool pool);
+
+/**
+ * @brief conv3 only: AvgPool2 + GAP(2) of one 8x8 tile = mean of the tile.
+ *
+ * conv3 runs on 16x16 with 8x8 tiles, so each tile becomes exactly one pixel
+ * of the 2x2 GAP output. It is written straight into the flattened FC input.
+ */
+void store_gap_tile(
+    fm_t out_fm_buf[OUT_BUF_DEPTH][OUT_BUF_HW][OUT_BUF_HW],
+    fm_t fc_in[FC1_IN],
+    int tr,
+    int tc,
+    int kernel_group);
+
+/**
+ * @brief Fully connected layer: out = weights * in + biases (+ Hardswish).
+ *
+ * @param in Input vector.
+ * @param out Output vector.
+ * @param weights Weights in DRAM, weights[o][i] at index o * n_in + i.
+ * @param biases Biases in DRAM.
+ * @param n_in Number of inputs.
+ * @param n_out Number of outputs.
+ * @param use_hardswish Apply Hardswish (fc1) or not (fc2).
+ */
+void fc_layer(
+    fm_t in[FC1_IN],
+    fm_t out[FC1_IN],
+    wt_t weights[],
+    wt_t biases[],
+    int n_in,
+    int n_out,
+    bool use_hardswish);
