@@ -26,6 +26,6 @@ config_interface -m_axi_latency 64
 csynth_design
 
 # export the IP (Vivado IP catalog) for the Vitis -> Vivado -> PYNQ flow
-#export_design -format ip_catalog
+export_design -format ip_catalog
 
 exit

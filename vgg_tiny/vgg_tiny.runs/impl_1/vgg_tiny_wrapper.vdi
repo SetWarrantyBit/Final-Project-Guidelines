@@ -1,0 +1,818 @@
+#-----------------------------------------------------------
+# Vivado v2022.2 (64-bit)
+# SW Build 3671981 on Fri Oct 14 04:59:54 MDT 2022
+# IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+# Start of session at: Thu Dec  3 18:23:27 2026
+# Process ID: 109371
+# Current directory: /home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.runs/impl_1
+# Command line: vivado -log vgg_tiny_wrapper.vdi -applog -product Vivado -messageDb vivado.pb -mode batch -source vgg_tiny_wrapper.tcl -notrace
+# Log file: /home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.runs/impl_1/vgg_tiny_wrapper.vdi
+# Journal file: /home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.runs/impl_1/vivado.jou
+# Running On: hunmin.ece.iit.edu, OS: Linux, CPU Frequency: 2600.476 MHz, CPU Physical cores: 23, Host memory: 404154 MB
+#-----------------------------------------------------------
+source vgg_tiny_wrapper.tcl -notrace
+create_project: Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 1384.512 ; gain = 2.020 ; free physical = 93872 ; free virtual = 274460
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository '/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/FinalReport/hls/vitis.prj/solution1'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/apps/Xilinx/Vivado/2022.2/data/ip'.
+Command: link_design -top vgg_tiny_wrapper -part xc7z020clg400-1
+Design is defaulting to srcset: sources_1
+Design is defaulting to constrset: constrs_1
+INFO: [Device 21-403] Loading part xc7z020clg400-1
+INFO: [Project 1-454] Reading design checkpoint '/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ip/vgg_tiny_processing_system7_0_0/vgg_tiny_processing_system7_0_0.dcp' for cell 'vgg_tiny_i/processing_system7_0'
+INFO: [Project 1-454] Reading design checkpoint '/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ip/vgg_tiny_rst_ps7_0_100M_0/vgg_tiny_rst_ps7_0_100M_0.dcp' for cell 'vgg_tiny_i/rst_ps7_0_100M'
+INFO: [Project 1-454] Reading design checkpoint '/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ip/vgg_tiny_vgg_tiny_0_0/vgg_tiny_vgg_tiny_0_0.dcp' for cell 'vgg_tiny_i/vgg_tiny_0'
+INFO: [Project 1-454] Reading design checkpoint '/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ip/vgg_tiny_auto_pc_0/vgg_tiny_auto_pc_0.dcp' for cell 'vgg_tiny_i/axi_mem_intercon/s00_couplers/auto_pc'
+INFO: [Project 1-454] Reading design checkpoint '/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ip/vgg_tiny_auto_us_0/vgg_tiny_auto_us_0.dcp' for cell 'vgg_tiny_i/axi_mem_intercon/s00_couplers/auto_us'
+INFO: [Project 1-454] Reading design checkpoint '/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ip/vgg_tiny_auto_pc_1/vgg_tiny_auto_pc_1.dcp' for cell 'vgg_tiny_i/axi_mem_intercon_1/s00_couplers/auto_pc'
+INFO: [Project 1-454] Reading design checkpoint '/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ip/vgg_tiny_auto_us_1/vgg_tiny_auto_us_1.dcp' for cell 'vgg_tiny_i/axi_mem_intercon_1/s00_couplers/auto_us'
+INFO: [Project 1-454] Reading design checkpoint '/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ip/vgg_tiny_auto_pc_2/vgg_tiny_auto_pc_2.dcp' for cell 'vgg_tiny_i/ps7_0_axi_periph/s00_couplers/auto_pc'
+Netlist sorting complete. Time (s): cpu = 00:00:00.31 ; elapsed = 00:00:00.32 . Memory (MB): peak = 1799.617 ; gain = 0.000 ; free physical = 93464 ; free virtual = 274052
+INFO: [Netlist 29-17] Analyzing 2462 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2022.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ip/vgg_tiny_processing_system7_0_0/vgg_tiny_processing_system7_0_0.xdc] for cell 'vgg_tiny_i/processing_system7_0/inst'
+Finished Parsing XDC File [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ip/vgg_tiny_processing_system7_0_0/vgg_tiny_processing_system7_0_0.xdc] for cell 'vgg_tiny_i/processing_system7_0/inst'
+Parsing XDC File [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ip/vgg_tiny_rst_ps7_0_100M_0/vgg_tiny_rst_ps7_0_100M_0_board.xdc] for cell 'vgg_tiny_i/rst_ps7_0_100M/U0'
+Finished Parsing XDC File [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ip/vgg_tiny_rst_ps7_0_100M_0/vgg_tiny_rst_ps7_0_100M_0_board.xdc] for cell 'vgg_tiny_i/rst_ps7_0_100M/U0'
+Parsing XDC File [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ip/vgg_tiny_rst_ps7_0_100M_0/vgg_tiny_rst_ps7_0_100M_0.xdc] for cell 'vgg_tiny_i/rst_ps7_0_100M/U0'
+Finished Parsing XDC File [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ip/vgg_tiny_rst_ps7_0_100M_0/vgg_tiny_rst_ps7_0_100M_0.xdc] for cell 'vgg_tiny_i/rst_ps7_0_100M/U0'
+Parsing XDC File [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ip/vgg_tiny_auto_us_0/vgg_tiny_auto_us_0_clocks.xdc] for cell 'vgg_tiny_i/axi_mem_intercon/s00_couplers/auto_us/inst'
+Finished Parsing XDC File [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ip/vgg_tiny_auto_us_0/vgg_tiny_auto_us_0_clocks.xdc] for cell 'vgg_tiny_i/axi_mem_intercon/s00_couplers/auto_us/inst'
+Parsing XDC File [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ip/vgg_tiny_auto_us_1/vgg_tiny_auto_us_1_clocks.xdc] for cell 'vgg_tiny_i/axi_mem_intercon_1/s00_couplers/auto_us/inst'
+Finished Parsing XDC File [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ip/vgg_tiny_auto_us_1/vgg_tiny_auto_us_1_clocks.xdc] for cell 'vgg_tiny_i/axi_mem_intercon_1/s00_couplers/auto_us/inst'
+INFO: [Project 1-1714] 4 XPM XDC files have been applied to the design.
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 2135.082 ; gain = 0.000 ; free physical = 93229 ; free virtual = 273818
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 500 instances were transformed.
+  RAM16X1S => RAM32X1S (RAMS32): 368 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 2 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 2 instances
+  RAM64X1D => RAM64X1D (RAMD64E(x2)): 128 instances
+
+19 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+link_design completed successfully
+link_design: Time (s): cpu = 00:00:20 ; elapsed = 00:00:20 . Memory (MB): peak = 2135.082 ; gain = 736.695 ; free physical = 93227 ; free virtual = 273817
+Command: opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+Running DRC as a precondition to command opt_design
+
+Starting DRC Task
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Project 1-461] DRC finished with 0 Errors
+INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.99 . Memory (MB): peak = 2135.082 ; gain = 0.000 ; free physical = 93214 ; free virtual = 273803
+
+Starting Cache Timing Information Task
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Ending Cache Timing Information Task | Checksum: 131cebcc4
+
+Time (s): cpu = 00:00:13 ; elapsed = 00:00:11 . Memory (MB): peak = 2535.551 ; gain = 400.469 ; free physical = 92949 ; free virtual = 273537
+
+Starting Logic Optimization Task
+
+Phase 1 Retarget
+INFO: [Opt 31-1287] Pulled Inverter vgg_tiny_i/axi_mem_intercon/s00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst_i_2__0 into driver instance vgg_tiny_i/axi_mem_intercon/s00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst_i_4__0, which resulted in an inversion of 6 pins
+INFO: [Opt 31-1287] Pulled Inverter vgg_tiny_i/axi_mem_intercon/s00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/split_ongoing_i_1__0 into driver instance vgg_tiny_i/axi_mem_intercon/s00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/S_AXI_AREADY_I_i_3__0, which resulted in an inversion of 3 pins
+INFO: [Opt 31-1287] Pulled Inverter vgg_tiny_i/axi_mem_intercon/s00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_BURSTS.cmd_queue/inst/split_ongoing_i_1 into driver instance vgg_tiny_i/axi_mem_intercon/s00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_BURSTS.cmd_queue/inst/S_AXI_AREADY_I_i_4, which resulted in an inversion of 3 pins
+INFO: [Opt 31-1287] Pulled Inverter vgg_tiny_i/axi_mem_intercon/s00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst_i_1 into driver instance vgg_tiny_i/axi_mem_intercon/s00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst_i_3__0, which resulted in an inversion of 8 pins
+INFO: [Opt 31-1287] Pulled Inverter vgg_tiny_i/axi_mem_intercon/s00_couplers/auto_us/inst/gen_upsizer.gen_full_upsizer.axi_upsizer_inst/si_register_slice_inst/aw.aw_pipe/USE_RTL_FIFO.data_srl_reg[31][11]_srl32_i_1 into driver instance vgg_tiny_i/axi_mem_intercon/s00_couplers/auto_us/inst/gen_upsizer.gen_full_upsizer.axi_upsizer_inst/si_register_slice_inst/aw.aw_pipe/m_axi_awaddr[0]_INST_0_i_1, which resulted in an inversion of 5 pins
+INFO: [Opt 31-1287] Pulled Inverter vgg_tiny_i/axi_mem_intercon/s00_couplers/auto_us/inst/gen_upsizer.gen_full_upsizer.axi_upsizer_inst/si_register_slice_inst/aw.aw_pipe/USE_RTL_FIFO.data_srl_reg[31][13]_srl32_i_1 into driver instance vgg_tiny_i/axi_mem_intercon/s00_couplers/auto_us/inst/gen_upsizer.gen_full_upsizer.axi_upsizer_inst/si_register_slice_inst/aw.aw_pipe/m_axi_awaddr[2]_INST_0_i_2, which resulted in an inversion of 7 pins
+INFO: [Opt 31-1287] Pulled Inverter vgg_tiny_i/axi_mem_intercon/s00_couplers/auto_us/inst/gen_upsizer.gen_full_upsizer.axi_upsizer_inst/si_register_slice_inst/aw.aw_pipe/USE_RTL_FIFO.data_srl_reg[31][24]_srl32_i_1__0 into driver instance vgg_tiny_i/axi_mem_intercon/s00_couplers/auto_us/inst/gen_upsizer.gen_full_upsizer.axi_upsizer_inst/si_register_slice_inst/aw.aw_pipe/m_axi_awlen[3]_INST_0_i_6, which resulted in an inversion of 3 pins
+INFO: [Opt 31-1287] Pulled Inverter vgg_tiny_i/axi_mem_intercon_1/s00_couplers/auto_us/inst/gen_upsizer.gen_full_upsizer.axi_upsizer_inst/USE_READ.read_addr_inst/GEN_CMD_QUEUE.cmd_queue/m_payload_i[66]_i_1 into driver instance vgg_tiny_i/axi_mem_intercon_1/s00_couplers/auto_us/inst/gen_upsizer.gen_full_upsizer.axi_upsizer_inst/USE_READ.read_addr_inst/GEN_CMD_QUEUE.cmd_queue/s_ready_i_i_2, which resulted in an inversion of 3 pins
+INFO: [Opt 31-1287] Pulled Inverter vgg_tiny_i/axi_mem_intercon_1/s00_couplers/auto_us/inst/gen_upsizer.gen_full_upsizer.axi_upsizer_inst/si_register_slice_inst/ar.ar_pipe/USE_RTL_FIFO.data_srl_reg[31][13]_srl32_i_1 into driver instance vgg_tiny_i/axi_mem_intercon_1/s00_couplers/auto_us/inst/gen_upsizer.gen_full_upsizer.axi_upsizer_inst/si_register_slice_inst/ar.ar_pipe/m_axi_araddr[2]_INST_0_i_3, which resulted in an inversion of 5 pins
+INFO: [Opt 31-1287] Pulled Inverter vgg_tiny_i/vgg_tiny_0/inst/grp_conv_3x3_fu_1081/grp_conv_3x3_Pipeline_INIT_VITIS_LOOP_151_1_fu_454/flow_control_loop_pipe_sequential_init_U/add_ln157_reg_454[5]_i_1 into driver instance vgg_tiny_i/vgg_tiny_0/inst/grp_conv_3x3_fu_1081/grp_conv_3x3_Pipeline_INIT_VITIS_LOOP_151_1_fu_454/flow_control_loop_pipe_sequential_init_U/add_ln157_reg_454[5]_i_3, which resulted in an inversion of 7 pins
+INFO: [Opt 31-1287] Pulled Inverter vgg_tiny_i/vgg_tiny_0/inst/grp_conv_3x3_fu_1081/grp_conv_3x3_Pipeline_INIT_VITIS_LOOP_151_1_fu_454/flow_control_loop_pipe_sequential_init_U/indvar_flatten_fu_76[6]_i_2 into driver instance vgg_tiny_i/vgg_tiny_0/inst/grp_conv_3x3_fu_1081/grp_conv_3x3_Pipeline_INIT_VITIS_LOOP_151_1_fu_454/flow_control_loop_pipe_sequential_init_U/indvar_flatten_fu_76[6]_i_4, which resulted in an inversion of 5 pins
+INFO: [Opt 31-1287] Pulled Inverter vgg_tiny_i/vgg_tiny_0/inst/grp_load_input_tile_fu_1064/grp_load_input_tile_Pipeline_VITIS_LOOP_54_1_VITIS_LOOP_57_2_VITIS_LOOP_59_3_fu_64/icmp_ln57_reg_765[0]_i_1 into driver instance vgg_tiny_i/vgg_tiny_0/inst/grp_load_input_tile_fu_1064/grp_load_input_tile_Pipeline_VITIS_LOOP_54_1_VITIS_LOOP_57_2_VITIS_LOOP_59_3_fu_64/j_fu_106[3]_i_4, which resulted in an inversion of 32 pins
+INFO: [Opt 31-1287] Pulled Inverter vgg_tiny_i/vgg_tiny_0/inst/wt_m_axi_U/bus_read/fifo_rctl/sect_addr_buf[63]_i_1 into driver instance vgg_tiny_i/vgg_tiny_0/inst/wt_m_axi_U/bus_read/fifo_rctl/state[1]_i_2, which resulted in an inversion of 19 pins
+INFO: [Opt 31-138] Pushed 1 inverter(s) to 3 load pin(s).
+INFO: [Opt 31-49] Retargeted 0 cell(s).
+Phase 1 Retarget | Checksum: 15b7f5f92
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:01 . Memory (MB): peak = 2825.410 ; gain = 0.004 ; free physical = 92729 ; free virtual = 273319
+INFO: [Opt 31-389] Phase Retarget created 83 cells and removed 152 cells
+INFO: [Opt 31-1021] In phase Retarget, 36 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 2 Constant propagation
+INFO: [Opt 31-138] Pushed 8 inverter(s) to 15 load pin(s).
+Phase 2 Constant propagation | Checksum: 15fd77a63
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:02 . Memory (MB): peak = 2825.410 ; gain = 0.004 ; free physical = 92729 ; free virtual = 273320
+INFO: [Opt 31-389] Phase Constant propagation created 293 cells and removed 1301 cells
+INFO: [Opt 31-1021] In phase Constant propagation, 36 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 3 Sweep
+Phase 3 Sweep | Checksum: 16193b1ff
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:03 . Memory (MB): peak = 2825.410 ; gain = 0.004 ; free physical = 92726 ; free virtual = 273317
+INFO: [Opt 31-389] Phase Sweep created 0 cells and removed 1340 cells
+INFO: [Opt 31-1021] In phase Sweep, 128 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 4 BUFG optimization
+Phase 4 BUFG optimization | Checksum: 16193b1ff
+
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:03 . Memory (MB): peak = 2857.426 ; gain = 32.020 ; free physical = 92726 ; free virtual = 273317
+INFO: [Opt 31-662] Phase BUFG optimization created 0 cells of which 0 are BUFGs and removed 0 cells.
+
+Phase 5 Shift Register Optimization
+INFO: [Opt 31-1064] SRL Remap converted 0 SRLs to 0 registers and converted 0 registers of register chains to 0 SRLs
+Phase 5 Shift Register Optimization | Checksum: 16193b1ff
+
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:03 . Memory (MB): peak = 2857.426 ; gain = 32.020 ; free physical = 92726 ; free virtual = 273317
+INFO: [Opt 31-389] Phase Shift Register Optimization created 0 cells and removed 0 cells
+
+Phase 6 Post Processing Netlist
+Phase 6 Post Processing Netlist | Checksum: 207f1410d
+
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:03 . Memory (MB): peak = 2857.426 ; gain = 32.020 ; free physical = 92726 ; free virtual = 273316
+INFO: [Opt 31-389] Phase Post Processing Netlist created 0 cells and removed 0 cells
+INFO: [Opt 31-1021] In phase Post Processing Netlist, 44 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+Opt_design Change Summary
+=========================
+
+
+-------------------------------------------------------------------------------------------------------------------------
+|  Phase                        |  #Cells created  |  #Cells Removed  |  #Constrained objects preventing optimizations  |
+-------------------------------------------------------------------------------------------------------------------------
+|  Retarget                     |              83  |             152  |                                             36  |
+|  Constant propagation         |             293  |            1301  |                                             36  |
+|  Sweep                        |               0  |            1340  |                                            128  |
+|  BUFG optimization            |               0  |               0  |                                              0  |
+|  Shift Register Optimization  |               0  |               0  |                                              0  |
+|  Post Processing Netlist      |               0  |               0  |                                             44  |
+-------------------------------------------------------------------------------------------------------------------------
+
+
+
+Starting Connectivity Check Task
+
+Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.05 . Memory (MB): peak = 2857.426 ; gain = 0.000 ; free physical = 92726 ; free virtual = 273316
+Ending Logic Optimization Task | Checksum: 1326562a1
+
+Time (s): cpu = 00:00:07 ; elapsed = 00:00:05 . Memory (MB): peak = 2857.426 ; gain = 32.020 ; free physical = 92726 ; free virtual = 273316
+
+Starting Power Optimization Task
+INFO: [Pwropt 34-132] Skipping clock gating for clocks with a period < 2.00 ns.
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+INFO: [Pwropt 34-9] Applying IDT optimizations ...
+INFO: [Pwropt 34-10] Applying ODC optimizations ...
+
+
+Starting PowerOpt Patch Enables Task
+INFO: [Pwropt 34-162] WRITE_MODE attribute of 0 BRAM(s) out of a total of 89 has been updated to save power. Run report_power_opt to get a complete listing of the BRAMs updated.
+INFO: [Pwropt 34-201] Structural ODC has moved 0 WE to EN ports
+Number of BRAM Ports augmented: 49 newly gated: 20 Total Ports: 178
+Number of Flops added for Enable Generation: 2
+
+Ending PowerOpt Patch Enables Task | Checksum: a7af7b45
+
+Time (s): cpu = 00:00:00.72 ; elapsed = 00:00:00.61 . Memory (MB): peak = 3270.203 ; gain = 0.000 ; free physical = 92658 ; free virtual = 273251
+Ending Power Optimization Task | Checksum: a7af7b45
+
+Time (s): cpu = 00:00:21 ; elapsed = 00:00:12 . Memory (MB): peak = 3270.203 ; gain = 412.777 ; free physical = 92684 ; free virtual = 273277
+
+Starting Final Cleanup Task
+
+Starting Logic Optimization Task
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Ending Logic Optimization Task | Checksum: 133eca8c3
+
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:03 . Memory (MB): peak = 3270.203 ; gain = 0.000 ; free physical = 92704 ; free virtual = 273294
+Ending Final Cleanup Task | Checksum: 133eca8c3
+
+Time (s): cpu = 00:00:09 ; elapsed = 00:00:06 . Memory (MB): peak = 3270.203 ; gain = 0.000 ; free physical = 92703 ; free virtual = 273294
+
+Starting Netlist Obfuscation Task
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 3270.203 ; gain = 0.000 ; free physical = 92703 ; free virtual = 273294
+Ending Netlist Obfuscation Task | Checksum: 133eca8c3
+
+Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3270.203 ; gain = 0.000 ; free physical = 92703 ; free virtual = 273294
+INFO: [Common 17-83] Releasing license: Implementation
+59 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+opt_design completed successfully
+opt_design: Time (s): cpu = 00:00:54 ; elapsed = 00:00:38 . Memory (MB): peak = 3270.203 ; gain = 1135.121 ; free physical = 92703 ; free virtual = 273294
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Write XDEF Complete: Time (s): cpu = 00:00:00.42 ; elapsed = 00:00:00.11 . Memory (MB): peak = 3270.203 ; gain = 0.000 ; free physical = 92686 ; free virtual = 273281
+INFO: [Common 17-1381] The checkpoint '/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.runs/impl_1/vgg_tiny_wrapper_opt.dcp' has been generated.
+INFO: [runtcl-4] Executing : report_drc -file vgg_tiny_wrapper_drc_opted.rpt -pb vgg_tiny_wrapper_drc_opted.pb -rpx vgg_tiny_wrapper_drc_opted.rpx
+Command: report_drc -file vgg_tiny_wrapper_drc_opted.rpt -pb vgg_tiny_wrapper_drc_opted.pb -rpx vgg_tiny_wrapper_drc_opted.rpx
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file /home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.runs/impl_1/vgg_tiny_wrapper_drc_opted.rpt.
+report_drc completed successfully
+Command: place_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+Running DRC as a precondition to command place_design
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+
+Starting Placer Task
+INFO: [Place 30-611] Multithreading enabled for place_design using a maximum of 8 CPUs
+
+Phase 1 Placer Initialization
+
+Phase 1.1 Placer Initialization Netlist Sorting
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92678 ; free virtual = 273274
+Phase 1.1 Placer Initialization Netlist Sorting | Checksum: 990f350f
+
+Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.03 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92678 ; free virtual = 273274
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92677 ; free virtual = 273272
+
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device | Checksum: f3991250
+
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:03 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92710 ; free virtual = 273291
+
+Phase 1.3 Build Placer Netlist Model
+Phase 1.3 Build Placer Netlist Model | Checksum: 1458f60a
+
+Time (s): cpu = 00:00:16 ; elapsed = 00:00:08 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92637 ; free virtual = 273219
+
+Phase 1.4 Constrain Clocks/Macros
+Phase 1.4 Constrain Clocks/Macros | Checksum: 1458f60a
+
+Time (s): cpu = 00:00:16 ; elapsed = 00:00:08 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92633 ; free virtual = 273215
+Phase 1 Placer Initialization | Checksum: 1458f60a
+
+Time (s): cpu = 00:00:16 ; elapsed = 00:00:08 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92628 ; free virtual = 273211
+
+Phase 2 Global Placement
+
+Phase 2.1 Floorplanning
+Phase 2.1 Floorplanning | Checksum: 3abf2747
+
+Time (s): cpu = 00:00:20 ; elapsed = 00:00:09 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92586 ; free virtual = 273168
+
+Phase 2.2 Update Timing before SLR Path Opt
+Phase 2.2 Update Timing before SLR Path Opt | Checksum: b8e240c0
+
+Time (s): cpu = 00:00:23 ; elapsed = 00:00:10 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92574 ; free virtual = 273157
+
+Phase 2.3 Post-Processing in Floorplanning
+Phase 2.3 Post-Processing in Floorplanning | Checksum: b8e240c0
+
+Time (s): cpu = 00:00:23 ; elapsed = 00:00:10 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92574 ; free virtual = 273157
+
+Phase 2.4 Global Placement Core
+
+Phase 2.4.1 UpdateTiming Before Physical Synthesis
+Phase 2.4.1 UpdateTiming Before Physical Synthesis | Checksum: 2968b126
+
+Time (s): cpu = 00:01:05 ; elapsed = 00:00:22 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92664 ; free virtual = 273248
+
+Phase 2.4.2 Physical Synthesis In Placer
+INFO: [Physopt 32-1035] Found 3 LUTNM shape to break, 1082 LUT instances to create LUTNM shape
+INFO: [Physopt 32-1044] Break lutnm for timing: one critical 3, two critical 0, total 3, new lutff created 0
+INFO: [Physopt 32-1138] End 1 Pass. Optimized 481 nets or LUTs. Breaked 3 LUTs, combined 478 existing LUTs and moved 0 existing LUT
+INFO: [Physopt 32-65] No nets found for high-fanout optimization.
+INFO: [Physopt 32-232] Optimized 0 net. Created 0 new instance.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-456] No candidate cells for DSP register optimization found in the design.
+INFO: [Physopt 32-775] End 2 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-1123] No candidate cells found for Shift Register to Pipeline optimization
+INFO: [Physopt 32-775] End 2 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-677] No candidate cells for Shift Register optimization found in the design
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-527] Pass 1: Identified 3 candidate cells for BRAM register optimization
+INFO: [Physopt 32-665] Processed cell vgg_tiny_i/vgg_tiny_0/inst/conv_in_buf_V_1_U/ram_reg. 8 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell vgg_tiny_i/vgg_tiny_0/inst/conv_wt_all_V_9_U/ram_reg. 8 registers were pushed out.
+INFO: [Physopt 32-665] Processed cell vgg_tiny_i/vgg_tiny_0/inst/conv_in_buf_V_U/ram_reg. 8 registers were pushed out.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 3 nets or cells. Created 24 new cells, deleted 0 existing cell and moved 0 existing cell
+Netlist sorting complete. Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.05 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92654 ; free virtual = 273233
+INFO: [Physopt 32-670] No setup violation found.  URAM Register Optimization was not performed.
+INFO: [Physopt 32-949] No candidate nets found for dynamic/static region interface net replication
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92654 ; free virtual = 273233
+
+Summary of Physical Synthesis Optimizations
+============================================
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization                                     |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  LUT Combining                                    |            3  |            478  |                   481  |           0  |           1  |  00:00:01  |
+|  Retime                                           |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Very High Fanout                                 |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  DSP Register                                     |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Shift Register to Pipeline                       |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Shift Register                                   |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  BRAM Register                                    |           24  |              0  |                     3  |           0  |           1  |  00:00:00  |
+|  URAM Register                                    |            0  |              0  |                     0  |           0  |           0  |  00:00:00  |
+|  Dynamic/Static Region Interface Net Replication  |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Total                                            |           27  |            478  |                   484  |           0  |           8  |  00:00:01  |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Phase 2.4.2 Physical Synthesis In Placer | Checksum: 16bc09458
+
+Time (s): cpu = 00:01:11 ; elapsed = 00:00:26 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92663 ; free virtual = 273242
+Phase 2.4 Global Placement Core | Checksum: 24b6f76dc
+
+Time (s): cpu = 00:01:14 ; elapsed = 00:00:27 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92659 ; free virtual = 273237
+Phase 2 Global Placement | Checksum: 24b6f76dc
+
+Time (s): cpu = 00:01:14 ; elapsed = 00:00:27 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92665 ; free virtual = 273243
+
+Phase 3 Detail Placement
+
+Phase 3.1 Commit Multi Column Macros
+Phase 3.1 Commit Multi Column Macros | Checksum: 27e0922ad
+
+Time (s): cpu = 00:01:17 ; elapsed = 00:00:28 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92664 ; free virtual = 273243
+
+Phase 3.2 Commit Most Macros & LUTRAMs
+Phase 3.2 Commit Most Macros & LUTRAMs | Checksum: 160f71d18
+
+Time (s): cpu = 00:01:24 ; elapsed = 00:00:31 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92660 ; free virtual = 273239
+
+Phase 3.3 Area Swap Optimization
+Phase 3.3 Area Swap Optimization | Checksum: 157a3d80a
+
+Time (s): cpu = 00:01:25 ; elapsed = 00:00:31 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92660 ; free virtual = 273239
+
+Phase 3.4 Pipeline Register Optimization
+Phase 3.4 Pipeline Register Optimization | Checksum: 15af5a1ce
+
+Time (s): cpu = 00:01:25 ; elapsed = 00:00:32 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92661 ; free virtual = 273239
+
+Phase 3.5 Fast Optimization
+Phase 3.5 Fast Optimization | Checksum: 1f03c7d91
+
+Time (s): cpu = 00:01:33 ; elapsed = 00:00:34 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92652 ; free virtual = 273230
+
+Phase 3.6 Small Shape Detail Placement
+Phase 3.6 Small Shape Detail Placement | Checksum: 1a879a3d7
+
+Time (s): cpu = 00:01:40 ; elapsed = 00:00:39 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92648 ; free virtual = 273230
+
+Phase 3.7 Re-assign LUT pins
+Phase 3.7 Re-assign LUT pins | Checksum: 1be478bad
+
+Time (s): cpu = 00:01:42 ; elapsed = 00:00:41 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92647 ; free virtual = 273229
+
+Phase 3.8 Pipeline Register Optimization
+Phase 3.8 Pipeline Register Optimization | Checksum: 1a67db89e
+
+Time (s): cpu = 00:01:42 ; elapsed = 00:00:41 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92645 ; free virtual = 273227
+
+Phase 3.9 Fast Optimization
+Phase 3.9 Fast Optimization | Checksum: 19910730b
+
+Time (s): cpu = 00:01:52 ; elapsed = 00:00:43 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92642 ; free virtual = 273221
+Phase 3 Detail Placement | Checksum: 19910730b
+
+Time (s): cpu = 00:01:52 ; elapsed = 00:00:44 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92641 ; free virtual = 273220
+
+Phase 4 Post Placement Optimization and Clean-Up
+
+Phase 4.1 Post Commit Optimization
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+
+Phase 4.1.1 Post Placement Optimization
+Post Placement Optimization Initialization | Checksum: 8645be82
+
+Phase 4.1.1.1 BUFG Insertion
+
+Starting Physical Synthesis Task
+
+Phase 1 Physical Synthesis Initialization
+INFO: [Physopt 32-721] Multithreading enabled for phys_opt_design using a maximum of 8 CPUs
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-0.177 | TNS=-0.326 |
+Phase 1 Physical Synthesis Initialization | Checksum: fb3537a4
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:00.66 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92637 ; free virtual = 273216
+INFO: [Place 46-33] Processed net vgg_tiny_i/vgg_tiny_0/inst/fm_m_axi_U/bus_write/wreq_throttle/req_fifo/U_fifo_srl/SR[0], BUFG insertion was skipped due to placement/routing conflicts.
+INFO: [Place 46-33] Processed net vgg_tiny_i/vgg_tiny_0/inst/ap_CS_fsm_state1, BUFG insertion was skipped due to placement/routing conflicts.
+INFO: [Place 46-56] BUFG insertion identified 2 candidate nets. Inserted BUFG: 0, Replicated BUFG Driver: 0, Skipped due to Placement/Routing Conflicts: 2, Skipped due to Timing Degradation: 0, Skipped due to Illegal Netlist: 0.
+Ending Physical Synthesis Task | Checksum: 11e3e0ee9
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:01 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92634 ; free virtual = 273213
+Phase 4.1.1.1 BUFG Insertion | Checksum: 8645be82
+
+Time (s): cpu = 00:02:08 ; elapsed = 00:00:49 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92635 ; free virtual = 273214
+
+Phase 4.1.1.2 Post Placement Timing Optimization
+INFO: [Place 30-746] Post Placement Timing Summary WNS=0.505. For the most accurate timing information please run report_timing.
+Phase 4.1.1.2 Post Placement Timing Optimization | Checksum: 12bafd838
+
+Time (s): cpu = 00:02:11 ; elapsed = 00:00:52 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92632 ; free virtual = 273211
+
+Time (s): cpu = 00:02:11 ; elapsed = 00:00:52 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92633 ; free virtual = 273211
+Phase 4.1 Post Commit Optimization | Checksum: 12bafd838
+
+Time (s): cpu = 00:02:11 ; elapsed = 00:00:52 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92631 ; free virtual = 273209
+
+Phase 4.2 Post Placement Cleanup
+Phase 4.2 Post Placement Cleanup | Checksum: 12bafd838
+
+Time (s): cpu = 00:02:11 ; elapsed = 00:00:52 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92630 ; free virtual = 273209
+
+Phase 4.3 Placer Reporting
+
+Phase 4.3.1 Print Estimated Congestion
+INFO: [Place 30-612] Post-Placement Estimated Congestion 
+ ____________________________________________________
+|           | Global Congestion | Short Congestion  |
+| Direction | Region Size       | Region Size       |
+|___________|___________________|___________________|
+|      North|                1x1|                2x2|
+|___________|___________________|___________________|
+|      South|                1x1|                2x2|
+|___________|___________________|___________________|
+|       East|                1x1|                1x1|
+|___________|___________________|___________________|
+|       West|                1x1|                1x1|
+|___________|___________________|___________________|
+
+Phase 4.3.1 Print Estimated Congestion | Checksum: 12bafd838
+
+Time (s): cpu = 00:02:11 ; elapsed = 00:00:53 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92634 ; free virtual = 273212
+Phase 4.3 Placer Reporting | Checksum: 12bafd838
+
+Time (s): cpu = 00:02:12 ; elapsed = 00:00:53 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92631 ; free virtual = 273210
+
+Phase 4.4 Final Placement Cleanup
+Netlist sorting complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92632 ; free virtual = 273210
+
+Time (s): cpu = 00:02:12 ; elapsed = 00:00:53 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92632 ; free virtual = 273210
+Phase 4 Post Placement Optimization and Clean-Up | Checksum: 190638b6f
+
+Time (s): cpu = 00:02:12 ; elapsed = 00:00:53 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92634 ; free virtual = 273213
+Ending Placer Task | Checksum: ae2fb307
+
+Time (s): cpu = 00:02:12 ; elapsed = 00:00:53 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92637 ; free virtual = 273216
+INFO: [Common 17-83] Releasing license: Implementation
+103 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+place_design completed successfully
+place_design: Time (s): cpu = 00:02:15 ; elapsed = 00:00:54 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92670 ; free virtual = 273250
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Write XDEF Complete: Time (s): cpu = 00:00:06 ; elapsed = 00:00:03 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92654 ; free virtual = 273260
+INFO: [Common 17-1381] The checkpoint '/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.runs/impl_1/vgg_tiny_wrapper_placed.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:11 ; elapsed = 00:00:05 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92675 ; free virtual = 273257
+INFO: [runtcl-4] Executing : report_io -file vgg_tiny_wrapper_io_placed.rpt
+report_io: Time (s): cpu = 00:00:00.12 ; elapsed = 00:00:00.24 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92663 ; free virtual = 273244
+INFO: [runtcl-4] Executing : report_utilization -file vgg_tiny_wrapper_utilization_placed.rpt -pb vgg_tiny_wrapper_utilization_placed.pb
+INFO: [runtcl-4] Executing : report_control_sets -verbose -file vgg_tiny_wrapper_control_sets_placed.rpt
+report_control_sets: Time (s): cpu = 00:00:00.11 ; elapsed = 00:00:00.21 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92674 ; free virtual = 273255
+Command: phys_opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+
+Starting Initial Update Timing Task
+
+Time (s): cpu = 00:00:09 ; elapsed = 00:00:03 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92655 ; free virtual = 273236
+INFO: [Vivado_Tcl 4-383] Design worst setup slack (WNS) is greater than or equal to 0.000 ns. Skipping all physical synthesis optimizations.
+INFO: [Vivado_Tcl 4-232] No setup violation found. The netlist was not modified.
+INFO: [Common 17-83] Releasing license: Implementation
+112 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+phys_opt_design completed successfully
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Write XDEF Complete: Time (s): cpu = 00:00:06 ; elapsed = 00:00:03 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92611 ; free virtual = 273228
+INFO: [Common 17-1381] The checkpoint '/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.runs/impl_1/vgg_tiny_wrapper_physopt.dcp' has been generated.
+Command: route_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+Running DRC as a precondition to command route_design
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+
+
+Starting Routing Task
+INFO: [Route 35-254] Multithreading enabled for route_design using a maximum of 8 CPUs
+
+Phase 1 Build RT Design
+Checksum: PlaceDB: 44722fef ConstDB: 0 ShapeSum: 69bd8318 RouteDB: 0
+Post Restoration Checksum: NetGraph: 2ed680a9 NumContArr: 55b2c5d3 Constraints: 0 Timing: 0
+Phase 1 Build RT Design | Checksum: 8489467c
+
+Time (s): cpu = 00:00:39 ; elapsed = 00:00:27 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92514 ; free virtual = 273105
+
+Phase 2 Router Initialization
+
+Phase 2.1 Fix Topology Constraints
+Phase 2.1 Fix Topology Constraints | Checksum: 8489467c
+
+Time (s): cpu = 00:00:39 ; elapsed = 00:00:28 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92480 ; free virtual = 273071
+
+Phase 2.2 Pre Route Cleanup
+Phase 2.2 Pre Route Cleanup | Checksum: 8489467c
+
+Time (s): cpu = 00:00:39 ; elapsed = 00:00:28 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92480 ; free virtual = 273071
+ Number of Nodes with overlaps = 0
+
+Phase 2.3 Update Timing
+Phase 2.3 Update Timing | Checksum: 130906770
+
+Time (s): cpu = 00:00:54 ; elapsed = 00:00:34 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92459 ; free virtual = 273047
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.478  | TNS=0.000  | WHS=-0.182 | THS=-195.889|
+
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 0 %
+  Global Horizontal Routing Utilization  = 0 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 23872
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 23872
+  Number of Partially Routed Nets     = 0
+  Number of Node Overlaps             = 0
+
+Phase 2 Router Initialization | Checksum: 108e65beb
+
+Time (s): cpu = 00:01:03 ; elapsed = 00:00:36 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92417 ; free virtual = 273007
+
+Phase 3 Initial Routing
+
+Phase 3.1 Global Routing
+Phase 3.1 Global Routing | Checksum: 108e65beb
+
+Time (s): cpu = 00:01:03 ; elapsed = 00:00:36 . Memory (MB): peak = 3325.395 ; gain = 0.000 ; free physical = 92416 ; free virtual = 273006
+Phase 3 Initial Routing | Checksum: 159802294
+
+Time (s): cpu = 00:01:24 ; elapsed = 00:00:43 . Memory (MB): peak = 3345.352 ; gain = 19.957 ; free physical = 92370 ; free virtual = 272972
+
+Phase 4 Rip-up And Reroute
+
+Phase 4.1 Global Iteration 0
+ Number of Nodes with overlaps = 2983
+ Number of Nodes with overlaps = 781
+ Number of Nodes with overlaps = 257
+ Number of Nodes with overlaps = 100
+ Number of Nodes with overlaps = 49
+ Number of Nodes with overlaps = 22
+ Number of Nodes with overlaps = 8
+ Number of Nodes with overlaps = 2
+ Number of Nodes with overlaps = 1
+ Number of Nodes with overlaps = 1
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.180  | TNS=0.000  | WHS=N/A    | THS=N/A    |
+
+Phase 4.1 Global Iteration 0 | Checksum: 10ea97ad1
+
+Time (s): cpu = 00:02:34 ; elapsed = 00:01:41 . Memory (MB): peak = 3345.352 ; gain = 19.957 ; free physical = 92348 ; free virtual = 272951
+
+Phase 4.2 Global Iteration 1
+ Number of Nodes with overlaps = 9
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.180  | TNS=0.000  | WHS=N/A    | THS=N/A    |
+
+Phase 4.2 Global Iteration 1 | Checksum: 1ee269e13
+
+Time (s): cpu = 00:02:36 ; elapsed = 00:01:42 . Memory (MB): peak = 3345.352 ; gain = 19.957 ; free physical = 92346 ; free virtual = 272950
+Phase 4 Rip-up And Reroute | Checksum: 1ee269e13
+
+Time (s): cpu = 00:02:36 ; elapsed = 00:01:42 . Memory (MB): peak = 3345.352 ; gain = 19.957 ; free physical = 92345 ; free virtual = 272948
+
+Phase 5 Delay and Skew Optimization
+
+Phase 5.1 Delay CleanUp
+
+Phase 5.1.1 Update Timing
+Phase 5.1.1 Update Timing | Checksum: 20c3f8be0
+
+Time (s): cpu = 00:02:39 ; elapsed = 00:01:43 . Memory (MB): peak = 3345.352 ; gain = 19.957 ; free physical = 92346 ; free virtual = 272950
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.295  | TNS=0.000  | WHS=N/A    | THS=N/A    |
+
+Phase 5.1 Delay CleanUp | Checksum: 20c3f8be0
+
+Time (s): cpu = 00:02:39 ; elapsed = 00:01:43 . Memory (MB): peak = 3345.352 ; gain = 19.957 ; free physical = 92346 ; free virtual = 272950
+
+Phase 5.2 Clock Skew Optimization
+Phase 5.2 Clock Skew Optimization | Checksum: 20c3f8be0
+
+Time (s): cpu = 00:02:39 ; elapsed = 00:01:43 . Memory (MB): peak = 3345.352 ; gain = 19.957 ; free physical = 92344 ; free virtual = 272948
+Phase 5 Delay and Skew Optimization | Checksum: 20c3f8be0
+
+Time (s): cpu = 00:02:39 ; elapsed = 00:01:43 . Memory (MB): peak = 3345.352 ; gain = 19.957 ; free physical = 92346 ; free virtual = 272950
+
+Phase 6 Post Hold Fix
+
+Phase 6.1 Hold Fix Iter
+
+Phase 6.1.1 Update Timing
+Phase 6.1.1 Update Timing | Checksum: 1f648a2b1
+
+Time (s): cpu = 00:02:43 ; elapsed = 00:01:45 . Memory (MB): peak = 3345.352 ; gain = 19.957 ; free physical = 92345 ; free virtual = 272949
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.295  | TNS=0.000  | WHS=0.018  | THS=0.000  |
+
+Phase 6.1 Hold Fix Iter | Checksum: 205e81f34
+
+Time (s): cpu = 00:02:43 ; elapsed = 00:01:45 . Memory (MB): peak = 3345.352 ; gain = 19.957 ; free physical = 92346 ; free virtual = 272950
+Phase 6 Post Hold Fix | Checksum: 205e81f34
+
+Time (s): cpu = 00:02:44 ; elapsed = 00:01:45 . Memory (MB): peak = 3345.352 ; gain = 19.957 ; free physical = 92347 ; free virtual = 272951
+
+Phase 7 Route finalize
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 6.75577 %
+  Global Horizontal Routing Utilization  = 8.31339 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 0
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 0
+  Number of Partially Routed Nets     = 0
+  Number of Node Overlaps             = 0
+
+Phase 7 Route finalize | Checksum: 1d54f25d8
+
+Time (s): cpu = 00:02:44 ; elapsed = 00:01:45 . Memory (MB): peak = 3345.352 ; gain = 19.957 ; free physical = 92345 ; free virtual = 272948
+
+Phase 8 Verifying routed nets
+
+ Verification completed successfully
+Phase 8 Verifying routed nets | Checksum: 1d54f25d8
+
+Time (s): cpu = 00:02:44 ; elapsed = 00:01:45 . Memory (MB): peak = 3345.352 ; gain = 19.957 ; free physical = 92344 ; free virtual = 272948
+
+Phase 9 Depositing Routes
+Phase 9 Depositing Routes | Checksum: 15de69a7f
+
+Time (s): cpu = 00:02:47 ; elapsed = 00:01:47 . Memory (MB): peak = 3361.355 ; gain = 35.961 ; free physical = 92347 ; free virtual = 272951
+
+Phase 10 Post Router Timing
+INFO: [Route 35-57] Estimated Timing Summary | WNS=0.295  | TNS=0.000  | WHS=0.018  | THS=0.000  |
+
+INFO: [Route 35-327] The final timing numbers are based on the router estimated timing analysis. For a complete and accurate timing signoff, please run report_timing_summary.
+Phase 10 Post Router Timing | Checksum: 15de69a7f
+
+Time (s): cpu = 00:02:50 ; elapsed = 00:01:48 . Memory (MB): peak = 3361.355 ; gain = 35.961 ; free physical = 92347 ; free virtual = 272951
+INFO: [Route 35-16] Router Completed Successfully
+
+Time (s): cpu = 00:02:50 ; elapsed = 00:01:48 . Memory (MB): peak = 3361.355 ; gain = 35.961 ; free physical = 92398 ; free virtual = 273002
+
+Routing Is Done.
+INFO: [Common 17-83] Releasing license: Implementation
+128 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+route_design completed successfully
+route_design: Time (s): cpu = 00:02:54 ; elapsed = 00:01:50 . Memory (MB): peak = 3361.355 ; gain = 35.961 ; free physical = 92399 ; free virtual = 273003
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Write XDEF Complete: Time (s): cpu = 00:00:06 ; elapsed = 00:00:03 . Memory (MB): peak = 3361.363 ; gain = 0.008 ; free physical = 92356 ; free virtual = 272999
+INFO: [Common 17-1381] The checkpoint '/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.runs/impl_1/vgg_tiny_wrapper_routed.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:12 ; elapsed = 00:00:07 . Memory (MB): peak = 3369.359 ; gain = 8.004 ; free physical = 92376 ; free virtual = 272991
+INFO: [runtcl-4] Executing : report_drc -file vgg_tiny_wrapper_drc_routed.rpt -pb vgg_tiny_wrapper_drc_routed.pb -rpx vgg_tiny_wrapper_drc_routed.rpx
+Command: report_drc -file vgg_tiny_wrapper_drc_routed.rpt -pb vgg_tiny_wrapper_drc_routed.pb -rpx vgg_tiny_wrapper_drc_routed.rpx
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 8 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file /home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.runs/impl_1/vgg_tiny_wrapper_drc_routed.rpt.
+report_drc completed successfully
+INFO: [runtcl-4] Executing : report_methodology -file vgg_tiny_wrapper_methodology_drc_routed.rpt -pb vgg_tiny_wrapper_methodology_drc_routed.pb -rpx vgg_tiny_wrapper_methodology_drc_routed.rpx
+Command: report_methodology -file vgg_tiny_wrapper_methodology_drc_routed.rpt -pb vgg_tiny_wrapper_methodology_drc_routed.pb -rpx vgg_tiny_wrapper_methodology_drc_routed.rpx
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [DRC 23-133] Running Methodology with 8 threads
+INFO: [Vivado_Tcl 2-1520] The results of Report Methodology are in file /home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.runs/impl_1/vgg_tiny_wrapper_methodology_drc_routed.rpt.
+report_methodology completed successfully
+report_methodology: Time (s): cpu = 00:00:20 ; elapsed = 00:00:06 . Memory (MB): peak = 3377.371 ; gain = 0.000 ; free physical = 92361 ; free virtual = 272973
+INFO: [runtcl-4] Executing : report_power -file vgg_tiny_wrapper_power_routed.rpt -pb vgg_tiny_wrapper_power_summary_routed.pb -rpx vgg_tiny_wrapper_power_routed.rpx
+Command: report_power -file vgg_tiny_wrapper_power_routed.rpt -pb vgg_tiny_wrapper_power_summary_routed.pb -rpx vgg_tiny_wrapper_power_routed.rpx
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+140 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+report_power: Time (s): cpu = 00:00:16 ; elapsed = 00:00:05 . Memory (MB): peak = 3401.375 ; gain = 24.004 ; free physical = 92321 ; free virtual = 272944
+INFO: [runtcl-4] Executing : report_route_status -file vgg_tiny_wrapper_route_status.rpt -pb vgg_tiny_wrapper_route_status.pb
+INFO: [runtcl-4] Executing : report_timing_summary -max_paths 10 -report_unconstrained -file vgg_tiny_wrapper_timing_summary_routed.rpt -pb vgg_tiny_wrapper_timing_summary_routed.pb -rpx vgg_tiny_wrapper_timing_summary_routed.rpx -warn_on_violation 
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+INFO: [runtcl-4] Executing : report_incremental_reuse -file vgg_tiny_wrapper_incremental_reuse_routed.rpt
+INFO: [Vivado_Tcl 4-1062] Incremental flow is disabled. No incremental reuse Info to report.
+INFO: [runtcl-4] Executing : report_clock_utilization -file vgg_tiny_wrapper_clock_utilization_routed.rpt
+INFO: [runtcl-4] Executing : report_bus_skew -warn_on_violation -file vgg_tiny_wrapper_bus_skew_routed.rpt -pb vgg_tiny_wrapper_bus_skew_routed.pb -rpx vgg_tiny_wrapper_bus_skew_routed.rpx
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+INFO: [Common 17-206] Exiting Vivado at Thu Dec  3 18:28:04 2026...
+#-----------------------------------------------------------
+# Vivado v2022.2 (64-bit)
+# SW Build 3671981 on Fri Oct 14 04:59:54 MDT 2022
+# IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+# Start of session at: Thu Dec  3 18:29:31 2026
+# Process ID: 31862
+# Current directory: /home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.runs/impl_1
+# Command line: vivado -log vgg_tiny_wrapper.vdi -applog -product Vivado -messageDb vivado.pb -mode batch -source vgg_tiny_wrapper.tcl -notrace
+# Log file: /home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.runs/impl_1/vgg_tiny_wrapper.vdi
+# Journal file: /home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.runs/impl_1/vivado.jou
+# Running On: hunmin.ece.iit.edu, OS: Linux, CPU Frequency: 2600.000 MHz, CPU Physical cores: 24, Host memory: 404154 MB
+#-----------------------------------------------------------
+source vgg_tiny_wrapper.tcl -notrace
+Command: open_checkpoint vgg_tiny_wrapper_routed.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.06 . Memory (MB): peak = 1384.500 ; gain = 0.000 ; free physical = 92910 ; free virtual = 273522
+INFO: [Device 21-403] Loading part xc7z020clg400-1
+Netlist sorting complete. Time (s): cpu = 00:00:00.29 ; elapsed = 00:00:00.29 . Memory (MB): peak = 1744.246 ; gain = 0.000 ; free physical = 92345 ; free virtual = 272972
+INFO: [Netlist 29-17] Analyzing 2384 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2022.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+Reading XDEF placement.
+Reading placer database...
+Reading XDEF routing.
+Read XDEF Files: Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 2451.535 ; gain = 21.895 ; free physical = 91591 ; free virtual = 272217
+Restored from archive | CPU: 3.490000 secs | Memory: 31.108543 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 2451.535 ; gain = 21.895 ; free physical = 91591 ; free virtual = 272217
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2451.535 ; gain = 0.000 ; free physical = 91584 ; free virtual = 272210
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 553 instances were transformed.
+  RAM16X1S => RAM32X1S (RAMS32): 368 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 2 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 2 instances
+  RAM64X1D => RAM64X1D (RAMD64E(x2)): 128 instances
+  SRLC32E => SRL16E: 53 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2022.2 (64-bit) build 3671981
+OpenCheckpoint Checksum | Checksum: 15c7500d4
+----- Checksum: PlaceDB: 2c4a417f ShapeSum: 69bd8318 RouteDB: c66d3c3d 
+open_checkpoint: Time (s): cpu = 00:00:32 ; elapsed = 00:00:34 . Memory (MB): peak = 2455.535 ; gain = 1071.039 ; free physical = 91579 ; free virtual = 272207
+Command: write_bitstream -force vgg_tiny_wrapper.bit
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+Running DRC as a precondition to command write_bitstream
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/apps/Xilinx/Vivado/2022.2/data/ip'.
+INFO: [DRC 23-27] Running DRC with 8 threads
+WARNING: [DRC DPIP-1] Input pipelining: DSP vgg_tiny_i/vgg_tiny_0/inst/grp_load_input_tile_fu_1064/mul_7ns_8ns_14_1_1_U109/dout input vgg_tiny_i/vgg_tiny_0/inst/grp_load_input_tile_fu_1064/mul_7ns_8ns_14_1_1_U109/dout/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+WARNING: [DRC DPOP-1] PREG Output pipelining: DSP vgg_tiny_i/vgg_tiny_0/inst/grp_conv_3x3_fu_1081/grp_conv_3x3_Pipeline_ACT_VITIS_LOOP_201_9_VITIS_LOOP_203_10_fu_581/mul_32s_32s_55_2_1_U221/tmp_product output vgg_tiny_i/vgg_tiny_0/inst/grp_conv_3x3_fu_1081/grp_conv_3x3_Pipeline_ACT_VITIS_LOOP_201_9_VITIS_LOOP_203_10_fu_581/mul_32s_32s_55_2_1_U221/tmp_product/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+WARNING: [DRC DPOP-1] PREG Output pipelining: DSP vgg_tiny_i/vgg_tiny_0/inst/grp_conv_3x3_fu_1081/grp_conv_3x3_Pipeline_ACT_VITIS_LOOP_201_9_VITIS_LOOP_203_10_fu_581/mul_32s_32s_55_2_1_U221/tmp_product__0 output vgg_tiny_i/vgg_tiny_0/inst/grp_conv_3x3_fu_1081/grp_conv_3x3_Pipeline_ACT_VITIS_LOOP_201_9_VITIS_LOOP_203_10_fu_581/mul_32s_32s_55_2_1_U221/tmp_product__0/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+WARNING: [DRC DPOP-1] PREG Output pipelining: DSP vgg_tiny_i/vgg_tiny_0/inst/grp_conv_3x3_fu_1081/grp_conv_3x3_Pipeline_ACT_VITIS_LOOP_201_9_VITIS_LOOP_203_10_fu_581/mul_49ns_32s_64_5_1_U224/tmp_product output vgg_tiny_i/vgg_tiny_0/inst/grp_conv_3x3_fu_1081/grp_conv_3x3_Pipeline_ACT_VITIS_LOOP_201_9_VITIS_LOOP_203_10_fu_581/mul_49ns_32s_64_5_1_U224/tmp_product/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+WARNING: [DRC DPOP-1] PREG Output pipelining: DSP vgg_tiny_i/vgg_tiny_0/inst/grp_conv_3x3_fu_1081/grp_conv_3x3_Pipeline_ACT_VITIS_LOOP_201_9_VITIS_LOOP_203_10_fu_581/mul_64s_15ns_64_5_1_U225/tmp_product output vgg_tiny_i/vgg_tiny_0/inst/grp_conv_3x3_fu_1081/grp_conv_3x3_Pipeline_ACT_VITIS_LOOP_201_9_VITIS_LOOP_203_10_fu_581/mul_64s_15ns_64_5_1_U225/tmp_product/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+WARNING: [DRC DPOP-1] PREG Output pipelining: DSP vgg_tiny_i/vgg_tiny_0/inst/mul_32s_28s_55_2_1_U454/tmp_product output vgg_tiny_i/vgg_tiny_0/inst/mul_32s_28s_55_2_1_U454/tmp_product/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+WARNING: [DRC DPOP-1] PREG Output pipelining: DSP vgg_tiny_i/vgg_tiny_0/inst/mul_32s_28s_55_2_1_U454/tmp_product__0 output vgg_tiny_i/vgg_tiny_0/inst/mul_32s_28s_55_2_1_U454/tmp_product__0/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+WARNING: [DRC DPOP-1] PREG Output pipelining: DSP vgg_tiny_i/vgg_tiny_0/inst/mul_32s_28s_55_2_1_U457/tmp_product output vgg_tiny_i/vgg_tiny_0/inst/mul_32s_28s_55_2_1_U457/tmp_product/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+WARNING: [DRC DPOP-1] PREG Output pipelining: DSP vgg_tiny_i/vgg_tiny_0/inst/mul_32s_28s_55_2_1_U457/tmp_product__0 output vgg_tiny_i/vgg_tiny_0/inst/mul_32s_28s_55_2_1_U457/tmp_product__0/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+WARNING: [DRC DPOP-1] PREG Output pipelining: DSP vgg_tiny_i/vgg_tiny_0/inst/mul_49ns_32s_64_5_1_U455/tmp_product output vgg_tiny_i/vgg_tiny_0/inst/mul_49ns_32s_64_5_1_U455/tmp_product/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+WARNING: [DRC DPOP-1] PREG Output pipelining: DSP vgg_tiny_i/vgg_tiny_0/inst/mul_64s_15ns_64_5_1_U456/tmp_product output vgg_tiny_i/vgg_tiny_0/inst/mul_64s_15ns_64_5_1_U456/tmp_product/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+WARNING: [DRC DPOP-2] MREG Output pipelining: DSP vgg_tiny_i/vgg_tiny_0/inst/grp_conv_3x3_fu_1081/grp_conv_3x3_Pipeline_ACT_VITIS_LOOP_201_9_VITIS_LOOP_203_10_fu_581/mul_32s_32s_55_2_1_U221/dout_reg multiplier stage vgg_tiny_i/vgg_tiny_0/inst/grp_conv_3x3_fu_1081/grp_conv_3x3_Pipeline_ACT_VITIS_LOOP_201_9_VITIS_LOOP_203_10_fu_581/mul_32s_32s_55_2_1_U221/dout_reg/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC DPOP-2] MREG Output pipelining: DSP vgg_tiny_i/vgg_tiny_0/inst/grp_conv_3x3_fu_1081/grp_conv_3x3_Pipeline_ACT_VITIS_LOOP_201_9_VITIS_LOOP_203_10_fu_581/mul_32s_32s_55_2_1_U221/dout_reg__0 multiplier stage vgg_tiny_i/vgg_tiny_0/inst/grp_conv_3x3_fu_1081/grp_conv_3x3_Pipeline_ACT_VITIS_LOOP_201_9_VITIS_LOOP_203_10_fu_581/mul_32s_32s_55_2_1_U221/dout_reg__0/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC DPOP-2] MREG Output pipelining: DSP vgg_tiny_i/vgg_tiny_0/inst/grp_conv_3x3_fu_1081/grp_conv_3x3_Pipeline_ACT_VITIS_LOOP_201_9_VITIS_LOOP_203_10_fu_581/mul_32s_32s_55_2_1_U221/tmp_product multiplier stage vgg_tiny_i/vgg_tiny_0/inst/grp_conv_3x3_fu_1081/grp_conv_3x3_Pipeline_ACT_VITIS_LOOP_201_9_VITIS_LOOP_203_10_fu_581/mul_32s_32s_55_2_1_U221/tmp_product/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC DPOP-2] MREG Output pipelining: DSP vgg_tiny_i/vgg_tiny_0/inst/grp_conv_3x3_fu_1081/grp_conv_3x3_Pipeline_ACT_VITIS_LOOP_201_9_VITIS_LOOP_203_10_fu_581/mul_32s_32s_55_2_1_U221/tmp_product__0 multiplier stage vgg_tiny_i/vgg_tiny_0/inst/grp_conv_3x3_fu_1081/grp_conv_3x3_Pipeline_ACT_VITIS_LOOP_201_9_VITIS_LOOP_203_10_fu_581/mul_32s_32s_55_2_1_U221/tmp_product__0/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC DPOP-2] MREG Output pipelining: DSP vgg_tiny_i/vgg_tiny_0/inst/grp_conv_3x3_fu_1081/grp_conv_3x3_Pipeline_ACT_VITIS_LOOP_201_9_VITIS_LOOP_203_10_fu_581/mul_49ns_32s_64_5_1_U224/buff0_reg__0 multiplier stage vgg_tiny_i/vgg_tiny_0/inst/grp_conv_3x3_fu_1081/grp_conv_3x3_Pipeline_ACT_VITIS_LOOP_201_9_VITIS_LOOP_203_10_fu_581/mul_49ns_32s_64_5_1_U224/buff0_reg__0/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC DPOP-2] MREG Output pipelining: DSP vgg_tiny_i/vgg_tiny_0/inst/grp_load_input_tile_fu_1064/mul_7ns_8ns_14_1_1_U109/dout multiplier stage vgg_tiny_i/vgg_tiny_0/inst/grp_load_input_tile_fu_1064/mul_7ns_8ns_14_1_1_U109/dout/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC DPOP-2] MREG Output pipelining: DSP vgg_tiny_i/vgg_tiny_0/inst/mul_32s_28s_55_2_1_U454/dout_reg multiplier stage vgg_tiny_i/vgg_tiny_0/inst/mul_32s_28s_55_2_1_U454/dout_reg/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC DPOP-2] MREG Output pipelining: DSP vgg_tiny_i/vgg_tiny_0/inst/mul_32s_28s_55_2_1_U454/dout_reg__0 multiplier stage vgg_tiny_i/vgg_tiny_0/inst/mul_32s_28s_55_2_1_U454/dout_reg__0/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC DPOP-2] MREG Output pipelining: DSP vgg_tiny_i/vgg_tiny_0/inst/mul_32s_28s_55_2_1_U454/tmp_product multiplier stage vgg_tiny_i/vgg_tiny_0/inst/mul_32s_28s_55_2_1_U454/tmp_product/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC DPOP-2] MREG Output pipelining: DSP vgg_tiny_i/vgg_tiny_0/inst/mul_32s_28s_55_2_1_U454/tmp_product__0 multiplier stage vgg_tiny_i/vgg_tiny_0/inst/mul_32s_28s_55_2_1_U454/tmp_product__0/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC DPOP-2] MREG Output pipelining: DSP vgg_tiny_i/vgg_tiny_0/inst/mul_32s_28s_55_2_1_U457/dout_reg multiplier stage vgg_tiny_i/vgg_tiny_0/inst/mul_32s_28s_55_2_1_U457/dout_reg/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC DPOP-2] MREG Output pipelining: DSP vgg_tiny_i/vgg_tiny_0/inst/mul_32s_28s_55_2_1_U457/dout_reg__0 multiplier stage vgg_tiny_i/vgg_tiny_0/inst/mul_32s_28s_55_2_1_U457/dout_reg__0/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC DPOP-2] MREG Output pipelining: DSP vgg_tiny_i/vgg_tiny_0/inst/mul_32s_28s_55_2_1_U457/tmp_product multiplier stage vgg_tiny_i/vgg_tiny_0/inst/mul_32s_28s_55_2_1_U457/tmp_product/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC DPOP-2] MREG Output pipelining: DSP vgg_tiny_i/vgg_tiny_0/inst/mul_32s_28s_55_2_1_U457/tmp_product__0 multiplier stage vgg_tiny_i/vgg_tiny_0/inst/mul_32s_28s_55_2_1_U457/tmp_product__0/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC DPOP-2] MREG Output pipelining: DSP vgg_tiny_i/vgg_tiny_0/inst/mul_49ns_32s_64_5_1_U455/buff0_reg__0 multiplier stage vgg_tiny_i/vgg_tiny_0/inst/mul_49ns_32s_64_5_1_U455/buff0_reg__0/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+WARNING: [DRC PDCN-1569] LUT equation term check: Used physical LUT pin 'A1' of cell vgg_tiny_i/axi_mem_intercon/s00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/gpregsm1.user_valid_i_1 (pin vgg_tiny_i/axi_mem_intercon/s00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/gpregsm1.user_valid_i_1/I1) is not included in the LUT equation: 'O6=(A5)+((~A5)*(~A4)*A6)'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+WARNING: [DRC PDCN-1569] LUT equation term check: Used physical LUT pin 'A2' of cell vgg_tiny_i/axi_mem_intercon/s00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_BURSTS.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/gpregsm1.user_valid_i_1 (pin vgg_tiny_i/axi_mem_intercon/s00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_BURSTS.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/gpregsm1.user_valid_i_1/I1) is not included in the LUT equation: 'O6=(A5)+((~A5)*(~A4)*A1)'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+WARNING: [DRC PDCN-1569] LUT equation term check: Used physical LUT pin 'A2' of cell vgg_tiny_i/axi_mem_intercon/s00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/gpregsm1.user_valid_i_1 (pin vgg_tiny_i/axi_mem_intercon/s00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/gpregsm1.user_valid_i_1/I1) is not included in the LUT equation: 'O6=(A5)+((~A5)*(~A3)*A4)'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+WARNING: [DRC PDCN-1569] LUT equation term check: Used physical LUT pin 'A5' of cell vgg_tiny_i/axi_mem_intercon_1/s00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/gpregsm1.user_valid_i_1 (pin vgg_tiny_i/axi_mem_intercon_1/s00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/gpregsm1.user_valid_i_1/I1) is not included in the LUT equation: 'O6=(A2)+((~A2)*(~A6)*A3)'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+WARNING: [DRC RTSTAT-10] No routable loads: 44 net(s) have no routable loads. The problem bus(es) and/or net(s) are vgg_tiny_i/axi_mem_intercon/s00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_BURSTS.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/aempty_fwft_i, vgg_tiny_i/axi_mem_intercon/s00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/aempty_fwft_i, vgg_tiny_i/axi_mem_intercon/s00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/aempty_fwft_i, vgg_tiny_i/axi_mem_intercon_1/s00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/aempty_fwft_i, vgg_tiny_i/axi_mem_intercon/s00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.rd_rst_reg[2:0], vgg_tiny_i/axi_mem_intercon_1/s00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.rd_rst_reg[2:0], vgg_tiny_i/axi_mem_intercon/s00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.rd_rst_reg[2:0], vgg_tiny_i/axi_mem_intercon/s00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_BURSTS.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.rd_rst_reg[2:0], vgg_tiny_i/axi_mem_intercon/s00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_BURSTS.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.wr_rst_reg[2:0], vgg_tiny_i/axi_mem_intercon/s00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.wr_rst_reg[2:0], vgg_tiny_i/axi_mem_intercon_1/s00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.wr_rst_reg[2:0], vgg_tiny_i/axi_mem_intercon/s00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.wr_rst_reg[2:0], vgg_tiny_i/axi_mem_intercon/s00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.wr/gwss.wsts/ram_afull_fb, vgg_tiny_i/axi_mem_intercon/s00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_BURSTS.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.wr/gwss.wsts/ram_afull_fb, vgg_tiny_i/axi_mem_intercon_1/s00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.wr/gwss.wsts/ram_afull_fb... and (the first 15 of 28 listed).
+INFO: [Vivado 12-3199] DRC finished with 0 Errors, 31 Warnings
+INFO: [Vivado 12-3200] Please refer to the DRC report (report_drc) for more information.
+INFO: [Designutils 20-2272] Running write_bitstream with 8 threads.
+Loading data files...
+Loading site data...
+Loading route data...
+Processing options...
+Creating bitmap...
+Creating bitstream...
+Writing bitstream ./vgg_tiny_wrapper.bit...
+INFO: [Vivado 12-1842] Bitgen Completed Successfully.
+INFO: [Common 17-83] Releasing license: Implementation
+21 Infos, 31 Warnings, 0 Critical Warnings and 0 Errors encountered.
+write_bitstream completed successfully
+write_bitstream: Time (s): cpu = 00:00:46 ; elapsed = 00:00:30 . Memory (MB): peak = 2991.750 ; gain = 536.215 ; free physical = 91656 ; free virtual = 272274
+INFO: [Common 17-206] Exiting Vivado at Thu Dec  3 18:30:39 2026...

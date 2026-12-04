@@ -1,0 +1,429 @@
+
+*** Running vivado
+    with args -log vgg_tiny_auto_us_0.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source vgg_tiny_auto_us_0.tcl
+
+
+****** Vivado v2022.2 (64-bit)
+  **** SW Build 3671981 on Fri Oct 14 04:59:54 MDT 2022
+  **** IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+source vgg_tiny_auto_us_0.tcl -notrace
+create_project: Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 1446.000 ; gain = 2.020 ; free physical = 91939 ; free virtual = 272439
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository '/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/FinalReport/hls/vitis.prj/solution1'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/apps/Xilinx/Vivado/2022.2/data/ip'.
+INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: vgg_tiny_auto_us_0
+Command: synth_design -top vgg_tiny_auto_us_0 -part xc7z020clg400-1 -incremental_mode off -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Device 21-403] Loading part xc7z020clg400-1
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 4 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 68528
+INFO: [Synth 8-11241] undeclared symbol 'REGCCE', assumed default net type 'wire' [/apps/Xilinx/Vivado/2022.2/data/verilog/src/unimacro/BRAM_SINGLE_MACRO.v:2170]
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:07 ; elapsed = 00:00:10 . Memory (MB): peak = 2099.312 ; gain = 369.617 ; free physical = 85231 ; free virtual = 265738
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1159.651; parent = 1041.228; children = 118.424
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3383.621; parent = 2111.219; children = 1272.402
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'vgg_tiny_auto_us_0' [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ip/vgg_tiny_auto_us_0/synth/vgg_tiny_auto_us_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'axi_dwidth_converter_v2_1_27_top' [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/4675/hdl/axi_dwidth_converter_v2_1_vlsyn_rfs.v:14461]
+INFO: [Synth 8-6157] synthesizing module 'axi_dwidth_converter_v2_1_27_axi_upsizer' [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/4675/hdl/axi_dwidth_converter_v2_1_vlsyn_rfs.v:7037]
+INFO: [Synth 8-6157] synthesizing module 'axi_dwidth_converter_v2_1_27_w_upsizer' [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/4675/hdl/axi_dwidth_converter_v2_1_vlsyn_rfs.v:5562]
+INFO: [Synth 8-6155] done synthesizing module 'axi_dwidth_converter_v2_1_27_w_upsizer' (0#1) [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/4675/hdl/axi_dwidth_converter_v2_1_vlsyn_rfs.v:5562]
+INFO: [Synth 8-6157] synthesizing module 'axi_dwidth_converter_v2_1_27_a_upsizer' [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/4675/hdl/axi_dwidth_converter_v2_1_vlsyn_rfs.v:3602]
+INFO: [Synth 8-6157] synthesizing module 'generic_baseblocks_v2_1_0_command_fifo' [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/b752/hdl/generic_baseblocks_v2_1_vl_rfs.v:654]
+INFO: [Synth 8-6155] done synthesizing module 'generic_baseblocks_v2_1_0_command_fifo' (0#1) [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/b752/hdl/generic_baseblocks_v2_1_vl_rfs.v:654]
+INFO: [Synth 8-6157] synthesizing module 'generic_baseblocks_v2_1_0_command_fifo__parameterized0' [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/b752/hdl/generic_baseblocks_v2_1_vl_rfs.v:654]
+INFO: [Synth 8-6155] done synthesizing module 'generic_baseblocks_v2_1_0_command_fifo__parameterized0' (0#1) [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/b752/hdl/generic_baseblocks_v2_1_vl_rfs.v:654]
+INFO: [Synth 8-6155] done synthesizing module 'axi_dwidth_converter_v2_1_27_a_upsizer' (0#1) [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/4675/hdl/axi_dwidth_converter_v2_1_vlsyn_rfs.v:3602]
+INFO: [Synth 8-6157] synthesizing module 'axi_dwidth_converter_v2_1_27_r_upsizer' [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/4675/hdl/axi_dwidth_converter_v2_1_vlsyn_rfs.v:4652]
+INFO: [Synth 8-6155] done synthesizing module 'axi_dwidth_converter_v2_1_27_r_upsizer' (0#1) [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/4675/hdl/axi_dwidth_converter_v2_1_vlsyn_rfs.v:4652]
+INFO: [Synth 8-6157] synthesizing module 'axi_register_slice_v2_1_27_axi_register_slice' [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/f0b4/hdl/axi_register_slice_v2_1_vl_rfs.v:3725]
+INFO: [Synth 8-6157] synthesizing module 'axi_infrastructure_v1_1_0_axi2vector' [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/ec67/hdl/axi_infrastructure_v1_1_vl_rfs.v:59]
+INFO: [Synth 8-6155] done synthesizing module 'axi_infrastructure_v1_1_0_axi2vector' (0#1) [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/ec67/hdl/axi_infrastructure_v1_1_vl_rfs.v:59]
+INFO: [Synth 8-6157] synthesizing module 'axi_infrastructure_v1_1_0_vector2axi' [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/ec67/hdl/axi_infrastructure_v1_1_vl_rfs.v:473]
+INFO: [Synth 8-6155] done synthesizing module 'axi_infrastructure_v1_1_0_vector2axi' (0#1) [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/ec67/hdl/axi_infrastructure_v1_1_vl_rfs.v:473]
+INFO: [Synth 8-6157] synthesizing module 'axi_register_slice_v2_1_27_axic_register_slice' [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/f0b4/hdl/axi_register_slice_v2_1_vl_rfs.v:1497]
+INFO: [Synth 8-6155] done synthesizing module 'axi_register_slice_v2_1_27_axic_register_slice' (0#1) [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/f0b4/hdl/axi_register_slice_v2_1_vl_rfs.v:1497]
+INFO: [Synth 8-6157] synthesizing module 'axi_register_slice_v2_1_27_axic_register_slice__parameterized0' [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/f0b4/hdl/axi_register_slice_v2_1_vl_rfs.v:1497]
+INFO: [Synth 8-6155] done synthesizing module 'axi_register_slice_v2_1_27_axic_register_slice__parameterized0' (0#1) [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/f0b4/hdl/axi_register_slice_v2_1_vl_rfs.v:1497]
+INFO: [Synth 8-6157] synthesizing module 'axi_register_slice_v2_1_27_axic_register_slice__parameterized1' [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/f0b4/hdl/axi_register_slice_v2_1_vl_rfs.v:1497]
+INFO: [Synth 8-6155] done synthesizing module 'axi_register_slice_v2_1_27_axic_register_slice__parameterized1' (0#1) [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/f0b4/hdl/axi_register_slice_v2_1_vl_rfs.v:1497]
+INFO: [Synth 8-6157] synthesizing module 'axi_register_slice_v2_1_27_axic_register_slice__parameterized2' [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/f0b4/hdl/axi_register_slice_v2_1_vl_rfs.v:1497]
+INFO: [Synth 8-6155] done synthesizing module 'axi_register_slice_v2_1_27_axic_register_slice__parameterized2' (0#1) [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/f0b4/hdl/axi_register_slice_v2_1_vl_rfs.v:1497]
+INFO: [Synth 8-6155] done synthesizing module 'axi_register_slice_v2_1_27_axi_register_slice' (0#1) [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/f0b4/hdl/axi_register_slice_v2_1_vl_rfs.v:3725]
+WARNING: [Synth 8-7071] port 'aclk2x' of module 'axi_register_slice_v2_1_27_axi_register_slice' is unconnected for instance 'mi_register_slice_inst' [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/4675/hdl/axi_dwidth_converter_v2_1_vlsyn_rfs.v:8475]
+WARNING: [Synth 8-7023] instance 'mi_register_slice_inst' of module 'axi_register_slice_v2_1_27_axi_register_slice' has 93 connections declared, but only 92 given [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/4675/hdl/axi_dwidth_converter_v2_1_vlsyn_rfs.v:8475]
+INFO: [Synth 8-6157] synthesizing module 'axi_dwidth_converter_v2_1_27_a_upsizer__parameterized0' [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/4675/hdl/axi_dwidth_converter_v2_1_vlsyn_rfs.v:3602]
+INFO: [Synth 8-6155] done synthesizing module 'axi_dwidth_converter_v2_1_27_a_upsizer__parameterized0' (0#1) [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/4675/hdl/axi_dwidth_converter_v2_1_vlsyn_rfs.v:3602]
+INFO: [Synth 8-6157] synthesizing module 'axi_register_slice_v2_1_27_axi_register_slice__parameterized0' [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/f0b4/hdl/axi_register_slice_v2_1_vl_rfs.v:3725]
+INFO: [Synth 8-6157] synthesizing module 'axi_infrastructure_v1_1_0_axi2vector__parameterized0' [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/ec67/hdl/axi_infrastructure_v1_1_vl_rfs.v:59]
+INFO: [Synth 8-6155] done synthesizing module 'axi_infrastructure_v1_1_0_axi2vector__parameterized0' (0#1) [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/ec67/hdl/axi_infrastructure_v1_1_vl_rfs.v:59]
+INFO: [Synth 8-6157] synthesizing module 'axi_infrastructure_v1_1_0_vector2axi__parameterized0' [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/ec67/hdl/axi_infrastructure_v1_1_vl_rfs.v:473]
+INFO: [Synth 8-6155] done synthesizing module 'axi_infrastructure_v1_1_0_vector2axi__parameterized0' (0#1) [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/ec67/hdl/axi_infrastructure_v1_1_vl_rfs.v:473]
+INFO: [Synth 8-6157] synthesizing module 'axi_register_slice_v2_1_27_axic_register_slice__parameterized3' [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/f0b4/hdl/axi_register_slice_v2_1_vl_rfs.v:1497]
+INFO: [Synth 8-6155] done synthesizing module 'axi_register_slice_v2_1_27_axic_register_slice__parameterized3' (0#1) [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/f0b4/hdl/axi_register_slice_v2_1_vl_rfs.v:1497]
+INFO: [Synth 8-6157] synthesizing module 'axi_register_slice_v2_1_27_axic_register_slice__parameterized4' [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/f0b4/hdl/axi_register_slice_v2_1_vl_rfs.v:1497]
+INFO: [Synth 8-6155] done synthesizing module 'axi_register_slice_v2_1_27_axic_register_slice__parameterized4' (0#1) [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/f0b4/hdl/axi_register_slice_v2_1_vl_rfs.v:1497]
+INFO: [Synth 8-6157] synthesizing module 'axi_register_slice_v2_1_27_axic_register_slice__parameterized5' [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/f0b4/hdl/axi_register_slice_v2_1_vl_rfs.v:1497]
+INFO: [Synth 8-6155] done synthesizing module 'axi_register_slice_v2_1_27_axic_register_slice__parameterized5' (0#1) [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/f0b4/hdl/axi_register_slice_v2_1_vl_rfs.v:1497]
+INFO: [Synth 8-6155] done synthesizing module 'axi_register_slice_v2_1_27_axi_register_slice__parameterized0' (0#1) [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/f0b4/hdl/axi_register_slice_v2_1_vl_rfs.v:3725]
+WARNING: [Synth 8-7071] port 'aclk2x' of module 'axi_register_slice_v2_1_27_axi_register_slice' is unconnected for instance 'si_register_slice_inst' [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/4675/hdl/axi_dwidth_converter_v2_1_vlsyn_rfs.v:7379]
+WARNING: [Synth 8-7023] instance 'si_register_slice_inst' of module 'axi_register_slice_v2_1_27_axi_register_slice' has 93 connections declared, but only 92 given [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/4675/hdl/axi_dwidth_converter_v2_1_vlsyn_rfs.v:7379]
+INFO: [Synth 8-6155] done synthesizing module 'axi_dwidth_converter_v2_1_27_axi_upsizer' (0#1) [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/4675/hdl/axi_dwidth_converter_v2_1_vlsyn_rfs.v:7037]
+INFO: [Synth 8-6155] done synthesizing module 'axi_dwidth_converter_v2_1_27_top' (0#1) [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ipshared/4675/hdl/axi_dwidth_converter_v2_1_vlsyn_rfs.v:14461]
+INFO: [Synth 8-6155] done synthesizing module 'vgg_tiny_auto_us_0' (0#1) [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ip/vgg_tiny_auto_us_0/synth/vgg_tiny_auto_us_0.v:53]
+WARNING: [Synth 8-7129] Port m_axi_buser[0] in module axi_infrastructure_v1_1_0_vector2axi__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_axi_ruser[0] in module axi_infrastructure_v1_1_0_vector2axi__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_awregion[3] in module axi_infrastructure_v1_1_0_axi2vector__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_awregion[2] in module axi_infrastructure_v1_1_0_axi2vector__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_awregion[1] in module axi_infrastructure_v1_1_0_axi2vector__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_awregion[0] in module axi_infrastructure_v1_1_0_axi2vector__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_awuser[0] in module axi_infrastructure_v1_1_0_axi2vector__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_wuser[0] in module axi_infrastructure_v1_1_0_axi2vector__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_arregion[3] in module axi_infrastructure_v1_1_0_axi2vector__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_arregion[2] in module axi_infrastructure_v1_1_0_axi2vector__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_arregion[1] in module axi_infrastructure_v1_1_0_axi2vector__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_arregion[0] in module axi_infrastructure_v1_1_0_axi2vector__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_aruser[0] in module axi_infrastructure_v1_1_0_axi2vector__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port aclk2x in module axi_register_slice_v2_1_27_axi_register_slice__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_axi_buser[0] in module axi_infrastructure_v1_1_0_vector2axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_axi_ruser[0] in module axi_infrastructure_v1_1_0_vector2axi is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_awuser[0] in module axi_infrastructure_v1_1_0_axi2vector is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_wid[0] in module axi_infrastructure_v1_1_0_axi2vector is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_wuser[0] in module axi_infrastructure_v1_1_0_axi2vector is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_aruser[0] in module axi_infrastructure_v1_1_0_axi2vector is either unconnected or has no load
+WARNING: [Synth 8-7129] Port aclk2x in module axi_register_slice_v2_1_27_axi_register_slice is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_awlen[7] in module axi_dwidth_converter_v2_1_27_axi_upsizer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_awlen[6] in module axi_dwidth_converter_v2_1_27_axi_upsizer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_awlen[5] in module axi_dwidth_converter_v2_1_27_axi_upsizer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_awlen[4] in module axi_dwidth_converter_v2_1_27_axi_upsizer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_arlen[7] in module axi_dwidth_converter_v2_1_27_axi_upsizer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_arlen[6] in module axi_dwidth_converter_v2_1_27_axi_upsizer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_arlen[5] in module axi_dwidth_converter_v2_1_27_axi_upsizer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_arlen[4] in module axi_dwidth_converter_v2_1_27_axi_upsizer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_axi_aresetn in module axi_dwidth_converter_v2_1_27_axi_upsizer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_axi_aclk in module axi_dwidth_converter_v2_1_27_axi_upsizer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_awregion[3] in module axi_dwidth_converter_v2_1_27_top is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_awregion[2] in module axi_dwidth_converter_v2_1_27_top is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_awregion[1] in module axi_dwidth_converter_v2_1_27_top is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_awregion[0] in module axi_dwidth_converter_v2_1_27_top is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_arregion[3] in module axi_dwidth_converter_v2_1_27_top is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_arregion[2] in module axi_dwidth_converter_v2_1_27_top is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_arregion[1] in module axi_dwidth_converter_v2_1_27_top is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_arregion[0] in module axi_dwidth_converter_v2_1_27_top is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:14 ; elapsed = 00:00:18 . Memory (MB): peak = 2289.191 ; gain = 559.496 ; free physical = 85473 ; free virtual = 265989
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1178.545; parent = 1060.121; children = 118.424
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3561.590; parent = 2289.188; children = 1272.402
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:14 ; elapsed = 00:00:18 . Memory (MB): peak = 2307.000 ; gain = 577.305 ; free physical = 85636 ; free virtual = 266154
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1178.545; parent = 1060.121; children = 118.424
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3579.402; parent = 2307.000; children = 1272.402
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:14 ; elapsed = 00:00:18 . Memory (MB): peak = 2307.000 ; gain = 577.305 ; free physical = 85631 ; free virtual = 266150
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1178.545; parent = 1060.121; children = 118.424
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3579.402; parent = 2307.000; children = 1272.402
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00.06 ; elapsed = 00:00:00.06 . Memory (MB): peak = 2307.000 ; gain = 0.000 ; free physical = 85583 ; free virtual = 266102
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ip/vgg_tiny_auto_us_0/vgg_tiny_auto_us_0_ooc.xdc] for cell 'inst'
+Finished Parsing XDC File [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.gen/sources_1/bd/vgg_tiny/ip/vgg_tiny_auto_us_0/vgg_tiny_auto_us_0_ooc.xdc] for cell 'inst'
+Parsing XDC File [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.runs/vgg_tiny_auto_us_0_synth_1/dont_touch.xdc]
+Finished Parsing XDC File [/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.runs/vgg_tiny_auto_us_0_synth_1/dont_touch.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2425.750 ; gain = 0.000 ; free physical = 85293 ; free virtual = 265818
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.18 ; elapsed = 00:00:00.08 . Memory (MB): peak = 2425.750 ; gain = 0.000 ; free physical = 85275 ; free virtual = 265801
+INFO: [Designutils 20-5008] Incremental synthesis strategy off
+INFO: [Synth 8-11241] undeclared symbol 'REGCCE', assumed default net type 'wire' [/apps/Xilinx/Vivado/2022.2/data/verilog/src/unimacro/BRAM_SINGLE_MACRO.v:2170]
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:24 ; elapsed = 00:00:29 . Memory (MB): peak = 2425.750 ; gain = 696.055 ; free physical = 85004 ; free virtual = 265541
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1178.545; parent = 1060.121; children = 118.424
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3666.137; parent = 2393.734; children = 1272.402
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7z020clg400-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:24 ; elapsed = 00:00:29 . Memory (MB): peak = 2425.750 ; gain = 696.055 ; free physical = 85005 ; free virtual = 265541
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1178.545; parent = 1060.121; children = 118.424
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3666.137; parent = 2393.734; children = 1272.402
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+Applied set_property KEEP_HIERARCHY = SOFT for inst. (constraint file  /home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.runs/vgg_tiny_auto_us_0_synth_1/dont_touch.xdc, line 9).
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:24 ; elapsed = 00:00:29 . Memory (MB): peak = 2425.750 ; gain = 696.055 ; free physical = 85000 ; free virtual = 265541
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1178.545; parent = 1060.121; children = 118.424
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3666.137; parent = 2393.734; children = 1272.402
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:25 ; elapsed = 00:00:30 . Memory (MB): peak = 2425.750 ; gain = 696.055 ; free physical = 85104 ; free virtual = 265649
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1178.545; parent = 1060.121; children = 118.424
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3666.137; parent = 2393.734; children = 1272.402
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input    8 Bit       Adders := 4     
+	   2 Input    6 Bit       Adders := 1     
+	   2 Input    5 Bit       Adders := 4     
+	   2 Input    4 Bit       Adders := 2     
+	   2 Input    3 Bit       Adders := 4     
++---Registers : 
+	               94 Bit    Registers := 2     
+	               87 Bit    Registers := 2     
+	               73 Bit    Registers := 2     
+	               68 Bit    Registers := 2     
+	               64 Bit    Registers := 1     
+	               38 Bit    Registers := 2     
+	               36 Bit    Registers := 2     
+	               30 Bit    Registers := 2     
+	                8 Bit    Registers := 18    
+	                5 Bit    Registers := 4     
+	                3 Bit    Registers := 6     
+	                2 Bit    Registers := 11    
+	                1 Bit    Registers := 61    
++---Muxes : 
+	   2 Input   73 Bit        Muxes := 2     
+	   2 Input   68 Bit        Muxes := 2     
+	   2 Input   64 Bit        Muxes := 6     
+	   2 Input   38 Bit        Muxes := 2     
+	   2 Input   36 Bit        Muxes := 2     
+	   2 Input   32 Bit        Muxes := 3     
+	   2 Input    8 Bit        Muxes := 22    
+	   8 Input    8 Bit        Muxes := 4     
+	   2 Input    3 Bit        Muxes := 11    
+	   8 Input    3 Bit        Muxes := 6     
+	   2 Input    2 Bit        Muxes := 9     
+	   2 Input    1 Bit        Muxes := 61    
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 220 (col length:60)
+BRAMs: 280 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+WARNING: [Synth 8-7129] Port aclk2x in module axi_register_slice_v2_1_27_axi_register_slice__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_awregion[3] in module axi_register_slice_v2_1_27_axi_register_slice__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_awregion[2] in module axi_register_slice_v2_1_27_axi_register_slice__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_awregion[1] in module axi_register_slice_v2_1_27_axi_register_slice__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_awregion[0] in module axi_register_slice_v2_1_27_axi_register_slice__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_awuser[0] in module axi_register_slice_v2_1_27_axi_register_slice__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_wuser[0] in module axi_register_slice_v2_1_27_axi_register_slice__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_arregion[3] in module axi_register_slice_v2_1_27_axi_register_slice__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_arregion[2] in module axi_register_slice_v2_1_27_axi_register_slice__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_arregion[1] in module axi_register_slice_v2_1_27_axi_register_slice__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_arregion[0] in module axi_register_slice_v2_1_27_axi_register_slice__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_aruser[0] in module axi_register_slice_v2_1_27_axi_register_slice__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_axi_buser[0] in module axi_register_slice_v2_1_27_axi_register_slice__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_axi_ruser[0] in module axi_register_slice_v2_1_27_axi_register_slice__parameterized0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port aclk2x in module axi_register_slice_v2_1_27_axi_register_slice is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_awuser[0] in module axi_register_slice_v2_1_27_axi_register_slice is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_wid[0] in module axi_register_slice_v2_1_27_axi_register_slice is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_wuser[0] in module axi_register_slice_v2_1_27_axi_register_slice is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_aruser[0] in module axi_register_slice_v2_1_27_axi_register_slice is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_axi_buser[0] in module axi_register_slice_v2_1_27_axi_register_slice is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_axi_ruser[0] in module axi_register_slice_v2_1_27_axi_register_slice is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_awlen[7] in module axi_dwidth_converter_v2_1_27_axi_upsizer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_awlen[6] in module axi_dwidth_converter_v2_1_27_axi_upsizer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_awlen[5] in module axi_dwidth_converter_v2_1_27_axi_upsizer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_awlen[4] in module axi_dwidth_converter_v2_1_27_axi_upsizer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_arlen[7] in module axi_dwidth_converter_v2_1_27_axi_upsizer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_arlen[6] in module axi_dwidth_converter_v2_1_27_axi_upsizer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_arlen[5] in module axi_dwidth_converter_v2_1_27_axi_upsizer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_arlen[4] in module axi_dwidth_converter_v2_1_27_axi_upsizer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_axi_aresetn in module axi_dwidth_converter_v2_1_27_axi_upsizer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m_axi_aclk in module axi_dwidth_converter_v2_1_27_axi_upsizer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_awregion[3] in module axi_dwidth_converter_v2_1_27_top is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_awregion[2] in module axi_dwidth_converter_v2_1_27_top is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_awregion[1] in module axi_dwidth_converter_v2_1_27_top is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_awregion[0] in module axi_dwidth_converter_v2_1_27_top is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_arregion[3] in module axi_dwidth_converter_v2_1_27_top is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_arregion[2] in module axi_dwidth_converter_v2_1_27_top is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_arregion[1] in module axi_dwidth_converter_v2_1_27_top is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axi_arregion[0] in module axi_dwidth_converter_v2_1_27_top is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:32 ; elapsed = 00:00:37 . Memory (MB): peak = 2425.750 ; gain = 696.055 ; free physical = 85534 ; free virtual = 266081
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1178.545; parent = 1060.121; children = 118.819
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3666.137; parent = 2393.734; children = 1272.402
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:38 ; elapsed = 00:00:44 . Memory (MB): peak = 2425.750 ; gain = 696.055 ; free physical = 85145 ; free virtual = 265696
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1245.135; parent = 1126.315; children = 118.819
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3666.137; parent = 2393.734; children = 1272.402
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:39 ; elapsed = 00:00:45 . Memory (MB): peak = 2425.750 ; gain = 696.055 ; free physical = 85135 ; free virtual = 265686
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1245.397; parent = 1126.578; children = 118.819
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3666.137; parent = 2393.734; children = 1272.402
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:40 ; elapsed = 00:00:46 . Memory (MB): peak = 2425.750 ; gain = 696.055 ; free physical = 85254 ; free virtual = 265805
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1247.632; parent = 1128.601; children = 119.031
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3666.137; parent = 2393.734; children = 1272.402
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:45 ; elapsed = 00:00:52 . Memory (MB): peak = 2425.750 ; gain = 696.055 ; free physical = 87905 ; free virtual = 268443
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1251.825; parent = 1131.386; children = 120.439
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3666.137; parent = 2393.734; children = 1272.402
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:45 ; elapsed = 00:00:52 . Memory (MB): peak = 2425.750 ; gain = 696.055 ; free physical = 87900 ; free virtual = 268438
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1251.828; parent = 1131.389; children = 120.439
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3666.137; parent = 2393.734; children = 1272.402
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:45 ; elapsed = 00:00:52 . Memory (MB): peak = 2425.750 ; gain = 696.055 ; free physical = 87913 ; free virtual = 268444
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1251.981; parent = 1131.542; children = 120.439
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3666.137; parent = 2393.734; children = 1272.402
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:45 ; elapsed = 00:00:52 . Memory (MB): peak = 2425.750 ; gain = 696.055 ; free physical = 87911 ; free virtual = 268442
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1251.988; parent = 1131.549; children = 120.439
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3666.137; parent = 2393.734; children = 1272.402
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:46 ; elapsed = 00:00:52 . Memory (MB): peak = 2425.750 ; gain = 696.055 ; free physical = 87905 ; free virtual = 268436
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1251.993; parent = 1131.554; children = 120.439
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3666.137; parent = 2393.734; children = 1272.402
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:46 ; elapsed = 00:00:52 . Memory (MB): peak = 2425.750 ; gain = 696.055 ; free physical = 87904 ; free virtual = 268435
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1251.993; parent = 1131.554; children = 120.439
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3666.137; parent = 2393.734; children = 1272.402
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Dynamic Shift Register Report:
++------------+-------------------------------+--------+------------+--------+---------+--------+--------+--------+
+|Module Name | RTL Name                      | Length | Data Width | SRL16E | SRLC32E | Mux F7 | Mux F8 | Mux F9 | 
++------------+-------------------------------+--------+------------+--------+---------+--------+--------+--------+
+|dsrl        | USE_RTL_FIFO.data_srl_reg[31] | 1      | 1          | 0      | 1       | 0      | 0      | 0      | 
+|dsrl__1     | USE_RTL_FIFO.data_srl_reg[31] | 30     | 30         | 0      | 30      | 0      | 0      | 0      | 
+|dsrl__4     | USE_RTL_FIFO.data_srl_reg[31] | 30     | 30         | 0      | 30      | 0      | 0      | 0      | 
++------------+-------------------------------+--------+------------+--------+---------+--------+--------+--------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+--------+------+
+|      |Cell    |Count |
++------+--------+------+
+|1     |LUT1    |     8|
+|2     |LUT2    |    28|
+|3     |LUT3    |   102|
+|4     |LUT4    |   136|
+|5     |LUT5    |    66|
+|6     |LUT6    |   145|
+|7     |SRLC32E |    51|
+|8     |FDRE    |   644|
+|9     |FDSE    |     4|
++------+--------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:46 ; elapsed = 00:00:52 . Memory (MB): peak = 2425.750 ; gain = 696.055 ; free physical = 87904 ; free virtual = 268435
+Synthesis current peak Physical Memory [PSS] (MB): peak = 1252.020; parent = 1131.580; children = 120.439
+Synthesis current peak Virtual Memory [VSS] (MB): peak = 3666.137; parent = 2393.734; children = 1272.402
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 40 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:42 ; elapsed = 00:00:49 . Memory (MB): peak = 2425.750 ; gain = 577.305 ; free physical = 88024 ; free virtual = 268557
+Synthesis Optimization Complete : Time (s): cpu = 00:00:46 ; elapsed = 00:00:52 . Memory (MB): peak = 2425.750 ; gain = 696.055 ; free physical = 88055 ; free virtual = 268588
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.03 . Memory (MB): peak = 2425.750 ; gain = 0.000 ; free physical = 88258 ; free virtual = 268790
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2425.750 ; gain = 0.000 ; free physical = 88232 ; free virtual = 268762
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete, checksum: 150efb7
+INFO: [Common 17-83] Releasing license: Synthesis
+63 Infos, 83 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:56 ; elapsed = 00:00:59 . Memory (MB): peak = 2425.750 ; gain = 979.750 ; free physical = 88448 ; free virtual = 268979
+INFO: [Common 17-1381] The checkpoint '/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.runs/vgg_tiny_auto_us_0_synth_1/vgg_tiny_auto_us_0.dcp' has been generated.
+INFO: [Coretcl 2-1648] Added synthesis output to IP cache for IP vgg_tiny_auto_us_0, cache-ID = 258f3e6175b9b492
+INFO: [Coretcl 2-1174] Renamed 15 cell refs.
+INFO: [Common 17-1381] The checkpoint '/home/ykim131_588fa26/Desktop/ECE588/Final-Project-Guidelines/vgg_tiny/vgg_tiny.runs/vgg_tiny_auto_us_0_synth_1/vgg_tiny_auto_us_0.dcp' has been generated.
+INFO: [runtcl-4] Executing : report_utilization -file vgg_tiny_auto_us_0_utilization_synth.rpt -pb vgg_tiny_auto_us_0_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Thu Dec  3 18:17:03 2026...

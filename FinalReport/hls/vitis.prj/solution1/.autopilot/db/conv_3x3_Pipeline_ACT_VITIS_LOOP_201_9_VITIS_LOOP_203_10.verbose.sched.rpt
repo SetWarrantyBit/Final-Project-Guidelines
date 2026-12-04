@@ -3,7 +3,7 @@
 ================================================================
 == Vitis HLS Report for 'conv_3x3_Pipeline_ACT_VITIS_LOOP_201_9_VITIS_LOOP_203_10'
 ================================================================
-* Date:           Thu Dec  3 17:45:42 2026
+* Date:           Thu Dec  3 18:00:56 2026
 
 * Version:        2022.2 (Build 3670227 on Oct 13 2022)
 * Project:        vitis.prj
@@ -477,7 +477,7 @@ The critical path consists of the following:
 The critical path consists of the following:
 	'select' operation ('select_ln346_7') [223]  (0 ns)
 	'select' operation ('select_ln346') [225]  (1.25 ns)
-	'store' operation ('store_ln207', utils.cpp:207) of variable 'select_ln346' on array 'Y_buf_14' [228]  (2.32 ns)
+	'store' operation ('store_ln207', utils.cpp:207) of variable 'select_ln346' on array 'Y_buf_7' [249]  (2.32 ns)
 
 
 ============================================================
